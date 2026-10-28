@@ -27,7 +27,7 @@ export default function ExperienceCard({ experience }: IExperienceCardProps) {
       />
 
       <div className="flex flex-col gap-2 flex-1">
-        <div className="flex flex-col flex-1 lg:flex-row justify-between items-start gap-2">
+        <div className="flex flex-col lg:flex-row justify-between items-start gap-2">
           <div data-aos="fade-up">
             <h5 className="text-lg font-bold">{experience.position}</h5>
             <span className="text-base">
