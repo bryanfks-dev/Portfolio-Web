@@ -6,7 +6,7 @@ export const EXPERIENCES_DATA: IExperiencesData = {
       position: 'Software Engineer (Freelance)',
       period: {
         start: new Date('2026-09-02'),
-        end: new Date('2026-12-02'),
+        end: new Date('2027-12-02'),
       },
       company: {
         name: 'PT. Shunda Flavor Nusantara',
