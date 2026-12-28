@@ -1,13 +1,13 @@
-import { svelteDevtools } from "@sveltejs/vite-devtools-svelte";
-import { enhancedImages } from "@sveltejs/enhanced-img";
-import { svelteSitemap } from "svelte-sitemap/vite";
-import tailwindcss from "@tailwindcss/vite";
-import adapter from "@sveltejs/adapter-auto";
-import { sveltekit } from "@sveltejs/kit/vite";
-import { defineConfig, loadEnv } from "vite";
+import adapter from '@sveltejs/adapter-auto';
+import { enhancedImages } from '@sveltejs/enhanced-img';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
+import tailwindcss from '@tailwindcss/vite';
+import { svelteSitemap } from 'svelte-sitemap/vite';
+import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, ".", "");
+  const env = loadEnv(mode, '.', '');
 
   return {
     plugins: [
@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => {
         compilerOptions: {
           // Force runes mode for the project, except for libraries. Can be removed in svelte 6.
           runes: ({ filename }) =>
-            filename.split(/[/\\]/).includes("node_modules") ? undefined : true,
+            filename.split(/[/\\]/).includes('node_modules') ? undefined : true,
         },
 
         // adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
@@ -28,13 +28,13 @@ export default defineConfig(({ mode }) => {
       }),
       svelteSitemap({
         domain: env.SERVER_PROTOCOL + env.SERVER_HOST,
-        changeFreq: "monthly",
+        changeFreq: 'monthly',
       }),
     ],
     server: {
       host: env.SERVER_HOST,
       port: Number(env.SERVER_PORT),
     },
-    devtools: { apply: "serve", clientAuth: true },
+    devtools: { apply: 'serve', clientAuth: true },
   };
 });

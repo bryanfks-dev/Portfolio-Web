@@ -1,15 +1,16 @@
 <script lang="ts">
-  import { cn, type WithElementRef } from "#lib/utils";
-  import type { HTMLAttributes } from "svelte/elements";
+  import type { HTMLAttributes } from 'svelte/elements';
+
+  import { cn, type WithElementRef } from '#lib/utils';
 
   interface Props extends WithElementRef<HTMLAttributes<HTMLElement>> {
-    as?: "div" | "article";
+    as?: 'div' | 'article' | 'aside';
     interactive?: boolean;
   }
 
   let {
     ref = $bindable(null),
-    as = "div",
+    as = 'div',
     interactive = false,
     class: className,
     children,
@@ -22,8 +23,8 @@
   bind:this={ref}
   data-slot="card"
   class={cn(
-    "rounded-card bg-light-surface-container-lowest text-light-on-surface flex flex-col",
-    interactive && "cursor-pointer",
+    'rounded-card bg-light-surface-container-lowest text-light-on-surface flex flex-col',
+    interactive && 'cursor-pointer',
     className,
   )}
   {...restProps}

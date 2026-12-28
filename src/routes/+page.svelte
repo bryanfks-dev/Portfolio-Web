@@ -1,5 +1,5 @@
 <script lang="ts">
-  import HomeFeaturedWork from "#lib/components/home/HomeFeaturedWork.svelte";
+  import HomeFeaturedWork from '#lib/components/home/HomeFeaturedWork.svelte';
 </script>
 
 <svelte:head>

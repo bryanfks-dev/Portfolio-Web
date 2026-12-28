@@ -14,6 +14,7 @@ Follow these conventions for all TypeScript (`.ts`) and Svelte (`.svelte`, `.sve
 - **Explicit boundaries, inferred locals**: Explicitly type function parameters, return types of exported/public functions, and component `Props`. Let TypeScript infer obvious local variables.
 - **Interfaces vs. types**: Prefer `interface` for object shapes and component `Props` (especially when extending HTML element attributes); prefer `type` for unions, intersections, mapped types, and utility types.
 - **Immutability & literal unions**: Prefer `readonly` properties/arrays and `as const` objects or string literal unions over TypeScript `enum`.
+- **Arrow functions**: Always declare standalone, helper, and exported functions as `const name = (...) => { ... }` instead of `function` declarations (excluding class methods).
 - **Guard clauses & flat control flow**: Always use guard clauses (early `return`, `throw`, or `continue`) to handle invalid inputs, edge cases, and preconditions at the top of a function or block. Avoid deeply nested `if`/`else` chains and unnecessary `else` blocks after a return.
 - **Nullability & type narrowing**: Avoid non-null assertions (`!`) and unsafe type casts (`as Foo`). Use guard clauses, optional chaining (`?.`), nullish coalescing (`??`), and exhaustive `switch` checks (`never`) for discriminated unions.
 - **Imports**: Use the `#lib` / `#lib/*` subpath imports defined in `package.json` (and SvelteKit's `$app/*`, `$env/*`, `./$types`) rather than deep relative `../../../` paths.
@@ -28,8 +29,8 @@ Follow these conventions for all TypeScript (`.ts`) and Svelte (`.svelte`, `.sve
   - Define a `Props` interface, destructure with `$props()`, and accept `Snippet` props instead of `<slot>`:
     ```svelte
     <script lang="ts">
-      import type { Snippet } from "svelte";
-      import type { HTMLAttributes } from "svelte/elements";
+      import type { Snippet } from 'svelte';
+      import type { HTMLAttributes } from 'svelte/elements';
 
       interface Props extends HTMLAttributes<HTMLDivElement> {
         title: string;
@@ -41,8 +42,8 @@ Follow these conventions for all TypeScript (`.ts`) and Svelte (`.svelte`, `.sve
     ```
   - Render snippets with `{@render children?.()}`.
 - **Derived state over effects**:
-  - Compute derived values with `$derived(...)` or `$derived.by(...)`.
-  - Never use `$effect` to synchronize state that can be derived. Reserve `$effect` strictly for external side effects (DOM APIs, third-party libraries, subscriptions) and return a cleanup function when needed.
+  - Compute derived values with `$derived(...)` or `$derived.by(...)` (use `$derived.by(...)` for complex multi-step logic).
+  - Never use `$effect` to update local or derived state. Reserve `$effect` strictly for synchronizing with external systems (DOM manipulation, third-party libraries, network calls, or browser subscriptions) and return a cleanup function when needed.
 - **Shared reactive logic**:
   - Place reusable rune-based state or hooks in `.svelte.ts` files under `src/lib/hooks/` (e.g., `use-feature.svelte.ts`).
 - **Event handling & control flow**:

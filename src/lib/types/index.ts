@@ -3,4 +3,4 @@ export {
   THEME_OPTIONS,
   type ThemeMode,
   type ThemeOption,
-} from "./theme";
+} from './theme';

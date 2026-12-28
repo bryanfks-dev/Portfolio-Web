@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { SocialLinkItem } from "#lib/data/home";
+  import type { SocialLinkItem } from '#lib/data/site';
 
   interface Props {
     name: string;
@@ -11,36 +11,56 @@
     socials: readonly SocialLinkItem[];
   }
 
-  let { name, role, location, email, copyright, mobileCopyright, socials }: Props = $props();
+  let {
+    name,
+    role,
+    location,
+    email,
+    copyright,
+    mobileCopyright,
+    socials,
+  }: Props = $props();
 </script>
 
-<footer class="bg-light-surface-container/75 hero-motif border-t border-light-outline-variant/40">
+<footer
+  class="bg-light-surface-container/75 hero-motif border-light-outline-variant/75 border-t"
+>
   <!-- Mobile Minimal Footer -->
-  <div class="md:hidden pt-4 pb-24 px-5 flex items-center justify-between gap-3">
-    <span class="font-mono text-mono-sm text-light-outline">{mobileCopyright}</span>
+  <div
+    class="flex items-center justify-between gap-3 px-5 pt-4 pb-24 md:hidden"
+  >
+    <span class="text-mono-sm text-light-outline font-mono">
+      {mobileCopyright}
+    </span>
     <a
       href="mailto:{email}"
-      class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary"
+      class="text-mono-sm text-light-on-surface-variant hover:text-light-primary font-mono"
     >
       {email}
     </a>
   </div>
 
   <!-- Tablet & Desktop Footer -->
-  <div class="hidden md:flex max-w-300 mx-auto px-gutter-xl py-10 flex-col gap-6">
-    <div class="flex items-center justify-between gap-gutter-md">
+  <div
+    class="px-gutter-xl mx-auto hidden max-w-300 flex-col gap-6 py-10 md:flex"
+  >
+    <div class="gap-gutter-md flex items-center justify-between">
       <div class="flex flex-col gap-1">
-        <span class="font-headline text-title-md text-light-on-surface">{name} · {role}</span>
-        <span class="font-mono text-mono-sm text-light-outline">{location}</span>
+        <span class="font-headline text-title-md text-light-on-surface">
+          {name} · {role}
+        </span>
+        <span class="text-mono-sm text-light-outline font-mono">
+          {location}
+        </span>
       </div>
-      <div class="flex items-center gap-gutter-lg">
+      <div class="gap-gutter-lg flex items-center">
         {#each socials as social (social.id)}
           {#if !social.mono}
             <a
               href={social.href}
-              target={social.external ? "_blank" : undefined}
-              rel={social.external ? "noopener noreferrer" : undefined}
-              class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary transition-colors duration-150 ease-state-change"
+              target={social.external ? '_blank' : undefined}
+              rel={social.external ? 'noopener noreferrer' : undefined}
+              class="font-label text-label-lg text-light-on-surface-variant hover:text-light-secondary ease-state-change transition-colors duration-150"
             >
               {social.label}
             </a>
@@ -56,12 +76,12 @@
     </div>
 
     <div
-      class="pt-6 border-t border-light-outline-variant/30 flex items-center justify-between gap-2"
+      class="border-light-outline-variant/30 flex items-center justify-between gap-2 border-t pt-6"
     >
-      <span class="font-mono text-mono-sm text-light-outline">{copyright}</span>
+      <span class="text-mono-sm text-light-outline font-mono">{copyright}</span>
       <a
         href="mailto:{email}"
-        class="font-mono text-mono-sm text-light-on-surface-variant hover:text-light-primary"
+        class="text-mono-sm text-light-on-surface-variant hover:text-light-primary font-mono"
       >
         {email}
       </a>

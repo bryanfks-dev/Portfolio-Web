@@ -14,22 +14,22 @@
     };
 
     updateProgress();
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    window.addEventListener("resize", updateProgress, { passive: true });
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", updateProgress);
-      window.removeEventListener("resize", updateProgress);
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
     };
   });
 </script>
 
 <div
-  class="fixed inset-x-0 top-0 z-50 h-1 bg-light-outline-variant/25 pointer-events-none"
+  class="bg-light-outline-variant/25 pointer-events-none fixed inset-x-0 top-0 z-50 h-1"
   aria-hidden="true"
 >
   <div
-    class="h-full bg-light-primary transition-[width] duration-75 ease-out"
+    class="bg-light-primary h-full transition-[width] duration-75 ease-out"
     style:width="{progress}%"
   ></div>
 </div>

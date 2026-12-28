@@ -10,10 +10,5 @@
   "sortImports": true,
   "sortTailwindcss": true,
   "sortPackageJson": true,
-  "ignorePatterns": [
-    "dist/**",
-    "build/**",
-    ".svelte-kit/**",
-    "coverage/**"
-  ]
+  "ignorePatterns": ["dist/**", "build/**", ".svelte-kit/**", "coverage/**"]
 }
