@@ -7,25 +7,46 @@
 @plugin '@tailwindcss/typography';
 
 :root {
-  --background: #f8f7f4;
-  --foreground: #171614;
-  --card: #fcfcfa;
-  --card-foreground: #171614;
-  --popover: #fcfcfa;
-  --popover-foreground: #171614;
+  --background: #fff9ee;
+  --foreground: #1e1b13;
+  --card: #ffffff;
+  --card-foreground: #1e1b13;
+  --popover: #ffffff;
+  --popover-foreground: #1e1b13;
   --primary: #574500;
-  --primary-foreground: #fcfcfa;
+  --primary-foreground: #ffffff;
   --secondary: #6a5d39;
-  --secondary-foreground: #fcfcfa;
-  --muted: #eeede8;
-  --muted-foreground: #45433e;
-  --accent: #efe2bd;
-  --accent-foreground: #5c4f2f;
+  --secondary-foreground: #ffffff;
+  --muted: #f4eddf;
+  --muted-foreground: #4c4637;
+  --accent: #f4e1b3;
+  --accent-foreground: #71633f;
   --destructive: #ba1a1a;
-  --border: #d4d1c9;
-  --input: #d4d1c9;
+  --border: #cfc6b2;
+  --input: #cfc6b2;
   --ring: #574500;
   --radius: 10px;
+}
+
+.dark {
+  --background: #16130b;
+  --foreground: #eae1d4;
+  --card: #110e07;
+  --card-foreground: #eae1d4;
+  --popover: #110e07;
+  --popover-foreground: #eae1d4;
+  --primary: #f2ca50;
+  --primary-foreground: #3c2f00;
+  --secondary: #dac58d;
+  --secondary-foreground: #3c2f05;
+  --muted: #231f17;
+  --muted-foreground: #b8b4ac;
+  --accent: #544519;
+  --accent-foreground: #f7e1a6;
+  --destructive: #ffb4ab;
+  --border: #4d4635;
+  --input: #4d4635;
+  --ring: #f2ca50;
 }
 
 @theme inline {
@@ -106,38 +127,38 @@
 
   /* Light Mode Palette (Stitch Design System) */
   --color-light-primary: #574500;
-  --color-light-on-primary: #fcfcfa;
+  --color-light-on-primary: #ffffff;
   --color-light-primary-container: #735c00;
   --color-light-on-primary-container: #f6d676;
   --color-light-secondary: #6a5d39;
-  --color-light-on-secondary: #fcfcfa;
-  --color-light-secondary-container: #efe2bd;
-  --color-light-on-secondary-container: #5c4f2f;
+  --color-light-on-secondary: #ffffff;
+  --color-light-secondary-container: #f4e1b3;
+  --color-light-on-secondary-container: #71633f;
   --color-light-tertiary: #254583;
-  --color-light-on-tertiary: #fcfcfa;
+  --color-light-on-tertiary: #ffffff;
   --color-light-tertiary-container: #3f5d9c;
   --color-light-on-tertiary-container: #cbd8ff;
   --color-light-error: #ba1a1a;
-  --color-light-on-error: #fcfcfa;
+  --color-light-on-error: #ffffff;
   --color-light-error-container: #ffdad5;
   --color-light-on-error-container: #930009;
-  --color-light-background: #f8f7f4;
-  --color-light-on-background: #171614;
-  --color-light-surface: #f8f7f4;
-  --color-light-surface-dim: #eae8e2;
-  --color-light-surface-bright: #f8f7f4;
-  --color-light-surface-container-lowest: #fcfcfa;
-  --color-light-surface-container-low: #f6f5f1;
-  --color-light-surface-container: #eeede8;
-  --color-light-surface-container-high: #e7e5df;
-  --color-light-surface-container-highest: #dcd9d2;
-  --color-light-on-surface: #171614;
-  --color-light-surface-variant: #e7e5df;
-  --color-light-on-surface-variant: #45433e;
-  --color-light-outline: #63605a;
-  --color-light-outline-variant: #d4d1c9;
-  --color-light-inverse-surface: #242320;
-  --color-light-inverse-on-surface: #f8f7f4;
+  --color-light-background: #fff9ee;
+  --color-light-on-background: #1e1b13;
+  --color-light-surface: #fff9ee;
+  --color-light-surface-dim: #e0d9cb;
+  --color-light-surface-bright: #fff9ee;
+  --color-light-surface-container-lowest: #ffffff;
+  --color-light-surface-container-low: #faf3e4;
+  --color-light-surface-container: #f4eddf;
+  --color-light-surface-container-high: #eee8d9;
+  --color-light-surface-container-highest: #e9e2d4;
+  --color-light-on-surface: #1e1b13;
+  --color-light-surface-variant: #ece2cd;
+  --color-light-on-surface-variant: #4c4637;
+  --color-light-outline: #756e5e;
+  --color-light-outline-variant: #cfc6b2;
+  --color-light-inverse-surface: #333027;
+  --color-light-inverse-on-surface: #f7f0e2;
   --color-light-inverse-primary: #e3c466;
 
   /* Dark Mode Palette (Stitch Design System) */
@@ -157,21 +178,21 @@
   --color-dark-on-error: #690005;
   --color-dark-error-container: #93000a;
   --color-dark-on-error-container: #ffdad6;
-  --color-dark-background: #090d14;
+  --color-dark-background: #16130b;
   --color-dark-on-background: #eae1d4;
-  --color-dark-surface: #090d14;
-  --color-dark-surface-dim: #090d14;
-  --color-dark-surface-bright: #1b2433;
-  --color-dark-surface-container-lowest: #05080d;
-  --color-dark-surface-container-low: #0e141f;
-  --color-dark-surface-container: #131b29;
-  --color-dark-surface-container-high: #192336;
-  --color-dark-surface-container-highest: #202d45;
+  --color-dark-surface: #16130b;
+  --color-dark-surface-dim: #16130b;
+  --color-dark-surface-bright: #3d392f;
+  --color-dark-surface-container-lowest: #110e07;
+  --color-dark-surface-container-low: #1f1b13;
+  --color-dark-surface-container: #231f17;
+  --color-dark-surface-container-high: #2d2a21;
+  --color-dark-surface-container-highest: #38342b;
   --color-dark-on-surface: #eae1d4;
-  --color-dark-surface-variant: #1e293b;
+  --color-dark-surface-variant: #4d4635;
   --color-dark-on-surface-variant: #b8b4ac;
-  --color-dark-outline: #a4a097;
-  --color-dark-outline-variant: #1e293b;
+  --color-dark-outline: #949088;
+  --color-dark-outline-variant: #4d4635;
   --color-dark-inverse-surface: #eae1d4;
   --color-dark-inverse-on-surface: #343027;
   --color-dark-inverse-primary: #735c00;
@@ -314,7 +335,7 @@
 
 .hover-spotlight:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 20px -2px rgba(28, 28, 25, 0.08);
+  box-shadow: 0 4px 20px -2px rgba(28, 28, 25, 0.05);
 }
 
 .hover-spotlight:hover::before,
