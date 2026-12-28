@@ -1,0 +1,87 @@
+<script lang="ts" module>
+  import { type VariantProps, tv } from "tailwind-variants";
+  import { cn, type WithElementRef } from "#lib/utils";
+  import type { HTMLAnchorAttributes, HTMLButtonAttributes } from "svelte/elements";
+
+  export const buttonVariants = tv({
+    base: "group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-transparent font-label text-label-lg transition-all duration-150 ease-state-change select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+    variants: {
+      variant: {
+        default:
+          "bg-light-primary border-light-primary/80 text-light-on-primary shadow-[0_2px_10px_-2px_rgba(242,202,80,0.25)] hover:brightness-105 hover:-translate-y-px active:translate-y-0",
+        secondary:
+          "bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high hover:text-light-primary",
+        soft: "bg-light-primary/15 text-light-primary hover:bg-light-primary hover:text-light-on-primary",
+        outline:
+          "border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container",
+        ghost: "bg-transparent text-light-on-surface hover:text-light-primary",
+        destructive: "bg-light-error/10 text-light-error hover:bg-light-error/20",
+        link: "text-light-primary underline-offset-4 hover:underline",
+      },
+      size: {
+        default: "px-5 py-2.5",
+        xs: "h-6 gap-1 px-2.5 text-label-sm",
+        sm: "gap-1.5 px-3.5 py-2 text-label-sm",
+        md: "px-4 py-2 text-label-lg",
+        lg: "px-5 py-2.5 text-label-lg",
+        icon: "size-9 p-0",
+        "icon-xs": "size-6 p-0",
+        "icon-sm": "size-8 p-0",
+        "icon-lg": "size-10 p-0",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  });
+
+  export type ButtonVariant = VariantProps<typeof buttonVariants>["variant"];
+  export type ButtonSize = VariantProps<typeof buttonVariants>["size"];
+
+  export type ButtonProps = WithElementRef<HTMLButtonAttributes> &
+    WithElementRef<HTMLAnchorAttributes> & {
+      variant?: ButtonVariant;
+      size?: ButtonSize;
+    };
+</script>
+
+<script lang="ts">
+  let {
+    class: className,
+    variant = "default",
+    size = "default",
+    ref = $bindable(null),
+    href = undefined,
+    type = "button",
+    disabled,
+    children,
+    ...restProps
+  }: ButtonProps = $props();
+</script>
+
+{#if href}
+  <a
+    bind:this={ref}
+    data-slot="button"
+    class={cn(buttonVariants({ variant, size }), className)}
+    href={disabled ? undefined : href}
+    aria-disabled={disabled}
+    role={disabled ? "link" : undefined}
+    tabindex={disabled ? -1 : undefined}
+    {...restProps}
+  >
+    {@render children?.()}
+  </a>
+{:else}
+  <button
+    bind:this={ref}
+    data-slot="button"
+    class={cn(buttonVariants({ variant, size }), className)}
+    {type}
+    {disabled}
+    {...restProps}
+  >
+    {@render children?.()}
+  </button>
+{/if}

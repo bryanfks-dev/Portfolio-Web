@@ -1,12 +1,18 @@
+<script lang="ts">
+  import HomeFeaturedWork from "#lib/components/home/HomeFeaturedWork.svelte";
+</script>
+
 <svelte:head>
-  <title>Work</title>
-  <meta name="description" content="Description Example" />
-  <meta property="og:title" content="Work" />
-  <meta property="og:description" content="Description Example" />
+  <title>Arjun Nair — Software Engineer</title>
+  <meta
+    name="description"
+    content="Software engineer based in Seattle building reliable APIs, high-throughput backend services, and data systems in Go and Rust."
+  />
+  <meta property="og:title" content="Arjun Nair — Software Engineer" />
+  <meta
+    property="og:description"
+    content="Software engineer based in Seattle building reliable APIs, high-throughput backend services, and data systems in Go and Rust."
+  />
 </svelte:head>
 
-<h1>Welcome to SvelteKit</h1>
-<p>
-  Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the
-  documentation
-</p>
+<HomeFeaturedWork />
