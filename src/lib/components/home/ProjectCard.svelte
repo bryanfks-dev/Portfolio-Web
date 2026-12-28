@@ -2,6 +2,7 @@
   import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
+  import PushPin from '#lib/components/icons/PushPin.svelte';
   import { Card } from '#lib/components/ui/card';
   import type { ProjectItem } from '#lib/data/projects';
   import { cn } from '#lib/utils';
@@ -9,22 +10,21 @@
   interface Props {
     project: ProjectItem;
     featuredWideOnTablet?: boolean;
+    pinVariant?: 'left' | 'center' | 'right';
+    tiltIndex?: number;
     onSelectNotes?: (project: ProjectItem) => void;
   }
 
   let {
     project,
     featuredWideOnTablet = false,
+    pinVariant = 'center',
+    tiltIndex = 0,
     onSelectNotes,
   }: Props = $props();
 
-  const handleMouseMove = (event: MouseEvent): void => {
-    const target = event.currentTarget;
-    if (!(target instanceof HTMLElement)) return;
-    const rect = target.getBoundingClientRect();
-    target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    target.style.setProperty('--my', `${event.clientY - rect.top}px`);
-  };
+  const tiltClasses = ['md:-rotate-2', 'md:rotate-2', 'md:-rotate-1'] as const;
+  const tiltClass = $derived(tiltClasses[tiltIndex % tiltClasses.length]);
 
   const handleDetailsClick = (event: MouseEvent): void => {
     if (!onSelectNotes) return;
@@ -35,23 +35,27 @@
 
 <Card
   as="article"
-  interactive
-  onmousemove={handleMouseMove}
   class={cn(
-    'hover-spotlight group h-full p-4 md:p-5 justify-between gap-4 lg:gap-5 transition-colors duration-150 ease-state-change hover:bg-light-surface-container',
+    'group relative h-full rounded-md p-5 pt-6 flex flex-col justify-between gap-4 border-2 border-light-on-surface/15 shadow-[6px_6px_0px_0px_rgba(115,92,0,0.18)] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-2 hover:shadow-[9px_9px_0px_0px_rgba(115,92,0,0.34)]',
+    tiltClass,
     featuredWideOnTablet &&
       'md:col-span-2 md:grid md:grid-cols-12 md:gap-5 md:items-center lg:col-span-1 lg:flex lg:flex-col lg:items-stretch',
   )}
 >
+  <PushPin
+    variant={pinVariant}
+    class="ease-state-change pointer-events-none absolute -top-2.5 left-1/2 z-10 -translate-x-1/2 transition-transform duration-150 group-hover:scale-110"
+  />
+
   <div
     class={cn(
-      'flex flex-col gap-4',
-      featuredWideOnTablet && 'md:contents lg:flex lg:flex-col lg:gap-4',
+      'flex flex-col gap-3.5',
+      featuredWideOnTablet && 'md:contents lg:flex lg:flex-col lg:gap-3.5',
     )}
   >
     <div
       class={cn(
-        'overflow-hidden rounded-sm',
+        'relative overflow-hidden rounded-sm border border-light-on-surface/10',
         featuredWideOnTablet && 'md:col-span-5',
       )}
     >
@@ -59,22 +63,22 @@
         src={project.image}
         alt={project.imageAlt}
         class={cn(
-          'w-full object-cover transition-transform duration-240 ease-surface-enter group-hover:scale-[1.03]',
-          featuredWideOnTablet ? 'h-36 md:h-44 lg:h-40' : 'h-36 md:h-40',
+          'w-full object-cover transition-transform duration-240 ease-surface-enter group-hover:scale-[1.06]',
+          featuredWideOnTablet ? 'h-48 md:h-44 lg:h-48' : 'h-48',
         )}
       />
     </div>
 
     <div
       class={cn(
-        'flex flex-col gap-2 md:gap-2.5 lg:gap-3',
+        'flex flex-col gap-2.5',
         featuredWideOnTablet &&
           'md:col-span-7 md:justify-between md:h-full lg:justify-start lg:h-auto',
       )}
     >
-      <div class="flex flex-col gap-2 md:gap-2.5 lg:gap-3">
+      <div class="flex flex-col gap-2.5">
         <header class="flex items-start justify-between gap-3">
-          <div class="flex flex-col gap-0.5 md:gap-1">
+          <div class="flex flex-col gap-1">
             <h3 class="font-headline text-title-lg text-light-on-surface">
               {project.title}
             </h3>
@@ -83,7 +87,7 @@
             </p>
           </div>
           <span
-            class="text-mono-sm text-light-secondary shrink-0 font-mono tabular-nums"
+            class="text-mono-sm text-light-primary shrink-0 font-mono tabular-nums"
           >
             {project.year}
           </span>
@@ -98,9 +102,11 @@
 
       {#if featuredWideOnTablet}
         <footer
-          class="hidden items-center justify-between gap-4 pt-1 md:flex lg:hidden"
+          class="border-light-outline-variant/70 hidden items-center justify-between gap-4 border-t border-dashed pt-3 md:flex lg:hidden"
         >
-          <span class="text-mono-sm text-light-outline font-mono">
+          <span
+            class="bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant rounded-full px-2.5 py-0.5"
+          >
             {project.category}
           </span>
           <a
@@ -112,7 +118,7 @@
             <HugeiconsIcon
               icon={ArrowRight02Icon}
               size={16}
-              className="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-0.5"
+              className="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
             />
           </a>
         </footer>
@@ -122,11 +128,13 @@
 
   <footer
     class={cn(
-      'pt-1 flex items-center justify-between gap-4',
+      'pt-3 border-t border-dashed border-light-outline-variant/70 flex items-center justify-between gap-4',
       featuredWideOnTablet && 'md:hidden lg:flex',
     )}
   >
-    <span class="text-mono-sm text-light-outline font-mono">
+    <span
+      class="bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant rounded-full px-2.5 py-0.5"
+    >
       {project.category}
     </span>
     <a
@@ -138,7 +146,7 @@
       <HugeiconsIcon
         icon={ArrowRight02Icon}
         size={16}
-        className="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-0.5"
+        className="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
       />
     </a>
   </footer>

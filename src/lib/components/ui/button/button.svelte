@@ -3,25 +3,24 @@
     HTMLAnchorAttributes,
     HTMLButtonAttributes,
   } from 'svelte/elements';
-  import { type VariantProps, tv } from 'tailwind-variants';
-
-  import { cn, type WithElementRef } from '#lib/utils';
+  import { cn, tv, type VariantProps, type WithElementRef } from '#lib/utils';
 
   export const buttonVariants = tv({
     base: 'group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-transparent font-label text-label-lg transition-all duration-150 ease-state-change select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
     variants: {
       variant: {
         default:
-          'bg-light-primary border-light-primary/80 text-light-on-primary shadow-[0_2px_10px_-2px_rgba(242,202,80,0.25)] hover:brightness-105 hover:-translate-y-px active:translate-y-0',
+          'bg-light-primary border-light-on-surface/25 text-light-on-primary shadow-[3px_4px_0px_0px_rgba(115,92,0,0.22)] hover:-translate-y-0.5 hover:brightness-105 active:translate-x-[1px] active:translate-y-[2px] active:shadow-none',
         secondary:
-          'bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container-high hover:text-light-primary',
-        soft: 'bg-light-primary/15 text-light-primary hover:bg-light-primary hover:text-light-on-primary',
+          'bg-light-surface-container-lowest border-light-outline-variant/85 text-light-on-surface shadow-[3px_4px_0px_0px_rgba(115,92,0,0.12)] hover:-translate-y-0.5 hover:bg-light-surface-container-high hover:text-light-primary active:translate-x-[1px] active:translate-y-[2px] active:shadow-none',
+        soft: 'bg-light-primary/15 border-light-primary/45 text-light-primary shadow-[2px_3px_0px_0px_rgba(115,92,0,0.18)] hover:-translate-y-0.5 hover:bg-light-primary hover:text-light-on-primary active:translate-x-[1px] active:translate-y-[2px] active:shadow-none',
         outline:
-          'border-light-outline-variant bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-container',
-        ghost: 'bg-transparent text-light-on-surface hover:text-light-primary',
+          'border-light-outline-variant/80 bg-light-surface-container-lowest text-light-on-surface shadow-[2px_2px_0px_0px_rgba(115,92,0,0.12)] hover:-translate-y-0.5 hover:bg-light-surface-container hover:text-light-primary active:translate-x-[1px] active:translate-y-[2px] active:shadow-none',
+        ghost:
+          'bg-transparent text-light-on-surface hover:bg-light-surface-container-high/60 hover:text-light-primary',
         destructive:
-          'bg-light-error/10 text-light-error hover:bg-light-error/20',
-        link: 'text-light-primary underline-offset-4 hover:underline',
+          'bg-light-error/10 border-light-error/35 text-light-error shadow-[2px_3px_0px_0px_rgba(186,26,26,0.14)] hover:-translate-y-0.5 hover:bg-light-error hover:text-light-on-error active:translate-x-[1px] active:translate-y-[2px] active:shadow-none',
+        link: 'text-light-primary underline decoration-dashed decoration-light-primary/60 underline-offset-4 hover:decoration-light-primary',
       },
       size: {
         default: 'px-5 py-2.5',
