@@ -4,10 +4,13 @@
 
   import CloudscaleLogo from '#lib/components/icons/CloudscaleLogo.svelte';
   import FincoreLogo from '#lib/components/icons/FincoreLogo.svelte';
+  import Paperclip from '#lib/components/icons/Paperclip.svelte';
   import PayrailLogo from '#lib/components/icons/PayrailLogo.svelte';
   import { Button } from '#lib/components/ui/button';
   import { Card } from '#lib/components/ui/card';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { DetailedExperienceItem } from '#lib/data/about';
+  import { cn } from '#lib/utils';
 
   interface Props {
     subtitle: string;
@@ -19,28 +22,20 @@
   const handlePrintResume = (): void => {
     window.print();
   };
-
-  const handleMouseMove = (event: MouseEvent): void => {
-    const target = event.currentTarget;
-    if (!(target instanceof HTMLElement)) return;
-    const rect = target.getBoundingClientRect();
-    target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    target.style.setProperty('--my', `${event.clientY - rect.top}px`);
-  };
 </script>
 
 <section
   id="resume"
-  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-10 md:py-12 lg:py-16"
+  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-12 lg:py-16"
 >
   <div
-    class="gap-gutter-md mb-8 flex flex-col justify-between sm:flex-row sm:items-end"
+    class="gap-gutter-md mb-10 flex flex-col justify-between sm:flex-row sm:items-end"
   >
     <div class="flex flex-col gap-2">
       <h2
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface"
       >
-        Experience &amp; Resume
+        <UnderlinedText>Experience</UnderlinedText> &amp; Resume
       </h2>
       <p class="font-body text-body-md text-light-on-surface-variant">
         {subtitle}
@@ -50,24 +45,32 @@
     <Button
       variant="secondary"
       onclick={handlePrintResume}
-      class="self-start sm:self-auto"
+      class="shrink-0 self-start rotate-1 hover:rotate-0 sm:self-auto"
     >
       <HugeiconsIcon icon={File02Icon} size={16} className="shrink-0" />
       <span>View printable resume</span>
     </Button>
   </div>
 
-  <div class="flex flex-col gap-4">
-    {#each items as item (item.id)}
+  <div class="flex flex-col gap-5">
+    {#each items as item, index (item.id)}
       <Card
         as="article"
-        interactive
-        onmousemove={handleMouseMove}
-        class="hover-spotlight grid grid-cols-1 items-start gap-4 p-6 md:grid-cols-12"
+        class={cn(
+          'group relative rounded-md p-6 border-2 border-light-on-surface/15 shadow-[4px_4px_0px_0px_rgba(115,92,0,0.14)] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1 grid grid-cols-1 md:grid-cols-12 gap-5 items-center',
+          index % 2 === 0 ? 'md:-rotate-[0.6deg]' : 'md:rotate-[0.6deg]',
+        )}
       >
+        <Paperclip
+          class="ease-state-change pointer-events-none absolute -top-3 right-4 z-10 rotate-12 transition-transform duration-150 group-hover:scale-110"
+        />
+
         <div class="flex items-start gap-3.5 md:col-span-4">
           <div
-            class="bg-light-surface-container mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm"
+            class={cn(
+              'bg-light-surface-container border border-light-on-surface/10 mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm transition-transform duration-150 ease-state-change group-hover:rotate-0',
+              index % 2 === 0 ? '-rotate-3' : 'rotate-3',
+            )}
             aria-hidden="true"
             title={item.company}
           >
@@ -80,9 +83,9 @@
             {/if}
           </div>
 
-          <div class="flex min-w-0 flex-col gap-1">
+          <div class="flex min-w-0 flex-col gap-1.5">
             <span
-              class="text-mono-sm text-light-primary font-mono tabular-nums"
+              class="bg-light-on-primary-container/30 border-light-on-surface/15 text-mono-sm text-light-primary inline-flex w-fit items-center rounded-xs border px-2 py-0.5 font-mono tabular-nums"
             >
               {item.period}
             </span>
@@ -119,7 +122,9 @@
           </div>
         </div>
 
-        <div class="flex flex-col gap-2 md:col-span-8">
+        <div
+          class="md:border-light-outline-variant/65 flex flex-col gap-2 md:col-span-8 md:border-l md:border-dashed md:pl-6"
+        >
           <p
             class="font-body text-body-md text-light-on-surface-variant text-pretty"
           >

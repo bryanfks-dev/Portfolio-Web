@@ -1,9 +1,5 @@
-import {
-  createTV,
-  cx,
-  extendTailwindMerge,
-  type VariantProps,
-} from 'tailwind-variants/config';
+import { createCn } from 'cn/config';
+import { createTV, type VariantProps } from 'tailwind-variants';
 
 const CUSTOM_TEXT_SIZES = [
   'display-lg',
@@ -21,20 +17,15 @@ const CUSTOM_TEXT_SIZES = [
   'mono-sm',
 ] as const;
 
-const twMergeConfig = {
+export const cn = createCn({
   extend: {
     classGroups: {
       'font-size': [{ text: [...CUSTOM_TEXT_SIZES] }],
     },
   },
-};
+});
 
-const customTwMerge = extendTailwindMerge(twMergeConfig);
-
-export const cn = (...inputs: Parameters<typeof cx>): string =>
-  customTwMerge(cx(inputs));
-
-export const tv = createTV({ twMergeConfig });
+export const tv = createTV({ twMerge: false });
 
 export type { VariantProps };
 

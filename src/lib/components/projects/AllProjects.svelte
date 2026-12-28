@@ -4,8 +4,10 @@
 
   import ProjectCard from '#lib/components/home/ProjectCard.svelte';
   import ReadingProgress from '#lib/components/layout/ReadingProgress.svelte';
+  import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { Card } from '#lib/components/ui/card';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import {
     ALL_PROJECTS,
     PROJECT_FILTERS,
@@ -17,6 +19,8 @@
   let activeFilter = $state<ProjectCategoryId>('all');
   let selectedProject = $state<ProjectItem | null>(null);
   let drawerRef = $state<HTMLElement | null>(null);
+
+  const pinVariants = ['left', 'center', 'right'] as const;
 
   const filteredProjects = $derived.by(() => {
     if (activeFilter === 'all') return ALL_PROJECTS;
@@ -36,13 +40,6 @@
     activeFilter = categoryId;
   };
 
-  const openProjectNotes = (project: ProjectItem): void => {
-    selectedProject = project;
-    queueMicrotask(() => {
-      drawerRef?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    });
-  };
-
   const closeProjectNotes = (): void => {
     selectedProject = null;
   };
@@ -53,13 +50,21 @@
 <!-- Page Header -->
 <section class="border-light-outline-variant/40 border-b">
   <div
-    class="md:px-gutter-xl lg:pt-section mx-auto max-w-300 px-5 pt-10 pb-10 md:pt-12 md:pb-12 lg:pb-12"
+    class="md:px-gutter-xl lg:pt-section mx-auto max-w-300 px-5 pt-10 pb-10 md:pt-12 md:pb-12"
   >
-    <div class="flex max-w-2xl flex-col gap-3">
+    <div class="flex max-w-2xl flex-col gap-4">
+      <div class="flex flex-wrap items-center gap-3.5">
+        <Badge>&gt;_ Ship Log</Badge>
+        <span
+          class="border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1"
+        >
+          Open Source &amp; Production
+        </span>
+      </div>
       <h1
         class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface"
       >
-        All Projects
+        All <UnderlinedText size="lg">Projects</UnderlinedText>
       </h1>
       <p
         class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty"
@@ -72,10 +77,12 @@
 </section>
 
 <!-- Projects Grid -->
-<section class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-10 md:py-12 lg:py-16">
+<section
+  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-12 lg:py-16"
+>
   <!-- Segmented Category Filter -->
   <div
-    class="rounded-card bg-light-surface-container-lowest mb-8 inline-flex flex-wrap items-center gap-1.5 p-1.5"
+    class="bg-light-surface-container-lowest/90 border-light-outline-variant/70 mb-10 inline-flex flex-wrap items-center gap-2 rounded-md border border-dashed p-2"
     role="tablist"
     aria-label="Filter projects by category"
   >
@@ -87,10 +94,10 @@
         aria-selected={isActive}
         onclick={() => selectFilter(filter.id)}
         class={cn(
-          'px-3.5 py-2 rounded-sm font-label text-label-lg whitespace-nowrap inline-flex items-center gap-2 transition-colors duration-150 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer',
+          'px-3.5 py-2 rounded-sm border font-label text-label-lg whitespace-nowrap inline-flex items-center gap-2 transition-all duration-150 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer',
           isActive
-            ? 'bg-light-surface-container-high text-light-on-surface'
-            : 'bg-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container/60',
+            ? 'bg-light-on-primary-container/30 border-light-on-surface/20 text-light-on-surface shadow-[2px_2px_0px_0px_rgba(115,92,0,0.16)] -rotate-1'
+            : 'bg-transparent border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container/60',
         )}
       >
         <span>{filter.label}</span>
@@ -109,10 +116,14 @@
   </div>
 
   <div
-    class="grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-6"
+    class="grid grid-cols-1 items-stretch gap-8 pt-2 md:grid-cols-2 lg:grid-cols-3"
   >
-    {#each filteredProjects as project (project.id)}
-      <ProjectCard {project} />
+    {#each filteredProjects as project, index (project.id)}
+      <ProjectCard
+        {project}
+        pinVariant={pinVariants[index % pinVariants.length]}
+        tiltIndex={index}
+      />
     {/each}
   </div>
 

@@ -105,7 +105,7 @@
           class="border-light-outline-variant/70 hidden items-center justify-between gap-4 border-t border-dashed pt-3 md:flex lg:hidden"
         >
           <span
-            class="bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant rounded-full px-2.5 py-0.5"
+            class="bg-light-surface-container text-mono-sm text-light-on-surface-variant rounded-full px-2.5 py-0.5 font-mono"
           >
             {project.category}
           </span>
@@ -133,7 +133,7 @@
     )}
   >
     <span
-      class="bg-light-surface-container font-mono text-mono-sm text-light-on-surface-variant rounded-full px-2.5 py-0.5"
+      class="bg-light-surface-container text-mono-sm text-light-on-surface-variant rounded-full px-2.5 py-0.5 font-mono"
     >
       {project.category}
     </span>

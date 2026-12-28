@@ -2,7 +2,7 @@
   import { ArrowRight02Icon, Cancel01Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import NavUnderline from '#lib/components/icons/NavUnderline.svelte';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import { Button } from '#lib/components/ui/button';
   import { Card } from '#lib/components/ui/card';
   import type { ProjectItem } from '#lib/data/projects';
@@ -37,12 +37,7 @@
         class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface"
       >
         Things I've
-        <span class="relative inline-block">
-          Shipped
-          <NavUnderline
-            class="text-light-primary/75 absolute -bottom-1 left-0 h-2.5 w-full"
-          />
-        </span>
+        <UnderlinedText>Shipped</UnderlinedText>
       </h2>
       <p
         class="font-body text-body-md text-light-on-surface-variant max-w-md text-balance lg:max-w-xl"
@@ -54,7 +49,7 @@
     <Button
       href="/projects"
       variant="secondary"
-      class="shrink-0 self-start rotate-1 hover:rotate-0 md:self-auto"
+      class="shrink-0 rotate-1 self-start hover:rotate-0 md:self-auto"
     >
       <span>View all projects</span>
       <HugeiconsIcon

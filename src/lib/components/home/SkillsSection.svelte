@@ -2,7 +2,8 @@
   import { DashedLineCircleIcon, StarIcon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import NavUnderline from '#lib/components/icons/NavUnderline.svelte';
+  import { TapeAccent } from '#lib/components/ui/tape-accent';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { SkillCategory } from '#lib/data/skills';
   import { cn } from '#lib/utils';
 
@@ -24,12 +25,7 @@
         <h2
           class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface"
         >
-          <span class="relative inline-block">
-            Tools
-            <NavUnderline
-              class="text-light-primary/75 absolute -bottom-1 left-0 h-2.5 w-full"
-            />
-          </span>
+          <UnderlinedText>Tools</UnderlinedText>
           of the Trade
         </h2>
         <p class="font-body text-body-md text-light-on-surface-variant mt-1">
@@ -70,13 +66,12 @@
         <div
           class="bg-light-surface-container-lowest border-light-outline-variant/70 relative flex flex-col gap-4 rounded-md border p-5 pt-6"
         >
-          <span
+          <TapeAccent
             class={cn(
-              'pointer-events-none absolute -top-2.5 left-1/2 -translate-x-1/2 w-16 h-5 bg-light-on-primary-container/45 border border-light-on-surface/10 rounded-xs backdrop-blur-[1px]',
+              '-top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 bg-light-on-primary-container/45 backdrop-blur-[1px]',
               tapeTilts[categoryIndex % tapeTilts.length],
             )}
-            aria-hidden="true"
-          ></span>
+          />
           <div
             class="border-light-outline-variant/70 border-b border-dashed pb-2.5"
           >

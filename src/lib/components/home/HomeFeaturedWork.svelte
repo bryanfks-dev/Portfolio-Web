@@ -1,9 +1,9 @@
 <script lang="ts">
   import ReadingProgress from '#lib/components/layout/ReadingProgress.svelte';
-  import { FEATURED_PROJECTS } from '#lib/data/projects';
-  import { SKILL_CATEGORIES } from '#lib/data/skills';
   import { RECENT_EXPERIENCE } from '#lib/data/about';
+  import { FEATURED_PROJECTS } from '#lib/data/projects';
   import { SITE_PROFILE, SOCIAL_LINKS } from '#lib/data/site';
+  import { SKILL_CATEGORIES } from '#lib/data/skills';
 
   import ExperienceSection from './ExperienceSection.svelte';
   import HeroSection from './HeroSection.svelte';

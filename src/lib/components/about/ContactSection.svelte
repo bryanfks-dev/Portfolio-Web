@@ -6,7 +6,9 @@
   import { Button } from '#lib/components/ui/button';
   import { Card } from '#lib/components/ui/card';
   import { Input } from '#lib/components/ui/input';
+  import { TapeAccent } from '#lib/components/ui/tape-accent';
   import { Textarea } from '#lib/components/ui/textarea';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
 
   interface Props {
     title: string;
@@ -22,6 +24,19 @@
   let senderEmail = $state('');
   let details = $state('');
   let copyResetTimer: ReturnType<typeof setTimeout> | null = null;
+
+  const titleParts = $derived.by(() => {
+    const marker = 'touch';
+    const index = title.indexOf(marker);
+    if (index === -1) {
+      return { before: title, underlined: '', after: '' };
+    }
+    return {
+      before: title.slice(0, index),
+      underlined: marker,
+      after: title.slice(index + marker.length),
+    };
+  });
 
   const copyEmail = (): void => {
     if (navigator.clipboard?.writeText) {
@@ -44,14 +59,6 @@
     details = '';
   };
 
-  const handleMouseMove = (event: MouseEvent): void => {
-    const target = event.currentTarget;
-    if (!(target instanceof HTMLElement)) return;
-    const rect = target.getBoundingClientRect();
-    target.style.setProperty('--mx', `${event.clientX - rect.left}px`);
-    target.style.setProperty('--my', `${event.clientY - rect.top}px`);
-  };
-
   onDestroy(() => {
     if (copyResetTimer) {
       clearTimeout(copyResetTimer);
@@ -61,14 +68,16 @@
 
 <section
   id="contact"
-  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-10 md:py-12 lg:py-16"
+  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-12 lg:py-16"
 >
   <div class="gap-gutter-xl grid grid-cols-1 items-start lg:grid-cols-12">
     <div class="gap-gutter-md flex flex-col lg:col-span-5">
       <h2
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface"
       >
-        {title}
+        {titleParts.before}{#if titleParts.underlined}
+          <UnderlinedText>{titleParts.underlined}</UnderlinedText>
+        {/if}{titleParts.after}
       </h2>
       <p
         class="font-body text-body-md text-light-on-surface-variant text-pretty"
@@ -76,7 +85,9 @@
         {description}
       </p>
 
-      <Card class="flex-row items-center justify-between gap-3 p-4">
+      <Card
+        class="border-light-primary/45 ease-state-change flex-row items-center justify-between gap-3 rounded-md border-2 border-dashed p-4 shadow-[3px_3px_0px_0px_rgba(115,92,0,0.10)] transition-transform duration-150 hover:rotate-0 md:-rotate-1"
+      >
         <div class="flex flex-col">
           <span class="font-label text-label-sm text-light-on-surface-variant">
             Direct email
@@ -87,11 +98,11 @@
         </div>
 
         <Button
-          variant="ghost"
+          variant="soft"
           size="icon-lg"
           onclick={copyEmail}
           aria-label="Copy email address"
-          class="bg-light-surface-container hover:bg-light-surface-container-high hover:text-light-on-surface"
+          class="bg-light-on-primary-container/30 border-light-on-surface/15 text-light-primary shadow-none hover:bg-light-primary hover:text-light-on-primary"
         >
           <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} size={18} />
         </Button>
@@ -105,7 +116,12 @@
     </div>
 
     <div class="lg:col-span-7">
-      <Card onmousemove={handleMouseMove} class="hover-spotlight p-6">
+      <Card
+        class="border-light-on-surface/15 ease-surface-enter relative rounded-md border-2 p-6 pt-7 shadow-[5px_5px_0px_0px_rgba(115,92,0,0.15)] transition-transform duration-240 hover:rotate-0 md:rotate-[0.5deg]"
+      >
+        <TapeAccent class="-top-2.5 left-8 h-4 w-16 -rotate-6" />
+        <TapeAccent class="-top-2.5 right-8 h-4 w-16 rotate-6" />
+
         <form onsubmit={handleSubmit} class="flex flex-col gap-5">
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label class="flex flex-col gap-1.5">
@@ -158,7 +174,7 @@
             <span class="text-mono-sm text-light-on-surface-variant font-mono">
               Replies typically within 24 hours
             </span>
-            <Button type="submit">
+            <Button type="submit" class="-rotate-1 hover:rotate-0">
               <span>Send inquiry</span>
             </Button>
           </div>

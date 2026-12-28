@@ -2,9 +2,9 @@
   import { ArrowRight02Icon, File01Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import NavUnderline from '#lib/components/icons/NavUnderline.svelte';
   import Paperclip from '#lib/components/icons/Paperclip.svelte';
   import QuestionMarkSketch from '#lib/components/icons/QuestionMarkSketch.svelte';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import { Card } from '#lib/components/ui/card';
   import type { ExperienceItem } from '#lib/data/about';
   import { cn } from '#lib/utils';
@@ -27,12 +27,7 @@
         class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface"
       >
         Where I've
-        <span class="relative inline-block">
-          Been
-          <NavUnderline
-            class="text-light-primary/75 absolute -bottom-1 left-0 h-2.5 w-full"
-          />
-        </span>
+        <UnderlinedText>Been</UnderlinedText>
         <QuestionMarkSketch
           class="text-light-primary -mt-1 ml-0.5 inline-block h-7 w-5 rotate-6 align-middle"
         />
@@ -73,7 +68,7 @@
             class="border-light-outline-variant/70 border-b border-dashed pb-2"
           >
             <span
-              class="bg-light-on-primary-container/30 border-light-on-surface/20 font-mono text-mono-sm text-light-on-surface inline-flex items-center rounded-sm border px-2 py-0.5 tabular-nums"
+              class="bg-light-on-primary-container/30 border-light-on-surface/20 text-mono-sm text-light-on-surface inline-flex items-center rounded-sm border px-2 py-0.5 font-mono tabular-nums"
             >
               {item.period}
             </span>
@@ -85,7 +80,9 @@
           <p class="font-body text-label-lg text-light-primary">
             {item.company}
           </p>
-          <p class="font-body text-body-md text-light-on-surface-variant pt-0.5">
+          <p
+            class="font-body text-body-md text-light-on-surface-variant pt-0.5"
+          >
             {item.summary}
           </p>
         </Card>
