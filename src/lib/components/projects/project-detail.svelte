@@ -99,7 +99,7 @@
 
 <!-- Hero Preview Image -->
 <section
-  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 pt-10 pb-8 md:pt-12 md:pb-10"
+  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 pt-8 pb-6 md:pt-12 md:pb-10"
 >
   <Dialog.Root>
     <div
@@ -151,8 +151,8 @@
 </section>
 
 <!-- Metadata Strip -->
-<section class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 pb-12">
-  <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">
+<section class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 pb-8 md:pb-10 lg:pb-12">
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
     <Card
       class="border-light-on-surface/15 ease-state-change flex flex-col gap-1.5 rounded-md border-2 p-4 shadow-[4px_4px_0px_0px_rgba(115,92,0,0.12)] transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:-rotate-1"
     >

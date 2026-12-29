@@ -78,11 +78,11 @@
 
 <!-- Projects Grid -->
 <section
-  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-12 lg:py-16"
+  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-10 md:py-12 lg:py-16"
 >
   <!-- Segmented Category Filter -->
   <div
-    class="bg-light-surface-container-lowest/90 border-light-outline-variant/70 mb-10 inline-flex flex-wrap items-center gap-2 rounded-md border border-dashed p-2"
+    class="bg-light-surface-container-lowest/90 border-light-outline-variant/70 mb-8 flex w-full flex-wrap items-center gap-1.5 rounded-md border border-dashed p-1.5 sm:inline-flex sm:w-auto sm:gap-2 sm:p-2 lg:mb-10"
     role="tablist"
     aria-label="Filter projects by category"
   >
@@ -116,7 +116,7 @@
   </div>
 
   <div
-    class="grid grid-cols-1 items-stretch gap-8 pt-2 md:grid-cols-2 lg:grid-cols-3"
+    class="grid grid-cols-1 items-stretch gap-6 pt-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
   >
     {#each filteredProjects as project, index (project.id)}
       <ProjectCard

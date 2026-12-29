@@ -46,9 +46,9 @@
   <div
     class="md:px-gutter-xl lg:pt-section mx-auto max-w-300 px-5 pt-10 pb-12 md:pt-12"
   >
-    <div class="gap-gutter-xl grid grid-cols-1 items-start lg:grid-cols-12">
+    <div class="gap-gutter-xl grid grid-cols-1 items-start md:grid-cols-12">
       <!-- Left Column: Portrait + Quick Facts -->
-      <div class="gap-gutter-lg flex flex-col lg:col-span-4">
+      <div class="gap-gutter-lg flex flex-col md:col-span-5 lg:col-span-4">
         <div class="group relative">
           <div
             class="bg-light-primary/20 border-light-primary/40 ease-surface-enter absolute inset-0 rotate-3 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border transition-transform duration-240 group-hover:rotate-6"
@@ -103,7 +103,7 @@
       </div>
 
       <!-- Right Column: Bio + Core Stack -->
-      <div class="gap-gutter-lg flex flex-col lg:col-span-8">
+      <div class="gap-gutter-lg flex flex-col md:col-span-7 lg:col-span-8">
         <div class="flex flex-wrap items-center gap-3.5">
           <Badge>&gt;_ About Me</Badge>
           <span
