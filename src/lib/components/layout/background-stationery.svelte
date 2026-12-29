@@ -11,12 +11,12 @@
     <StationeryDoodle
       variant="pencil"
       size="md"
-      class="hidden 2xl:block absolute top-16 -left-24 rotate-18 opacity-65 drop-shadow-sm dark:opacity-55"
+      class="absolute top-16 -left-24 hidden rotate-18 opacity-65 drop-shadow-sm 2xl:block dark:opacity-55"
     />
     <StationeryDoodle
       variant="ruler"
       size="md"
-      class="hidden 2xl:block absolute top-28 -left-28 -rotate-12 opacity-55 drop-shadow-sm dark:opacity-45"
+      class="absolute top-28 -left-28 hidden -rotate-12 opacity-55 drop-shadow-sm 2xl:block dark:opacity-45"
     />
     <StationeryDoodle
       variant="blueprint-card"
@@ -40,7 +40,7 @@
     <StationeryDoodle
       variant="blueprint-card"
       size="md"
-      class="hidden md:block absolute top-[70%] left-[42%] -rotate-4 opacity-45 drop-shadow-sm dark:opacity-35"
+      class="absolute top-[70%] left-[42%] hidden -rotate-4 opacity-45 drop-shadow-sm md:block dark:opacity-35"
     />
     <StationeryDoodle
       variant="highlighter"
@@ -67,12 +67,12 @@
     <StationeryDoodle
       variant="schema-note"
       size="md"
-      class="hidden 2xl:block absolute bottom-24 -left-24 rotate-4 opacity-55 drop-shadow-sm dark:opacity-45"
+      class="absolute bottom-24 -left-24 hidden rotate-4 opacity-55 drop-shadow-sm 2xl:block dark:opacity-45"
     />
     <StationeryDoodle
       variant="scissors"
       size="md"
-      class="hidden 2xl:block absolute -right-24 bottom-20 rotate-16 opacity-60 drop-shadow-sm dark:opacity-50"
+      class="absolute -right-24 bottom-20 hidden rotate-16 opacity-60 drop-shadow-sm 2xl:block dark:opacity-50"
     />
   </div>
 </div>

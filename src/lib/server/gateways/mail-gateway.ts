@@ -15,9 +15,6 @@ export interface SendEmailResult {
   readonly rejected: readonly string[];
 }
 
-/**
- * Mail gateway adapting MailTransporter operations to domain types.
- */
 export class MailGateway {
   constructor(private readonly mailTransporter: MailTransporter) {}
 

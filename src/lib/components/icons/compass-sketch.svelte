@@ -16,7 +16,13 @@
   {...rest}
 >
   <!-- Soft shadow -->
-  <ellipse cx="38" cy="103" rx="24" ry="3" fill="rgba(var(--shadow-tint), 0.14)" />
+  <ellipse
+    cx="38"
+    cy="103"
+    rx="24"
+    ry="3"
+    fill="rgba(var(--shadow-tint), 0.14)"
+  />
 
   <!-- Top handle knob -->
   <rect

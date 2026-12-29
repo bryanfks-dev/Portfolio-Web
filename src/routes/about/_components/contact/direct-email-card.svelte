@@ -19,10 +19,12 @@
     if (navigator.clipboard?.writeText) {
       navigator.clipboard.writeText(email).catch(() => {});
     }
+
     copied = true;
     if (copyResetTimer) {
       clearTimeout(copyResetTimer);
     }
+
     copyResetTimer = setTimeout(() => {
       copied = false;
     }, 2000);
@@ -36,7 +38,7 @@
 </script>
 
 <Card.Root
-  class="filter-[drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.10))] dark:filter-[drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.18))] ease-state-change transition-transform duration-150 hover:rotate-0 md:-rotate-1"
+  class="ease-state-change filter-[drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.10))] transition-transform duration-150 hover:rotate-0 md:-rotate-1 dark:filter-[drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.18))]"
   surfaceClass="border-primary/45 border-dashed p-4"
 >
   <Card.Content class="flex items-center justify-between gap-3">

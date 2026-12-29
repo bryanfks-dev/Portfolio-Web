@@ -1,5 +1,8 @@
 <script lang="ts">
+  import type { PageProps } from './$types';
   import AboutAndContact from './_components/about-and-contact.svelte';
+
+  let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
@@ -15,4 +18,4 @@
   />
 </svelte:head>
 
-<AboutAndContact />
+<AboutAndContact contactForm={data.form} />

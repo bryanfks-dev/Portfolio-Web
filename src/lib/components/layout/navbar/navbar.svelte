@@ -59,7 +59,7 @@
         <HugeiconsIcon
           icon={Mail01Icon}
           size={16}
-          class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+          class="ease-state-change shrink-0 transition-transform duration-150 group-hover:-rotate-12"
         />
         <span>Get in touch</span>
       </Button>

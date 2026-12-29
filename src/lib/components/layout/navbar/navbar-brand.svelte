@@ -27,9 +27,7 @@
     size="sm"
     class="ease-state-change transition-transform duration-150"
   />
-  <span
-    class="font-headline text-title-lg text-on-surface tracking-tight"
-  >
+  <span class="font-headline text-title-lg text-on-surface tracking-tight">
     {brandParts.prefix}{#if brandParts.suffix}
       <span class="text-primary">
         {brandParts.suffix}

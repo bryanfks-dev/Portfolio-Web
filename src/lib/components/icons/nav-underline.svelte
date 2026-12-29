@@ -46,8 +46,7 @@
     <path
       d="M3 7.5C65 4.5 155 4.5 217 7"
       stroke="currentColor"
-      stroke-width="7"
-      stroke-opacity="0.38"
+      stroke-width="8"
       stroke-linecap="round"
     />
   {:else}

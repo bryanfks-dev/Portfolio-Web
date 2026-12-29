@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { ArrowRight02Icon, File01Icon } from "@hugeicons/core-free-icons";
-  import { HugeiconsIcon } from "@hugeicons/svelte";
+  import { ArrowRight02Icon, File01Icon } from '@hugeicons/core-free-icons';
+  import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import { SketchMark } from "#lib/components/ui/sketch-mark";
-  import { UnderlinedText } from "#lib/components/ui/underlined-text";
-  import type { ExperienceItem } from "#lib/data/about";
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import { SketchMark } from '#lib/components/ui/sketch-mark';
+  import type { ExperienceItem } from '#lib/data/about';
 
-  import ExperienceCard from "./experience-card.svelte";
+  import ExperienceCard from './experience-card.svelte';
 
   interface Props {
     items: readonly ExperienceItem[];
@@ -24,11 +24,8 @@
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
         Where I've
-        <UnderlinedText>Been</UnderlinedText>
-        <SketchMark
-          variant="question"
-          class="-mt-1 ml-0.5 align-middle"
-        />
+        <HighlightedText>Been</HighlightedText>
+        <SketchMark variant="question" class="-mt-1 ml-0.5 align-middle" />
       </h2>
 
       <a
@@ -38,13 +35,13 @@
         <HugeiconsIcon
           icon={File01Icon}
           size={16}
-          class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+          class="ease-state-change shrink-0 transition-transform duration-150 group-hover:-rotate-12"
         />
         <span>View full resume &amp; bio</span>
         <HugeiconsIcon
           icon={ArrowRight02Icon}
           size={16}
-          class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+          class="ease-state-change shrink-0 transition-transform duration-150 group-hover:translate-x-1"
         />
       </a>
     </div>

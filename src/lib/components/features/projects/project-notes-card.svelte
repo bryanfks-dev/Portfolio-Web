@@ -21,9 +21,7 @@
   surfaceClass="gap-4 p-6"
 >
   <Card.Header class="gap-1">
-    <span class="text-mono-sm text-secondary font-mono">
-      PROJECT NOTES
-    </span>
+    <span class="text-mono-sm text-secondary font-mono">PROJECT NOTES</span>
     <Card.Title class="font-headline text-headline-md text-on-surface">
       <svelte:element this={headingTag}>{project.title}</svelte:element>
     </Card.Title>

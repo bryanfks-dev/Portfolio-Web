@@ -16,7 +16,13 @@
   {...rest}
 >
   <!-- Soft shadow -->
-  <ellipse cx="32" cy="56" rx="25" ry="4" fill="rgba(var(--shadow-tint), 0.16)" />
+  <ellipse
+    cx="32"
+    cy="56"
+    rx="25"
+    ry="4"
+    fill="rgba(var(--shadow-tint), 0.16)"
+  />
 
   <!-- Tape roll -->
   <circle

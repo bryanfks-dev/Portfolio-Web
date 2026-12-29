@@ -42,6 +42,6 @@ export default defineConfig(({ mode }) => {
       cssMinify: 'lightningcss',
       sourcemap: false,
       reportCompressedSize: false,
-    }
+    },
   };
 });

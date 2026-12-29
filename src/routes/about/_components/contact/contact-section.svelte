@@ -1,7 +1,8 @@
 <script lang="ts">
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
 
+  import type { ContactSuperForm } from '../../_schemas/contact';
   import ContactFormCard from './contact-form-card.svelte';
   import DirectEmailCard from './direct-email-card.svelte';
 
@@ -9,9 +10,10 @@
     title: string;
     description: string;
     email: string;
+    contactForm: ContactSuperForm;
   }
 
-  let { title, description, email }: Props = $props();
+  let { title, description, email, contactForm }: Props = $props();
 
   const titleParts = $derived.by(() => {
     const marker = 'touch';
@@ -19,6 +21,7 @@
     if (index === -1) {
       return { before: title, underlined: '', after: '' };
     }
+
     return {
       before: title.slice(0, index),
       underlined: marker,
@@ -37,7 +40,9 @@
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
         {titleParts.before}{#if titleParts.underlined}
-          <UnderlinedText variant="squiggle">{titleParts.underlined}</UnderlinedText>
+          <HighlightedText variant="squiggle">
+            {titleParts.underlined}
+          </HighlightedText>
         {/if}{titleParts.after}<SketchMark
           variant="exclamation"
           class="ml-1 -translate-y-0.5"
@@ -51,7 +56,7 @@
     </div>
 
     <div class="lg:col-span-7">
-      <ContactFormCard />
+      <ContactFormCard {contactForm} />
     </div>
   </div>
 </section>

@@ -8,7 +8,6 @@ export interface MailTransporterConfig {
 
 export class MailTransporter {
   private cachedTransporter: Transporter<SentMessageInfo> | null = null;
-  private cachedCredentialsKey = '';
 
   constructor(private readonly config: MailTransporterConfig) {}
 
@@ -30,12 +29,11 @@ export class MailTransporter {
   }
 
   getTransporter(): Transporter<SentMessageInfo> {
-    const { user, pass } = this.getValidatedConfig();
-    const credentialsKey = `${user}:${pass}`;
-
-    if (this.cachedTransporter && this.cachedCredentialsKey === credentialsKey) {
+    if (this.cachedTransporter) {
       return this.cachedTransporter;
     }
+
+    const { user, pass } = this.getValidatedConfig();
 
     this.cachedTransporter = nodemailer.createTransport({
       service: 'gmail',
@@ -44,7 +42,6 @@ export class MailTransporter {
         pass,
       },
     });
-    this.cachedCredentialsKey = credentialsKey;
 
     return this.cachedTransporter;
   }

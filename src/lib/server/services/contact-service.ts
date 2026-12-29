@@ -1,7 +1,7 @@
 import type {
   MailGateway,
   SendEmailResult,
-} from "#lib/server/gateways/mail-gateway";
+} from '#lib/server/gateways/mail-gateway';
 
 export interface ContactInquiryInput {
   readonly senderName: string;
@@ -18,7 +18,7 @@ export class ContactService {
     const details = input.details.trim();
 
     if (!senderName || !senderEmail || !details) {
-      throw new Error("Sender name, email, and inquiry details are required.");
+      throw new Error('Sender name, email, and inquiry details are required.');
     }
 
     return this.mailGateway.sendEmail({
@@ -27,10 +27,10 @@ export class ContactService {
       text: [
         `Name: ${senderName}`,
         `Email: ${senderEmail}`,
-        "",
-        "Details:",
+        '',
+        'Details:',
         details,
-      ].join("\n"),
+      ].join('\n'),
     });
   }
 }

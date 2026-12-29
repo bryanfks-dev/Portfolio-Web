@@ -2,8 +2,8 @@
   import type { Picture } from 'vite-imagetools';
 
   import { Badge } from '#lib/components/ui/badge';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { AboutFactItem, AboutStackItem } from '#lib/data/about';
 
   import CoreStackCard from './core-stack-card.svelte';
@@ -71,15 +71,22 @@
       <!-- Right Column: Bio + Core Stack -->
       <div class="gap-gutter-lg flex flex-col md:col-span-7 lg:col-span-8">
         <div class="flex flex-wrap items-center gap-3.5">
-          <Badge>&gt;_ About Me</Badge>
-          <Badge variant="dashed" tilt="none">Seattle · Systems &amp; Backend</Badge>
+          <HighlightedText
+            variant="marker"
+            class="text-mono-sm text-primary font-mono tracking-wider uppercase tabular-nums"
+          >
+            &gt;_ About Me
+          </HighlightedText>
+          <Badge variant="dashed" tilt="none">
+            Seattle · Systems &amp; Backend
+          </Badge>
         </div>
 
         <h1
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance"
         >
           {titleParts.before}{#if titleParts.underlined}
-            <UnderlinedText size="lg">{titleParts.underlined}</UnderlinedText>
+            <HighlightedText size="lg">{titleParts.underlined}</HighlightedText>
           {/if}{titleParts.after}
         </h1>
 
@@ -89,9 +96,7 @@
           >
             {lead}
           </p>
-          <p
-            class="font-body text-body-md text-on-surface-variant text-pretty"
-          >
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
             {philosophy}
           </p>
         </div>

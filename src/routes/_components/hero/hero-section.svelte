@@ -1,17 +1,17 @@
 <script lang="ts">
-  import type { Picture } from 'vite-imagetools';
   import {
     ArrowRight02Icon,
     CommandLineIcon,
     Mail01Icon,
   } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
+  import type { Picture } from 'vite-imagetools';
 
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SocialLink } from '#lib/components/ui/social-link';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { SocialLinkItem } from '#lib/data/site';
 
   import HeroAvatar from './hero-avatar.svelte';
@@ -58,16 +58,19 @@
 </script>
 
 <section class="border-outline-variant/40 border-b">
-  <div
-    class="px-gutter-lg lg:px-page-margin max-w-page mx-auto pt-14 pb-16"
-  >
+  <div class="px-gutter-lg lg:px-page-margin max-w-page mx-auto pt-14 pb-16">
     <!-- Top Editorial Headline -->
     <div class="pb-10">
       <div class="mb-5 flex flex-wrap items-center gap-3.5">
-        <Badge>
-          <HugeiconsIcon icon={CommandLineIcon} size={14} class="shrink-0" />
-          <span>Build · Ship · Repeat</span>
-        </Badge>
+        <HighlightedText
+          variant="marker"
+          class="text-mono-sm text-primary font-mono tracking-wider uppercase tabular-nums"
+        >
+          <span class="inline-flex items-center gap-1.5">
+            <HugeiconsIcon icon={CommandLineIcon} size={14} class="shrink-0" />
+            <span>Build · Ship · Repeat</span>
+          </span>
+        </HighlightedText>
         <Badge variant="dashed" tilt="none">{specialty}</Badge>
       </div>
       <h1
@@ -75,7 +78,9 @@
       >
         <span class="text-primary">{headlineHighlight}</span>
         {headlineParts.before}{#if headlineParts.underlined}
-          <UnderlinedText size="lg">{headlineParts.underlined}</UnderlinedText>
+          <HighlightedText size="lg">
+            {headlineParts.underlined}
+          </HighlightedText>
         {/if}{headlineParts.after}
       </h1>
     </div>
@@ -129,7 +134,7 @@
             <SocialLink
               {social}
               tilt={index % 2 === 0 ? 'left' : 'right'}
-              class="ease-state-change transition-all duration-150 [&_svg]:transition-transform [&_svg]:duration-150 [&_svg]:ease-state-change [&>span:last-child]:transition-transform [&>span:last-child]:duration-150 [&>span:last-child]:ease-state-change"
+              class="ease-state-change [&_svg]:ease-state-change [&>span:last-child]:ease-state-change transition-all duration-150 [&_svg]:transition-transform [&_svg]:duration-150 [&>span:last-child]:transition-transform [&>span:last-child]:duration-150"
             />
           {/each}
         </div>

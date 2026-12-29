@@ -5,8 +5,8 @@
   import ProjectCard from '#lib/components/features/projects/project-card.svelte';
   import ProjectNotesCard from '#lib/components/features/projects/project-notes-card.svelte';
   import { Button } from '#lib/components/ui/button';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { ProjectItem } from '#lib/data/projects';
 
   interface Props {
@@ -36,7 +36,7 @@
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
         Things I've
-        <UnderlinedText variant="squiggle">Shipped</UnderlinedText><SketchMark
+        <HighlightedText variant="squiggle">Shipped</HighlightedText><SketchMark
           variant="exclamation"
           class="ml-1 -translate-y-0.5"
         />
@@ -57,14 +57,12 @@
       <HugeiconsIcon
         icon={ArrowRight02Icon}
         size={16}
-        class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+        class="ease-state-change shrink-0 transition-transform duration-150 group-hover:translate-x-1"
       />
     </Button>
   </div>
 
-  <div
-    class="grid grid-cols-1 items-stretch gap-8 pt-2 md:grid-cols-3"
-  >
+  <div class="grid grid-cols-1 items-stretch gap-8 pt-2 md:grid-cols-3">
     {#each projects as project, index (project.id)}
       <ProjectCard
         {project}

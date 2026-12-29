@@ -16,7 +16,13 @@
   {...rest}
 >
   <!-- Soft contact shadow -->
-  <ellipse cx="60" cy="28" rx="52" ry="2.2" fill="rgba(var(--shadow-tint), 0.18)" />
+  <ellipse
+    cx="60"
+    cy="28"
+    rx="52"
+    ry="2.2"
+    fill="rgba(var(--shadow-tint), 0.18)"
+  />
 
   <!-- Eraser -->
   <path
@@ -43,14 +49,47 @@
     stroke="var(--outline)"
     stroke-width="0.9"
   />
-  <line x1="21" y1="6.8" x2="21" y2="25.2" stroke="var(--outline)" stroke-width="0.9" />
-  <line x1="24" y1="6.8" x2="24" y2="25.2" stroke="var(--surface-container-lowest)" stroke-width="0.9" />
-  <line x1="26.5" y1="6.8" x2="26.5" y2="25.2" stroke="var(--outline)" stroke-width="0.9" />
+  <line
+    x1="21"
+    y1="6.8"
+    x2="21"
+    y2="25.2"
+    stroke="var(--outline)"
+    stroke-width="0.9"
+  />
+  <line
+    x1="24"
+    y1="6.8"
+    x2="24"
+    y2="25.2"
+    stroke="var(--surface-container-lowest)"
+    stroke-width="0.9"
+  />
+  <line
+    x1="26.5"
+    y1="6.8"
+    x2="26.5"
+    y2="25.2"
+    stroke="var(--outline)"
+    stroke-width="0.9"
+  />
 
   <!-- Hexagonal themed body (3 facets) -->
-  <rect x="29" y="6.5" width="56" height="6.3" fill="var(--on-primary-container)" />
+  <rect
+    x="29"
+    y="6.5"
+    width="56"
+    height="6.3"
+    fill="var(--on-primary-container)"
+  />
   <rect x="29" y="12.8" width="56" height="6.4" fill="var(--primary)" />
-  <rect x="29" y="19.2" width="56" height="6.3" fill="var(--primary-container)" />
+  <rect
+    x="29"
+    y="19.2"
+    width="56"
+    height="6.3"
+    fill="var(--primary-container)"
+  />
   <rect
     x="29"
     y="6.5"

@@ -3,8 +3,8 @@
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
   import { Button } from '#lib/components/ui/button';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { DetailedExperienceItem } from '#lib/data/about';
 
   import ExperienceCard from './experience-card.svelte';
@@ -36,7 +36,8 @@
           variant="asterisk"
           tilt="left"
           class="mr-1.5 -translate-y-0.5"
-        /><UnderlinedText variant="double">Experience</UnderlinedText> &amp; Resume
+        /><HighlightedText variant="double">Experience</HighlightedText> &amp;
+        Resume
       </h2>
       <p class="font-body text-body-md text-on-surface-variant">
         {subtitle}

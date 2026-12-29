@@ -4,3 +4,4 @@ export {
   type ThemeMode,
   type ThemeOption,
 } from './theme';
+export type { WebResponse } from './web-response';

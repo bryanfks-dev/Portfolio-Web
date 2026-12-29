@@ -294,8 +294,7 @@
 /* Blueprint Grid & Motif Backgrounds (Light Mode) */
 .bg-motif {
   background-image:
-    url('/patterns/bg-motif-traces.svg'),
-    url('/patterns/bg-motif-grid.svg');
+    url('/patterns/bg-motif-traces.svg'), url('/patterns/bg-motif-grid.svg');
   background-size:
     768px 768px,
     256px 256px;
@@ -306,8 +305,7 @@
 
 .hero-motif {
   background-image:
-    url('/patterns/hero-motif-traces.svg'),
-    url('/patterns/hero-motif-grid.svg');
+    url('/patterns/hero-motif-traces.svg'), url('/patterns/hero-motif-grid.svg');
   background-size:
     768px 768px,
     256px 256px;

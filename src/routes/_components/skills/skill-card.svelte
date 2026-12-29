@@ -38,7 +38,9 @@
       )}
     />
   {/snippet}
-  <Card.Header class="border-outline-variant/70 gap-0 border-b border-dashed pb-2.5">
+  <Card.Header
+    class="border-outline-variant/70 gap-0 border-b border-dashed pb-2.5"
+  >
     <Card.Title class="font-headline text-title-md text-primary">
       <h3>{category.title}</h3>
     </Card.Title>

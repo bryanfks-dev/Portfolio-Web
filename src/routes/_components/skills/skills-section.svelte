@@ -2,8 +2,8 @@
   import { DashedLineCircleIcon, StarIcon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { SkillCategory } from '#lib/data/skills';
 
   import SkillCard from './skill-card.svelte';
@@ -24,9 +24,11 @@
         <h2
           class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
         >
-          <SketchMark variant="hash" tilt="left" class="mr-1.5 -translate-y-0.5" /><UnderlinedText
-            variant="double">Tools</UnderlinedText
-          >
+          <SketchMark
+            variant="hash"
+            tilt="left"
+            class="mr-1.5 -translate-y-0.5"
+          /><HighlightedText variant="double">Tools</HighlightedText>
           of the Trade
         </h2>
         <p class="font-body text-body-md text-on-surface-variant mt-1">

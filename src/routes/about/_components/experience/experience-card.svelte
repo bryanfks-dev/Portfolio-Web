@@ -7,6 +7,7 @@
   import Paperclip from '#lib/components/icons/paperclip.svelte';
   import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
   import * as Card from '#lib/components/ui/card';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import type { DetailedExperienceItem } from '#lib/data/about';
   import { cn } from '#lib/utils';
 
@@ -21,8 +22,8 @@
 <Card.Root
   as="article"
   class={cn(
-    'group [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1',
-    index % 2 === 0 ? 'md:-rotate-[0.6deg]' : 'md:rotate-[0.6deg]',
+    'group filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1',
+    index % 2 === 0 ? 'md:rotate-[-0.6deg]' : 'md:rotate-[0.6deg]',
   )}
   surfaceClass="p-6"
 >
@@ -33,7 +34,7 @@
   {/snippet}
 
   <Card.Content class="grid grid-cols-1 items-center gap-5 md:grid-cols-12">
-    <div class="flex items-start gap-3.5 md:col-span-4">
+    <div class="flex items-start gap-7 md:col-span-4">
       <div
         class={cn(
           'bg-surface-container border border-on-surface/10 mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm transition-transform duration-150 ease-state-change group-hover:rotate-0',
@@ -52,11 +53,12 @@
       </div>
 
       <div class="flex min-w-0 flex-col gap-1.5">
-        <span
-          class="bg-on-primary-container/30 border-on-surface/15 text-mono-sm text-primary dark:bg-primary/15 dark:border-primary/35 inline-flex w-fit items-center rounded-xs border px-2 py-0.5 font-mono tabular-nums"
+        <HighlightedText
+          variant="marker"
+          class="text-mono-sm text-primary w-fit font-mono tabular-nums"
         >
           {item.period}
-        </span>
+        </HighlightedText>
         <h3 class="font-headline text-title-lg text-on-surface">
           {item.role}
         </h3>

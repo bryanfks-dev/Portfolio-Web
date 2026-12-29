@@ -1,7 +1,6 @@
 <script lang="ts">
-  import { ProjectDetail } from './_components/project-detail';
-
   import type { PageProps } from './$types';
+  import { ProjectDetail } from './_components/project-detail';
 
   let { data }: PageProps = $props();
 </script>

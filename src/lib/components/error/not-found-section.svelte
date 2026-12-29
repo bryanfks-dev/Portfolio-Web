@@ -3,9 +3,8 @@
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
   import error404Image from '#lib/assets/error-404-light.jpg?enhanced';
-  import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
 
   import ErrorIllustration from './error-illustration.svelte';
 </script>
@@ -17,14 +16,21 @@
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-7">
         <div class="mb-5">
-          <Badge>HTTP 404 · Lost in Transit</Badge>
+          <HighlightedText
+            variant="marker"
+            class="text-mono-sm text-primary font-mono tracking-wider uppercase tabular-nums"
+          >
+            HTTP 404 · Lost in Transit
+          </HighlightedText>
         </div>
 
         <h1
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-6 max-w-2xl text-balance"
         >
           <span class="text-primary">404</span> — That page
-          <UnderlinedText variant="squiggle" size="lg">isn't here</UnderlinedText>.
+          <HighlightedText variant="squiggle" size="lg">
+            isn't here
+          </HighlightedText>.
         </h1>
 
         <p

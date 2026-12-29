@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
+  import { createNavIndicatorCrossfade } from '#lib/components/layout/nav-indicator-transition';
   import type { NavLinkItem } from '#lib/data/site';
-  import { cn } from '#lib/utils';
+
+  import NavbarLinkItem from './navbar-link-item.svelte';
 
   interface Props {
     links: readonly NavLinkItem[];
@@ -9,6 +10,8 @@
   }
 
   let { links, activePath = '/' }: Props = $props();
+
+  const [send, receive] = createNavIndicatorCrossfade();
 </script>
 
 <nav
@@ -16,35 +19,11 @@
   class="hidden items-center gap-5 justify-self-center md:flex lg:gap-8"
 >
   {#each links as link (link.id)}
-    {@const isCurrent = link.href === activePath}
-    {#snippet linkLabel()}
-      {#if link.tabletLabel}
-        <span class="lg:hidden">{link.tabletLabel}</span>
-        <span class="hidden lg:inline">{link.label}</span>
-      {:else}
-        {link.label}
-      {/if}
-    {/snippet}
-
-    <a
-      href={link.href}
-      aria-current={isCurrent ? 'page' : undefined}
-      target={link.external ? '_blank' : undefined}
-      rel={link.external ? 'noopener noreferrer' : undefined}
-      class={cn(
-        'font-label text-label-lg ease-state-change py-1 whitespace-nowrap transition-all duration-150',
-        isCurrent
-          ? 'text-primary font-medium'
-          : 'text-on-surface-variant hover:text-on-surface hover:-translate-y-0.5',
-      )}
-    >
-      {#if isCurrent}
-        <UnderlinedText size="sm">
-          {@render linkLabel()}
-        </UnderlinedText>
-      {:else}
-        {@render linkLabel()}
-      {/if}
-    </a>
+    <NavbarLinkItem
+      {link}
+      isCurrent={link.href === activePath}
+      {send}
+      {receive}
+    />
   {/each}
 </nav>

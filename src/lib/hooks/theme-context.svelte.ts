@@ -11,31 +11,32 @@ export interface ThemeContext {
   readonly setTheme: (mode: ThemeMode) => void;
 }
 
-const readInitialTheme = (): ThemeMode => {
-  if (typeof document === 'undefined') {
-    return 'light';
-  }
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'light' || saved === 'dark') {
-      return saved;
-    }
-  } catch {
-    // Ignore storage access errors
-  }
-  return document.documentElement.dataset.theme === 'dark'
-    ? 'dark'
-    : 'light';
-};
-
 export const setThemeContext = (): ThemeContext => {
   let current = $state<ThemeMode>('light');
+
+  const readInitialTheme = (): ThemeMode => {
+    if (typeof document === 'undefined') {
+      return 'light';
+    }
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved === 'light' || saved === 'dark') {
+        return saved;
+      }
+    } catch {
+      // Ignore storage access errors
+    }
+
+    return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+  };
 
   const setTheme = (mode: ThemeMode): void => {
     current = mode;
     if (typeof document !== 'undefined') {
       document.documentElement.dataset.theme = mode;
     }
+
     try {
       localStorage.setItem(STORAGE_KEY, mode);
     } catch {
@@ -64,10 +65,12 @@ export const setThemeContext = (): ThemeContext => {
 
 export const getThemeContext = (): ThemeContext => {
   const context = getContext<ThemeContext | undefined>(THEME_CONTEXT_KEY);
+
   if (!context) {
     throw new Error(
       'getThemeContext must be called within a component wrapped by setThemeContext',
     );
   }
+
   return context;
 };

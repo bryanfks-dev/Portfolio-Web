@@ -5,7 +5,7 @@
   import error500Image from '#lib/assets/error-500-light.jpg?enhanced';
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
 
   import ErrorIllustration from './error-illustration.svelte';
 
@@ -39,7 +39,9 @@
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-6 max-w-2xl text-balance"
         >
           <span class="text-error">{status}</span> — Something broke
-          <UnderlinedText variant="squiggle" size="lg">on our end</UnderlinedText>.
+          <HighlightedText variant="squiggle" size="lg">
+            on our end
+          </HighlightedText>.
         </h1>
 
         <p

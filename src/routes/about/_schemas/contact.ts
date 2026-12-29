@@ -1,4 +1,7 @@
+import type { SuperValidated } from 'sveltekit-superforms';
 import { z } from 'zod';
+
+import type { WebResponse } from '#lib/types';
 
 export const contactSchema = z.object({
   senderName: z
@@ -19,5 +22,5 @@ export const contactSchema = z.object({
 });
 
 export type ContactFormValues = z.infer<typeof contactSchema>;
-export type ContactField = keyof ContactFormValues;
-export type FieldErrors = Partial<Record<ContactField, string>>;
+
+export type ContactSuperForm = SuperValidated<ContactFormValues, WebResponse>;

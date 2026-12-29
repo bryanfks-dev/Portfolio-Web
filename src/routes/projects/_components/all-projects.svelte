@@ -4,7 +4,7 @@
   import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import {
     ALL_PROJECTS,
     PROJECT_FILTERS,
@@ -54,13 +54,19 @@
   >
     <div class="flex max-w-2xl flex-col gap-4">
       <div class="flex flex-wrap items-center gap-3.5">
-        <Badge>&gt;_ Ship Log</Badge>
+        <HighlightedText
+          variant="marker"
+          class="text-mono-sm text-primary font-mono tracking-wider uppercase tabular-nums"
+        >
+          &gt;_ Ship Log
+        </HighlightedText>
         <Badge variant="dashed" tilt="none">Open Source &amp; Production</Badge>
       </div>
       <h1
         class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface"
       >
-        All <UnderlinedText variant="squiggle" size="lg">Projects</UnderlinedText>
+        All
+        <HighlightedText variant="squiggle" size="lg">Projects</HighlightedText>
       </h1>
       <p
         class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty"

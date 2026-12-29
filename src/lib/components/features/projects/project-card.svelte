@@ -124,7 +124,7 @@
             <HugeiconsIcon
               icon={ArrowRight02Icon}
               size={16}
-              class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+              class="ease-state-change shrink-0 transition-transform duration-150 group-hover:translate-x-1"
             />
           </a>
         </Card.Footer>
@@ -152,7 +152,7 @@
       <HugeiconsIcon
         icon={ArrowRight02Icon}
         size={16}
-        class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+        class="ease-state-change shrink-0 transition-transform duration-150 group-hover:translate-x-1"
       />
     </a>
   </Card.Footer>

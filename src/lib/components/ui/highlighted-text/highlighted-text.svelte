@@ -5,7 +5,7 @@
   import type { UnderlineVariant } from '#lib/components/icons/nav-underline.svelte';
   import { cn, tv, type VariantProps, type WithElementRef } from '#lib/utils';
 
-  export const underlinedTextVariants = tv({
+  export const highlightedTextVariants = tv({
     base: 'absolute left-0 w-full',
     variants: {
       color: {
@@ -25,20 +25,20 @@
     },
   });
 
-  export type UnderlinedTextVariant = UnderlineVariant;
-  export type UnderlinedTextColor = VariantProps<
-    typeof underlinedTextVariants
+  export type HighlightedTextVariant = UnderlineVariant;
+  export type HighlightedTextColor = VariantProps<
+    typeof highlightedTextVariants
   >['color'];
-  export type UnderlinedTextSize = VariantProps<
-    typeof underlinedTextVariants
+  export type HighlightedTextSize = VariantProps<
+    typeof highlightedTextVariants
   >['size'];
 
-  export type UnderlinedTextProps = WithElementRef<
+  export type HighlightedTextProps = WithElementRef<
     HTMLAttributes<HTMLSpanElement>
   > & {
-    variant?: UnderlinedTextVariant;
-    color?: UnderlinedTextColor;
-    size?: UnderlinedTextSize;
+    variant?: HighlightedTextVariant;
+    color?: HighlightedTextColor;
+    size?: HighlightedTextSize;
     underlineClass?: string;
     children: Snippet;
   };
@@ -56,18 +56,29 @@
     underlineClass,
     children,
     ...restProps
-  }: UnderlinedTextProps = $props();
+  }: HighlightedTextProps = $props();
 </script>
 
 <span
   bind:this={ref}
-  data-slot="underlined-text"
+  data-slot="highlighted-text"
   class={cn('relative inline-block', className)}
   {...restProps}
 >
-  {@render children()}
-  <NavUnderline
-    {variant}
-    class={cn(underlinedTextVariants({ color, size }), underlineClass)}
-  />
+  {#if variant === 'marker'}
+    <span class="relative z-10">{@render children()}</span>
+    <NavUnderline
+      variant="marker"
+      class={cn(
+        'text-on-primary-container/55 dark:text-primary/22 pointer-events-none absolute -inset-x-1.5 inset-y-0 h-full w-[calc(100%+0.75rem)] -rotate-1',
+        underlineClass,
+      )}
+    />
+  {:else}
+    {@render children()}
+    <NavUnderline
+      {variant}
+      class={cn(highlightedTextVariants({ color, size }), underlineClass)}
+    />
+  {/if}
 </span>

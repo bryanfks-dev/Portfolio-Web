@@ -10,7 +10,7 @@
 </script>
 
 <Card.Root
-  class="filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-transform duration-150 hover:rotate-0 md:rotate-[-0.5deg]"
+  class="ease-state-change filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] transition-transform duration-150 hover:rotate-0 md:rotate-[-0.5deg] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))]"
   surfaceClass="border-primary/45 gap-2.5 border-dashed p-6 pt-7"
 >
   {#snippet accent()}
@@ -24,7 +24,7 @@
 
   <Card.Header class="gap-0">
     <span
-      class="bg-primary/10 font-mono text-mono-sm text-primary inline-flex w-fit items-center gap-1.5 rounded-xs px-2 py-0.5"
+      class="bg-primary/10 text-mono-sm text-primary inline-flex w-fit items-center gap-1.5 rounded-xs px-2 py-0.5 font-mono"
     >
       &gt;_ KEY INVARIANTS &amp; BENCHMARKS
     </span>

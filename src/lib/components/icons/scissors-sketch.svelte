@@ -16,7 +16,13 @@
   {...rest}
 >
   <!-- Soft shadow -->
-  <ellipse cx="58" cy="57" rx="44" ry="3.5" fill="rgba(var(--shadow-tint), 0.16)" />
+  <ellipse
+    cx="58"
+    cy="57"
+    rx="44"
+    ry="3.5"
+    fill="rgba(var(--shadow-tint), 0.16)"
+  />
 
   <!-- Lower steel blade -->
   <path

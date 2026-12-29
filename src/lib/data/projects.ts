@@ -85,18 +85,15 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
     impacts: [
       {
         highlight: '0.00% reconciliation drift',
-        detail:
-          'across 40M+ monthly ledger entries, eliminating end-of-day balance mismatches.',
+        detail: 'across 40M+ monthly entries.',
       },
       {
         highlight: '3.2× faster dispute triage',
-        detail:
-          ', cutting payment debugging from 45 minutes to under 14 minutes with immutable debit-credit trails.',
+        detail: 'from 45m down to under 14m.',
       },
       {
         highlight: 'Zero duplicate charges',
-        detail:
-          'during downstream gateway retry storms via serializable idempotency keys.',
+        detail: 'via serializable idempotency keys.',
       },
     ],
     metrics:
@@ -138,18 +135,15 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
     impacts: [
       {
         highlight: '< 0.2ms local check latency',
-        detail:
-          'on the hot path, removing per-request Redis network round-trips under peak traffic.',
+        detail: 'on the hot path without Redis hops.',
       },
       {
-        highlight: '99.98% uptime during Redis failovers',
-        detail:
-          'via automatic fallback to local sliding-window atomic counters.',
+        highlight: '99.98% failover uptime',
+        detail: 'using local atomic fallback counters.',
       },
       {
-        highlight: '68% lower Redis CPU usage',
-        detail:
-          'across multi-region API gateways through 250ms batched quota lease sync.',
+        highlight: '68% lower Redis CPU',
+        detail: 'via 250ms batched quota lease sync.',
       },
     ],
     metrics:
@@ -190,18 +184,15 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
     impacts: [
       {
         highlight: '< 300ms trace queries',
-        detail:
-          'across 100M+ structured NDJSON log lines stored with ZSTD columnar compression.',
+        detail: 'across 100M+ compressed log lines.',
       },
       {
         highlight: '78% storage reduction',
-        detail:
-          'compared to raw rotated JSON log files using memory-batched ClickHouse inserts.',
+        detail: 'with ZSTD columnar ClickHouse tables.',
       },
       {
         highlight: '5× faster incident triage',
-        detail:
-          'for on-call engineers filtering multi-host request IDs directly from the CLI.',
+        detail: 'for multi-host CLI trace filtering.',
       },
     ],
     metrics:
@@ -241,19 +232,16 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Caches decrypted data-encryption keys in mlock()-protected memory with automatic 24-hour rotation and zero plaintext disk persistence.',
     impacts: [
       {
-        highlight: '84% lower KMS API spend',
-        detail:
-          'by caching envelope data-encryption keys locally in mlock()-protected memory.',
+        highlight: '84% lower KMS spend',
+        detail: 'via local mlock()-protected DEK caching.',
       },
       {
         highlight: '0.4ms local decrypt latency',
-        detail:
-          'over mTLS sidecar sockets instead of 25ms+ remote cloud KMS calls.',
+        detail: 'over mTLS sidecar sockets.',
       },
       {
-        highlight: 'Zero plaintext key persistence',
-        detail:
-          'with automated 24-hour rotation and locked non-swappable memory pages.',
+        highlight: 'Zero plaintext on disk',
+        detail: 'with automated 24-hour key rotation.',
       },
     ],
     metrics:
@@ -293,19 +281,16 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Parses PostgreSQL AST nodes in Go and evaluates 18 lock-safety rules, outputting human-readable warnings or JSON annotations for GitHub Actions.',
     impacts: [
       {
-        highlight: 'Zero migration-induced outages',
-        detail:
-          'after adopting automated AccessExclusiveLock checks across 120+ production deploys.',
+        highlight: 'Zero migration outages',
+        detail: 'across 120+ production deploys.',
       },
       {
         highlight: '< 120ms CI check runtime',
-        detail:
-          'with inline SARIF/JSON annotations directly on pull request diffs.',
+        detail: 'with inline PR diff annotations.',
       },
       {
-        highlight: '18 PostgreSQL lock-safety rules',
-        detail:
-          'enforced automatically, catching missing CONCURRENTLY flags and table rewrites.',
+        highlight: '18 lock-safety rules',
+        detail: 'enforced automatically on DDL changes.',
       },
     ],
     metrics:
@@ -345,19 +330,16 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Polls Kafka broker offsets every 5 seconds, exports per-partition lag to Prometheus/OpenTelemetry, and provides an interactive CLI for filtered dead-letter replays.',
     impacts: [
       {
-        highlight: '5s lag detection resolution',
-        detail:
-          'across 200+ Kafka partitions exported to Prometheus and OpenTelemetry.',
+        highlight: '5s lag detection',
+        detail: 'across 200+ Kafka partitions.',
       },
       {
-        highlight: '10× faster dead-letter replays',
-        detail:
-          'using interactive offset- and key-filtered CLI recovery instead of ad-hoc scripts.',
+        highlight: '10× faster DLQ replays',
+        detail: 'with key-filtered CLI recovery.',
       },
       {
-        highlight: 'Unified observability standard',
-        detail:
-          'adopted across 6 backend services with zero custom consumer instrumentation.',
+        highlight: '6 services standardized',
+        detail: 'with zero custom instrumentation.',
       },
     ],
     metrics:

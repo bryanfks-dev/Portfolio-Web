@@ -52,7 +52,11 @@
     this={as}
     bind:this={ref}
     data-slot="card"
-    class={cn('relative flex flex-col', interactive && 'cursor-pointer', className)}
+    class={cn(
+      'relative flex flex-col',
+      interactive && 'cursor-pointer',
+      className,
+    )}
     {...restProps}
   >
     {@render accent?.()}

@@ -32,7 +32,7 @@
     bind:this={ref}
     data-slot={dataSlot}
     class={cn(
-      'w-full min-w-0 px-3.5 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant/50 text-on-surface font-body text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none file:inline-flex file:border-0 file:bg-transparent file:text-on-surface file:text-label-lg disabled:cursor-not-allowed disabled:opacity-50',
+      'w-full min-w-0 px-3.5 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant/50 text-on-surface font-body text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none aria-invalid:border-error aria-invalid:focus:border-error aria-invalid:focus:ring-error file:inline-flex file:border-0 file:bg-transparent file:text-on-surface file:text-label-lg disabled:cursor-not-allowed disabled:opacity-50',
       className,
     )}
     type="file"
@@ -45,7 +45,7 @@
     bind:this={ref}
     data-slot={dataSlot}
     class={cn(
-      'w-full min-w-0 px-3.5 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant/50 text-on-surface font-body text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none disabled:cursor-not-allowed disabled:opacity-50',
+      'w-full min-w-0 px-3.5 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant/50 text-on-surface font-body text-body-md placeholder:text-outline focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none aria-invalid:border-error aria-invalid:focus:border-error aria-invalid:focus:ring-error disabled:cursor-not-allowed disabled:opacity-50',
       className,
     )}
     {type}

@@ -37,7 +37,7 @@
   {/snippet}
   <Card.Header class="gap-0">
     <Card.Description
-      class="font-mono text-mono-sm text-outline tracking-wider uppercase"
+      class="text-mono-sm text-outline font-mono tracking-wider uppercase"
     >
       {label}
     </Card.Description>

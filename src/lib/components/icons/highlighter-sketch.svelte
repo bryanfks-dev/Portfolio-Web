@@ -16,7 +16,13 @@
   {...rest}
 >
   <!-- Soft shadow -->
-  <ellipse cx="62" cy="30" rx="52" ry="2.2" fill="rgba(var(--shadow-tint), 0.16)" />
+  <ellipse
+    cx="62"
+    cy="30"
+    rx="52"
+    ry="2.2"
+    fill="rgba(var(--shadow-tint), 0.16)"
+  />
 
   <!-- End plug -->
   <rect

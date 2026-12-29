@@ -16,7 +16,13 @@
   {...rest}
 >
   <!-- Soft shadow -->
-  <ellipse cx="66" cy="28" rx="56" ry="2.2" fill="rgba(var(--shadow-tint), 0.16)" />
+  <ellipse
+    cx="66"
+    cy="28"
+    rx="56"
+    ry="2.2"
+    fill="rgba(var(--shadow-tint), 0.16)"
+  />
 
   <!-- End cap -->
   <rect
@@ -91,13 +97,7 @@
     stroke-width="0.9"
     stroke-linejoin="round"
   />
-  <rect
-    x="114"
-    y="14.6"
-    width="8"
-    height="2.8"
-    fill="var(--outline)"
-  />
+  <rect x="114" y="14.6" width="8" height="2.8" fill="var(--outline)" />
   <line
     x1="122"
     y1="16"

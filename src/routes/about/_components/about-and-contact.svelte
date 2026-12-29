@@ -8,9 +8,16 @@
   } from '#lib/data/about';
   import { SITE_PROFILE } from '#lib/data/site';
 
+  import type { ContactSuperForm } from '../_schemas/contact';
   import { ContactSection } from './contact';
   import { AboutExperienceSection } from './experience';
   import { AboutHeroSection } from './hero';
+
+  interface Props {
+    contactForm: ContactSuperForm;
+  }
+
+  let { contactForm }: Props = $props();
 </script>
 
 <ReadingProgress />
@@ -34,4 +41,5 @@
   title={ABOUT_CONTENT.contactTitle}
   description={ABOUT_CONTENT.contactDescription}
   email={SITE_PROFILE.email}
+  {contactForm}
 />
