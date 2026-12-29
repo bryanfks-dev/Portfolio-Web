@@ -24,7 +24,7 @@
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-6 max-w-2xl text-balance"
         >
           <span class="text-primary">404</span> — That page
-          <UnderlinedText size="lg">isn't here</UnderlinedText>.
+          <UnderlinedText variant="squiggle" size="lg">isn't here</UnderlinedText>.
         </h1>
 
         <p

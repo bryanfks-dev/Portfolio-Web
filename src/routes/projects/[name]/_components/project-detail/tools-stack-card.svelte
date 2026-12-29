@@ -29,7 +29,7 @@
 
   <Card.Header class="gap-0">
     <Card.Title class="font-headline text-title-lg text-on-surface">
-      <h2>Tools &amp; <UnderlinedText>Stack</UnderlinedText></h2>
+      <h2>Tools &amp; <UnderlinedText variant="double">Stack</UnderlinedText></h2>
     </Card.Title>
   </Card.Header>
 

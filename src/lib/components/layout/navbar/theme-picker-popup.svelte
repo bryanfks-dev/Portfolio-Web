@@ -2,10 +2,10 @@
   import { Moon02Icon, Sun01Icon, Tick02Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import NavUnderline from '#lib/components/icons/nav-underline.svelte';
   import { Button } from '#lib/components/ui/button';
   import * as Popover from '#lib/components/ui/popover';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { ThemeMode, ThemeOption } from '#lib/types/theme';
   import { cn } from '#lib/utils';
 
@@ -67,14 +67,13 @@
     <div
       class="border-outline-variant/65 flex items-center gap-2 border-b border-dashed px-1.5 pt-0.5 pb-2"
     >
-      <span
-        class="font-headline text-on-surface relative inline-block text-sm font-semibold"
+      <UnderlinedText
+        color="solid"
+        size="sm"
+        class="font-headline text-on-surface text-sm font-semibold"
       >
-        <span>Theme</span>
-        <NavUnderline
-          class="text-primary absolute -bottom-0.5 left-0 h-1.5 w-full"
-        />
-      </span>
+        Theme
+      </UnderlinedText>
     </div>
 
     {#each options as option (option.id)}

@@ -22,7 +22,7 @@
   <meta name="application-name" content="My Portfolio" />
   <meta name="author" content="Bryan Fernando Kurniawan Suhartono" />
   <meta name="robots" content="index,follow" />
-  <link rel="icon" href={favicon} />
+  <link rel="icon" href={favicon} type="image/svg+xml" />
 </svelte:head>
 
 <div class="flex min-h-screen flex-col">

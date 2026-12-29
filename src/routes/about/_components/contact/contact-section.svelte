@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { SketchMark } from '#lib/components/ui/sketch-mark';
   import { UnderlinedText } from '#lib/components/ui/underlined-text';
 
   import ContactFormCard from './contact-form-card.svelte';
@@ -36,8 +37,11 @@
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
         {titleParts.before}{#if titleParts.underlined}
-          <UnderlinedText>{titleParts.underlined}</UnderlinedText>
-        {/if}{titleParts.after}
+          <UnderlinedText variant="squiggle">{titleParts.underlined}</UnderlinedText>
+        {/if}{titleParts.after}<SketchMark
+          variant="exclamation"
+          class="ml-1 -translate-y-0.5"
+        />
       </h2>
       <p class="font-body text-body-md text-on-surface-variant text-pretty">
         {description}

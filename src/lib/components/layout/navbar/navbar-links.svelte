@@ -1,5 +1,5 @@
 <script lang="ts">
-  import NavUnderline from '#lib/components/icons/nav-underline.svelte';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { NavLinkItem } from '#lib/data/site';
   import { cn } from '#lib/utils';
 
@@ -17,6 +17,15 @@
 >
   {#each links as link (link.id)}
     {@const isCurrent = link.href === activePath}
+    {#snippet linkLabel()}
+      {#if link.tabletLabel}
+        <span class="lg:hidden">{link.tabletLabel}</span>
+        <span class="hidden lg:inline">{link.label}</span>
+      {:else}
+        {link.label}
+      {/if}
+    {/snippet}
+
     <a
       href={link.href}
       aria-current={isCurrent ? 'page' : undefined}
@@ -25,20 +34,16 @@
       class={cn(
         'font-label text-label-lg ease-state-change py-1 whitespace-nowrap transition-all duration-150',
         isCurrent
-          ? 'text-primary relative font-medium'
+          ? 'text-primary font-medium'
           : 'text-on-surface-variant hover:text-on-surface hover:-translate-y-0.5',
       )}
     >
-      {#if link.tabletLabel}
-        <span class="lg:hidden">{link.tabletLabel}</span>
-        <span class="hidden lg:inline">{link.label}</span>
-      {:else}
-        {link.label}
-      {/if}
       {#if isCurrent}
-        <NavUnderline
-          class="text-primary/75 absolute -bottom-0.5 left-0 h-1.5 w-full"
-        />
+        <UnderlinedText size="sm">
+          {@render linkLabel()}
+        </UnderlinedText>
+      {:else}
+        {@render linkLabel()}
       {/if}
     </a>
   {/each}

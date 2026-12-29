@@ -39,7 +39,7 @@
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-6 max-w-2xl text-balance"
         >
           <span class="text-error">{status}</span> — Something broke
-          <UnderlinedText size="lg">on our end</UnderlinedText>.
+          <UnderlinedText variant="squiggle" size="lg">on our end</UnderlinedText>.
         </h1>
 
         <p

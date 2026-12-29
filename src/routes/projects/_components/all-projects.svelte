@@ -60,7 +60,7 @@
       <h1
         class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface"
       >
-        All <UnderlinedText size="lg">Projects</UnderlinedText>
+        All <UnderlinedText variant="squiggle" size="lg">Projects</UnderlinedText>
       </h1>
       <p
         class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty"

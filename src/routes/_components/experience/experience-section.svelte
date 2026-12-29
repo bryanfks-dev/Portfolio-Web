@@ -2,7 +2,7 @@
   import { ArrowRight02Icon, File01Icon } from "@hugeicons/core-free-icons";
   import { HugeiconsIcon } from "@hugeicons/svelte";
 
-  import QuestionMarkSketch from "#lib/components/icons/question-mark-sketch.svelte";
+  import { SketchMark } from "#lib/components/ui/sketch-mark";
   import { UnderlinedText } from "#lib/components/ui/underlined-text";
   import type { ExperienceItem } from "#lib/data/about";
 
@@ -25,8 +25,9 @@
       >
         Where I've
         <UnderlinedText>Been</UnderlinedText>
-        <QuestionMarkSketch
-          class="text-primary -mt-1 ml-0.5 inline-block h-7 w-5 rotate-6 align-middle"
+        <SketchMark
+          variant="question"
+          class="-mt-1 ml-0.5 align-middle"
         />
       </h2>
 
