@@ -13,7 +13,7 @@
   let { src, alt, class: className }: Props = $props();
 </script>
 
-<div class={cn('group relative inline-block', className)}>
+<div class={cn('group relative inline-block shrink-0', className)}>
   <div
     class="bg-primary/20 border-primary/40 ease-surface-enter absolute inset-0 rotate-6 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border transition-transform duration-240 group-hover:rotate-12"
     aria-hidden="true"

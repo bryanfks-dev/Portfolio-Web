@@ -15,6 +15,7 @@
   import type { SocialLinkItem } from '#lib/data/site';
 
   import HeroAvatar from './hero-avatar.svelte';
+  import HeroNoteCard from './hero-note-card.svelte';
 
   interface Props {
     location: string;
@@ -31,9 +32,11 @@
   }
 
   let {
+    location,
     specialty,
     headlineHighlight,
     headlineRest,
+    name,
     bio,
     portrait,
     portraitAlt,
@@ -66,7 +69,7 @@
           <span>Build · Ship · Repeat</span>
         </Badge>
         <span
-          class="border-outline-variant text-mono-sm text-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1 font-mono"
+          class="border-outline-variant bg-surface-container/35 dark:border-outline/55 dark:bg-surface-container-high/55 text-mono-sm text-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1 font-mono"
         >
           {specialty}
         </span>
@@ -83,8 +86,9 @@
 
     <!-- Bottom Editorial Masthead Split -->
     <div class="gap-gutter-xl grid grid-cols-1 items-center lg:grid-cols-12">
-      <div class="lg:col-span-3">
+      <div class="flex items-center gap-5 lg:col-span-3 lg:block">
         <HeroAvatar src={portrait} alt={portraitAlt} />
+        <HeroNoteCard {name} {location} class="lg:hidden" />
       </div>
 
       <div class="flex flex-col items-start gap-6 lg:col-span-9">

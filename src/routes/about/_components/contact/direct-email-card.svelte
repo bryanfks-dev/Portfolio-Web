@@ -50,19 +50,17 @@
     </div>
 
     <Button
-      variant="soft"
+      variant="ghost"
       size="icon-lg"
       onclick={copyEmail}
-      aria-label="Copy email address"
-      class="bg-on-primary-container/30 border-on-surface/15 text-primary dark:bg-primary/15 dark:border-primary/35 shadow-none hover:bg-primary hover:text-on-primary"
+      aria-label={copied ? 'Copied email address' : 'Copy email address'}
+      class="text-on-surface-variant hover:bg-transparent hover:text-primary"
     >
-      <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} size={18} />
+      {#if copied}
+        <HugeiconsIcon icon={Tick02Icon} size={18} />
+      {:else}
+        <HugeiconsIcon icon={Copy01Icon} size={18} />
+      {/if}
     </Button>
   </Card.Content>
 </Card.Root>
-
-{#if copied}
-  <span class="text-mono-sm text-secondary font-mono" role="status">
-    Copied {email} to clipboard.
-  </span>
-{/if}
