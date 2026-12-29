@@ -5,12 +5,13 @@
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
+  import type { ExperienceItem } from '#lib/types/about';
 
   import ExperienceCard from './experience-card.svelte';
 
   interface Props {
     subtitle: string;
-    items: readonly DetailedExperienceItem[];
+    items: readonly ExperienceItem[];
   }
 
   let { subtitle, items }: Props = $props();

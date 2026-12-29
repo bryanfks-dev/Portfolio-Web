@@ -1,6 +1,6 @@
-type SkillProficiency = 'preferred' | 'capable';
+export type SkillProficiency = 'preferred' | 'capable';
 
-interface SkillItem {
+export interface SkillItem {
   readonly id: string;
   readonly name: string;
   readonly mobileName?: string;
@@ -8,7 +8,7 @@ interface SkillItem {
   readonly proficiency: SkillProficiency;
 }
 
-interface SkillCategory {
+export interface SkillCategory {
   readonly id: string;
   readonly title: string;
   readonly skills: readonly SkillItem[];

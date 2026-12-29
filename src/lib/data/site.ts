@@ -1,20 +1,22 @@
-import portraitImage from '#lib/assets/engineer-portrait.jpg?enhanced';
+import portraitImage from '#lib/assets/avatar.jpg?enhanced';
+import type { NavLinkItem, SocialLinkItem } from '#lib/types/site';
 
 export const SITE_PROFILE = {
-  brand: 'arjun.systems',
-  name: 'Arjun Nair',
+  brand: '_bryanfks',
+  name: 'Bryan Fernando',
   role: 'Software Engineer',
   tagline: 'Go · Rust · Distributed Systems',
-  location: 'Seattle, WA',
+  location: 'Jakarta, Indonesia',
   specialty: 'Backend & Distributed Systems',
   headlineHighlight: 'Software engineer',
   headlineRest: 'building reliable APIs and data systems.',
-  bio: 'I am Arjun Nair, a software engineer based in Seattle. I design and maintain high-throughput backend services, storage pipelines, and developer tools primarily in Go and Rust.',
+  bio: 'I am Bryan Fernando Kurniawan Suhartono, a software engineer. I design and maintain high-throughput systems, automations, and developer tools primarily in Go, Python, and Typescript.',
   portrait: portraitImage,
-  portraitAlt: 'Portrait of Arjun Nair, Backend Software Engineer',
+  portraitAlt:
+    'Portrait of Bryan Fernando, Backend Software Engineer',
   email: 'arjun@nair.systems',
-  copyright: '© 2026 Arjun Nair. All rights reserved.',
-  mobileCopyright: '© 2026 Arjun Nair',
+  copyright: '© 2026 Bryan Fernando. All rights reserved.',
+  mobileCopyright: '© 2026 Bryan Fernando',
 } as const;
 
 export const NAV_LINKS: readonly NavLinkItem[] = [
@@ -35,11 +37,16 @@ export const NAV_LINKS: readonly NavLinkItem[] = [
 ] as const;
 
 export const SOCIAL_LINKS: readonly SocialLinkItem[] = [
-  { id: 'github', label: 'GitHub', href: 'https://github.com', external: true },
+  {
+    id: 'github',
+    label: 'GitHub',
+    href: 'https://github.com/bryanfks-dev',
+    external: true,
+  },
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    href: 'https://linkedin.com',
+    href: 'https://linkedin.com/in/bryan-fernando-kurniawan-suhartono',
     external: true,
   },
   {

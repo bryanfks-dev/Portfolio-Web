@@ -8,6 +8,7 @@
   import type { IconSvgElement } from '@hugeicons/svelte';
 
   import { cn } from '#lib/utils';
+  import type { SocialLinkId, SocialLinkItem } from '#lib/types/site';
 
   export interface SocialLinkProps {
     social: SocialLinkItem;
@@ -23,7 +24,7 @@
     class: className,
   }: SocialLinkProps = $props();
 
-  const socialIconMap: Record<string, IconSvgElement> = {
+  const socialIconMap: Partial<Record<SocialLinkId, IconSvgElement>> = {
     github: GithubIcon,
     linkedin: LinkedinIcon,
   };

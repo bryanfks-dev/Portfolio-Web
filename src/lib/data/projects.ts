@@ -2,6 +2,7 @@ import edgelimitImage from '#lib/assets/project-edgelimit.jpg?enhanced';
 import ledgerflowImage from '#lib/assets/project-ledgerflow.jpg?enhanced';
 import logtailerImage from '#lib/assets/project-logtailer.jpg?enhanced';
 import vaultkeyImage from '#lib/assets/project-vaultkey.jpg?enhanced';
+import type { ProjectCategoryFilter, ProjectItem } from '#lib/types/projects';
 
 export const PROJECT_FILTERS: readonly ProjectCategoryFilter[] = [
   { id: 'all', label: 'All' },
@@ -313,24 +314,3 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = ALL_PROJECTS.slice(
   0,
   3,
 );
-
-export const findProjectByName = (
-  identifier: string,
-): ProjectItem | undefined => {
-  const normalized = decodeURIComponent(identifier).trim().toLowerCase();
-  if (!normalized) {
-    return undefined;
-  }
-
-  const slugified = normalized
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, '');
-
-  return ALL_PROJECTS.find(
-    (project) =>
-      project.slug === normalized ||
-      project.slug === slugified ||
-      project.title.toLowerCase() === normalized ||
-      project.id === normalized,
-  );
-};

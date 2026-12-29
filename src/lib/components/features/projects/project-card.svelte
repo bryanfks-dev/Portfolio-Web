@@ -4,6 +4,7 @@
 
   import PushPin from '#lib/components/icons/push-pin.svelte';
   import * as Card from '#lib/components/ui/card';
+  import type { ProjectItem } from '#lib/types/projects';
   import { cn } from '#lib/utils';
 
   interface Props {

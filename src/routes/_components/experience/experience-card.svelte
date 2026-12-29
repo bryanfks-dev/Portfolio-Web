@@ -1,10 +1,8 @@
 <script lang="ts">
-  import CloudscaleLogo from '#lib/components/icons/cloudscale-logo.svelte';
-  import FincoreLogo from '#lib/components/icons/fincore-logo.svelte';
   import Paperclip from '#lib/components/icons/paperclip.svelte';
-  import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
   import * as Card from '#lib/components/ui/card';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import type { ExperienceItem } from '#lib/types/about';
   import { cn } from '#lib/utils';
 
   interface Props {
@@ -52,13 +50,7 @@
         class="bg-primary/15 border-primary/35 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-xs border"
         aria-hidden="true"
       >
-        {#if item.id === 'payrail'}
-          <PayrailLogo class="size-3.5" />
-        {:else if item.id === 'cloudscale'}
-          <CloudscaleLogo class="size-3.5" />
-        {:else}
-          <FincoreLogo class="size-3.5" />
-        {/if}
+        <item.logo class="size-3.5" />
       </span>
       <p class="font-body text-label-lg text-primary">
         {item.company}

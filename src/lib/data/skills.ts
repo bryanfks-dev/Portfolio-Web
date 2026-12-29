@@ -1,3 +1,5 @@
+import type { SkillCategory } from '#lib/types/skills';
+
 export const SKILL_CATEGORIES: readonly SkillCategory[] = [
   {
     id: 'languages',

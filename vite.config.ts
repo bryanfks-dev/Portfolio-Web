@@ -42,6 +42,18 @@ export default defineConfig(({ mode }) => {
       cssMinify: 'lightningcss',
       sourcemap: false,
       reportCompressedSize: false,
+      rolldownOptions: {
+        output: {
+          minify: {
+            mangle: true,
+            compress: true,
+            codegen: {
+              removeWhitespace: true,
+            }
+          },
+          comments: false
+        }
+      }
     },
   };
 });

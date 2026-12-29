@@ -12,6 +12,7 @@
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SocialLink } from '#lib/components/ui/social-link';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
+  import type { SocialLinkItem } from '#lib/types/site';
 
   import HeroAvatar from './hero-avatar.svelte';
   import HeroNoteCard from './hero-note-card.svelte';

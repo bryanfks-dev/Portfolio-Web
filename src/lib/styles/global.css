@@ -284,7 +284,7 @@
     @apply border-border outline-ring/50;
   }
   html {
-    @apply scroll-smooth font-sans;
+    @apply font-sans;
   }
   body {
     @apply bg-surface-container-low text-on-surface font-body antialiased;
@@ -434,7 +434,7 @@ a[href],
 button:not(:disabled),
 [role='button']:not([aria-disabled='true']),
 .cursor-pointer:not(:disabled):not([aria-disabled='true']) {
-  cursor: url('/cursors/push-pin.svg') 2 18, pointer;
+  cursor: url('/cursors/push-pin.svg') 2 26, pointer;
 }
 
 :disabled,

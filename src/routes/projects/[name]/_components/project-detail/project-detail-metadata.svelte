@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { ProjectItem } from '#lib/types/projects';
+
   import MetadataCard from './metadata-card.svelte';
 
   interface Props {

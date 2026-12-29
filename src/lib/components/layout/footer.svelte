@@ -4,6 +4,7 @@
 
   import PeelCorner from '#lib/components/icons/peel-corner.svelte';
   import { Button } from '#lib/components/ui/button';
+  import type { SocialLinkItem } from '#lib/types/site';
   import { SocialLink } from '#lib/components/ui/social-link';
   import { TerminalBadge } from '#lib/components/ui/terminal-badge';
 

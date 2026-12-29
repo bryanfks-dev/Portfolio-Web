@@ -1,29 +1,11 @@
-export const RECENT_EXPERIENCE: readonly ExperienceItem[] = [
-  {
-    id: 'payrail',
-    period: '2023 – Present',
-    role: 'Senior Backend Engineer',
-    company: 'Payrail Financial',
-    summary:
-      'Led core ledger settlement architecture and multi-region failover across Go and PostgreSQL.',
-  },
-  {
-    id: 'cloudscale',
-    period: '2020 – 2023',
-    role: 'Systems Engineer',
-    company: 'Cloudscale Telemetry',
-    summary:
-      'Built ClickHouse trace ingestion and Rust edge rate limiters serving 1.2B daily spans.',
-  },
-  {
-    id: 'fincore',
-    period: '2018 – 2020',
-    role: 'Backend Engineer',
-    company: 'FinCore Systems',
-    summary:
-      'Designed idempotent webhook delivery and ACH reconciliation pipelines in Go and Redis.',
-  },
-] as const;
+import CloudscaleLogo from '#lib/components/icons/cloudscale-logo.svelte';
+import FincoreLogo from '#lib/components/icons/fincore-logo.svelte';
+import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
+import type {
+  AboutFactItem,
+  AboutStackItem,
+  ExperienceItem,
+} from '#lib/types/about';
 
 export const ABOUT_CONTENT = {
   title: 'About my work & background.',
@@ -38,19 +20,19 @@ export const ABOUT_CONTENT = {
 } as const;
 
 export const ABOUT_FACTS: readonly AboutFactItem[] = [
-  { id: 'location', label: 'Location', value: 'Seattle, WA (PST)' },
+  { id: 'location', label: 'Location', value: 'Jakarta, Indonesia' },
   {
     id: 'experience',
     label: 'Experience',
-    value: '8+ years backend',
+    value: '2+ years',
     tabular: true,
   },
-  {
-    id: 'availability',
-    label: 'Availability',
-    value: 'Full-time / Advisory',
-    highlight: true,
-  },
+  // {
+  //   id: 'availability',
+  //   label: 'Availability',
+  //   value: 'Full-time / Advisory',
+  //   highlight: true,
+  // },
 ] as const;
 
 export const ABOUT_CORE_STACK: readonly AboutStackItem[] = [
@@ -67,12 +49,13 @@ export const ABOUT_CORE_STACK: readonly AboutStackItem[] = [
   },
 ] as const;
 
-export const DETAILED_EXPERIENCE: readonly DetailedExperienceItem[] = [
+export const DETAILED_EXPERIENCE: readonly ExperienceItem[] = [
   {
     id: 'payrail',
     period: '2023 – Present',
     role: 'Senior Backend Engineer',
     company: 'Payrail Financial',
+    logo: PayrailLogo,
     location: 'Seattle',
     companyUrl: 'https://payrail.io',
     summary:
@@ -83,6 +66,7 @@ export const DETAILED_EXPERIENCE: readonly DetailedExperienceItem[] = [
     period: '2020 – 2023',
     role: 'Systems Engineer',
     company: 'Cloudscale Telemetry',
+    logo: CloudscaleLogo,
     location: 'Remote',
     companyUrl: 'https://cloudscale.dev',
     summary:
@@ -93,8 +77,12 @@ export const DETAILED_EXPERIENCE: readonly DetailedExperienceItem[] = [
     period: '2018 – 2020',
     role: 'Backend Engineer',
     company: 'FinCore Systems',
+    logo: FincoreLogo,
     location: 'San Francisco',
     summary:
       'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
   },
 ] as const;
+
+export const RECENT_EXPERIENCE: readonly ExperienceItem[] =
+  DETAILED_EXPERIENCE.slice(0, 3);

@@ -1,6 +1,8 @@
 import type { SuperValidated } from 'sveltekit-superforms';
 import { z } from 'zod';
 
+import type { WebResponse } from '#lib/types';
+
 export const contactSchema = z.object({
   senderName: z
     .string()

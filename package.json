@@ -8,10 +8,8 @@
     "#lib/*": [
       "./src/lib/*",
       "./src/lib/*.ts",
-      "./src/lib/*.d.ts",
       "./src/lib/*.js",
-      "./src/lib/*/index.ts",
-      "./src/lib/*/index.d.ts"
+      "./src/lib/*/index.ts"
     ]
   },
   "scripts": {

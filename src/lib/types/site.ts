@@ -1,4 +1,4 @@
-interface NavLinkItem {
+export interface NavLinkItem {
   readonly id: string;
   readonly label: string;
   readonly mobileLabel?: string;
@@ -7,8 +7,10 @@ interface NavLinkItem {
   readonly external?: boolean;
 }
 
-interface SocialLinkItem {
-  readonly id: string;
+export type SocialLinkId = 'github' | 'linkedin' | 'email';
+
+export interface SocialLinkItem {
+  readonly id: SocialLinkId;
   readonly label: string;
   readonly href: string;
   readonly external?: boolean;

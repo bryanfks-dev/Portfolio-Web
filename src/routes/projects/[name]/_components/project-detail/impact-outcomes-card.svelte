@@ -2,6 +2,7 @@
   import * as Card from '#lib/components/ui/card';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
+  import type { ProjectImpactItem } from '#lib/types/projects';
   import { cn } from '#lib/utils';
 
   interface Props {

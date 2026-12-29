@@ -1,5 +1,7 @@
 import { getContext, setContext } from 'svelte';
 
+import type { ThemeMode } from '#lib/types/theme';
+
 const STORAGE_KEY = 'theme';
 const THEME_CONTEXT_KEY = Symbol('theme');
 

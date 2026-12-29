@@ -10,6 +10,7 @@
 
   import NavUnderline from '#lib/components/icons/nav-underline.svelte';
   import type { createNavIndicatorCrossfade } from '#lib/components/layout/nav-indicator-transition';
+  import type { NavLinkItem } from '#lib/types/site';
   import { cn } from '#lib/utils';
 
   type CrossfadePair = ReturnType<typeof createNavIndicatorCrossfade>;

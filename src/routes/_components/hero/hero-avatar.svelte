@@ -21,7 +21,7 @@
   <enhanced:img
     {src}
     {alt}
-    class="border-outline-variant/80 ease-surface-enter relative h-44 w-40 -rotate-3 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border-2 object-cover shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.28)] transition-all duration-240 group-hover:scale-[1.03] group-hover:rotate-0 lg:h-52 lg:w-48"
+    class="border-outline-variant/80 ease-surface-enter relative h-40 w-36 -rotate-3 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border-2 object-cover object-top shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.28)] transition-all duration-240 group-hover:scale-[1.03] group-hover:rotate-0 sm:h-48 sm:w-44 lg:h-64 lg:w-60"
   />
   <TapeAccent
     class="bg-on-primary-container/55 dark:bg-primary/30 ease-surface-enter -top-2.5 left-1/2 h-4 w-14 -translate-x-1/2 -rotate-3 backdrop-blur-[1px] transition-transform duration-240 group-hover:-translate-y-0.5 group-hover:rotate-0"

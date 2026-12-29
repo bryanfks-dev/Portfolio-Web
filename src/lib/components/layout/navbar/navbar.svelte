@@ -5,6 +5,8 @@
   import { Button } from '#lib/components/ui/button';
   import { THEME_OPTIONS } from '#lib/data/theme';
   import { getThemeContext } from '#lib/hooks/theme-context.svelte';
+  import type { NavLinkItem } from '#lib/types/site';
+  import type { ThemeMode } from '#lib/types/theme';
 
   import NavbarBrand from './navbar-brand.svelte';
   import NavbarLinks from './navbar-links.svelte';

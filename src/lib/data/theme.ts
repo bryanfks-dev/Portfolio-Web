@@ -1,3 +1,5 @@
+import type { ThemeMode, ThemeOption } from '#lib/types/theme';
+
 export const THEME_MODES: readonly ThemeMode[] = ['light', 'dark'] as const;
 
 export const THEME_OPTIONS: readonly ThemeOption[] = [

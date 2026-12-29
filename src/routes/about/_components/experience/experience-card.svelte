@@ -2,16 +2,14 @@
   import { ArrowUpRight01Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import CloudscaleLogo from '#lib/components/icons/cloudscale-logo.svelte';
-  import FincoreLogo from '#lib/components/icons/fincore-logo.svelte';
   import Paperclip from '#lib/components/icons/paperclip.svelte';
-  import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
   import * as Card from '#lib/components/ui/card';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import type { ExperienceItem } from '#lib/types/about';
   import { cn } from '#lib/utils';
 
   interface Props {
-    item: DetailedExperienceItem;
+    item: ExperienceItem;
     index: number;
   }
 
@@ -42,13 +40,7 @@
         aria-hidden="true"
         title={item.company}
       >
-        {#if item.id === 'payrail'}
-          <PayrailLogo />
-        {:else if item.id === 'cloudscale'}
-          <CloudscaleLogo />
-        {:else}
-          <FincoreLogo />
-        {/if}
+        <item.logo />
       </div>
 
       <div class="flex min-w-0 flex-col gap-1.5">

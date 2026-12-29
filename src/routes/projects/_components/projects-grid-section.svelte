@@ -3,6 +3,7 @@
   import ProjectNotesCard from '#lib/components/features/projects/project-notes-card.svelte';
   import { Button } from '#lib/components/ui/button';
   import { ALL_PROJECTS, PROJECT_FILTERS } from '#lib/data/projects';
+  import type { ProjectCategoryId, ProjectItem } from '#lib/types/projects';
   import { cn } from '#lib/utils';
 
   let activeFilter = $state<ProjectCategoryId>('all');
