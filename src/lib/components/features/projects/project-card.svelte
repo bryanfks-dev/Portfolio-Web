@@ -85,7 +85,7 @@
       )}
     >
       <div class="flex flex-col gap-2.5">
-        <Card.Header class="gap-x-3 gap-y-1 px-0">
+        <Card.Header class="gap-x-3 gap-y-1">
           <Card.Title class="font-headline text-title-lg text-on-surface">
             <h3>{project.title}</h3>
           </Card.Title>
@@ -99,7 +99,7 @@
           </Card.Action>
         </Card.Header>
 
-        <Card.Content class="px-0">
+        <Card.Content>
           <p class="font-body text-body-md text-on-surface-variant text-pretty">
             {project.summary}
           </p>
@@ -108,7 +108,7 @@
 
       {#if featuredWideOnTablet}
         <Card.Footer
-          class="border-outline-variant/70 hidden justify-between gap-4 rounded-none border-t border-dashed px-0 [.border-t]:pt-3 md:flex lg:hidden"
+          class="border-outline-variant/70 hidden justify-between gap-4 border-t border-dashed pt-3 md:flex lg:hidden"
         >
           <span
             class="bg-surface-container dark:bg-surface-container-high dark:border-outline-variant/70 text-mono-sm text-on-surface-variant rounded-full border border-transparent px-2.5 py-0.5 font-mono"
@@ -134,7 +134,7 @@
 
   <Card.Footer
     class={cn(
-      'border-outline-variant/70 justify-between gap-4 rounded-none border-t border-dashed px-0 [.border-t]:pt-3',
+      'border-outline-variant/70 justify-between gap-4 border-t border-dashed pt-3',
       featuredWideOnTablet && 'md:hidden lg:flex',
     )}
   >

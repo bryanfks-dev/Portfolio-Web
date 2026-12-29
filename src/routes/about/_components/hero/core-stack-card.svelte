@@ -21,12 +21,12 @@
   )}
   surfaceClass="p-4 gap-2"
 >
-  <Card.Header class="gap-0 px-0">
+  <Card.Header class="gap-0">
     <Card.Title class="font-headline text-title-md text-primary">
       <h2>{group.title}</h2>
     </Card.Title>
   </Card.Header>
-  <Card.Content class="px-0">
+  <Card.Content>
     <p class="text-mono-sm text-on-surface-variant font-mono">
       {group.items}
     </p>

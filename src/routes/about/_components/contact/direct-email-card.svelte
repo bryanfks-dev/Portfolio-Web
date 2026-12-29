@@ -39,7 +39,7 @@
   class="filter-[drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.10))] dark:filter-[drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.18))] ease-state-change transition-transform duration-150 hover:rotate-0 md:-rotate-1"
   surfaceClass="border-primary/45 border-dashed p-4"
 >
-  <Card.Content class="flex items-center justify-between gap-3 px-0">
+  <Card.Content class="flex items-center justify-between gap-3">
     <div class="flex flex-col">
       <span class="font-label text-label-sm text-on-surface-variant">
         Direct email

@@ -11,6 +11,8 @@
           'border-primary/55 bg-primary/10 text-primary shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.18)]',
         error:
           'border-error/55 bg-error/10 text-error shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.16)]',
+        dashed:
+          'rounded-sm border border-dashed border-outline-variant bg-surface-container/35 text-on-surface-variant normal-case tracking-normal dark:border-outline/55 dark:bg-surface-container-high/55',
       },
       tilt: {
         left: '-rotate-2',

@@ -32,9 +32,7 @@
     />
   {/snippet}
 
-  <Card.Content
-    class="grid grid-cols-1 items-center gap-5 px-0 md:grid-cols-12"
-  >
+  <Card.Content class="grid grid-cols-1 items-center gap-5 md:grid-cols-12">
     <div class="flex items-start gap-3.5 md:col-span-4">
       <div
         class={cn(

@@ -64,7 +64,7 @@
     <TapeAccent class="-top-2.5 right-8 z-20 h-4 w-16 rotate-6" />
   {/snippet}
 
-  <Card.Content class="px-0">
+  <Card.Content>
     <form onsubmit={handleSubmit} novalidate class="flex flex-col gap-5">
       <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label class="flex flex-col gap-1.5">

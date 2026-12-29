@@ -68,11 +68,7 @@
           <HugeiconsIcon icon={CommandLineIcon} size={14} class="shrink-0" />
           <span>Build · Ship · Repeat</span>
         </Badge>
-        <span
-          class="border-outline-variant bg-surface-container/35 dark:border-outline/55 dark:bg-surface-container-high/55 text-mono-sm text-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1 font-mono"
-        >
-          {specialty}
-        </span>
+        <Badge variant="dashed" tilt="none">{specialty}</Badge>
       </div>
       <h1
         class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface max-w-4xl text-balance"

@@ -20,7 +20,7 @@
   class="mt-6 filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))]"
   surfaceClass="gap-4 p-6"
 >
-  <Card.Header class="gap-1 px-0">
+  <Card.Header class="gap-1">
     <span class="text-mono-sm text-secondary font-mono">
       PROJECT NOTES
     </span>
@@ -40,7 +40,7 @@
     </Card.Action>
   </Card.Header>
 
-  <Card.Content class="flex flex-col gap-4 px-0">
+  <Card.Content class="flex flex-col gap-4">
     <p class="font-body text-body-md text-on-surface-variant max-w-prose">
       {project.notesBody}
     </p>

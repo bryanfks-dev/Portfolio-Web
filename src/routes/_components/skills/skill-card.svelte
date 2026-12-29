@@ -38,14 +38,12 @@
       )}
     />
   {/snippet}
-  <Card.Header
-    class="border-outline-variant/70 gap-0 rounded-none border-b border-dashed px-0 [.border-b]:pb-2.5"
-  >
+  <Card.Header class="border-outline-variant/70 gap-0 border-b border-dashed pb-2.5">
     <Card.Title class="font-headline text-title-md text-primary">
       <h3>{category.title}</h3>
     </Card.Title>
   </Card.Header>
-  <Card.Content class="px-0">
+  <Card.Content>
     <ul class="font-label text-label-sm flex flex-wrap gap-2">
       {#each category.skills as skill, skillIndex (skill.id)}
         {@const isPreferred = skill.proficiency === 'preferred'}

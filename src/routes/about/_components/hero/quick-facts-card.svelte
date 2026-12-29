@@ -21,7 +21,7 @@
     />
   {/snippet}
 
-  <Card.Content class="flex flex-col gap-3 px-0">
+  <Card.Content class="flex flex-col gap-3">
     {#each facts as fact (fact.id)}
       <div
         class={cn(

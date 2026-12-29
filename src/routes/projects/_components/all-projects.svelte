@@ -55,11 +55,7 @@
     <div class="flex max-w-2xl flex-col gap-4">
       <div class="flex flex-wrap items-center gap-3.5">
         <Badge>&gt;_ Ship Log</Badge>
-        <span
-          class="border-outline-variant bg-surface-container/35 dark:border-outline/55 dark:bg-surface-container-high/55 font-mono text-mono-sm text-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1"
-        >
-          Open Source &amp; Production
-        </span>
+        <Badge variant="dashed" tilt="none">Open Source &amp; Production</Badge>
       </div>
       <h1
         class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface"

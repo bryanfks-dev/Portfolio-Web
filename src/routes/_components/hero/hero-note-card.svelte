@@ -36,9 +36,7 @@
     />
   {/snippet}
 
-  <Card.Header
-    class="border-outline-variant/65 gap-0.5 rounded-none border-b border-dashed px-0 [.border-b]:pb-2"
-  >
+  <Card.Header class="border-outline-variant/65 gap-0.5 border-b border-dashed pb-2">
     <Card.Title class="font-headline text-title-md text-on-surface leading-tight">
       {name}
     </Card.Title>
@@ -47,7 +45,7 @@
     </Card.Description>
   </Card.Header>
 
-  <Card.Content class="flex flex-col gap-2 px-0">
+  <Card.Content class="flex flex-col gap-2">
     <div class="flex flex-col gap-1">
       <span class="text-mono-sm text-on-surface-variant font-mono">
         {location} · PST

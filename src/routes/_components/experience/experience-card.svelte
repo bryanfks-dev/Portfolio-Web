@@ -32,9 +32,7 @@
     />
   {/snippet}
 
-  <Card.Header
-    class="border-outline-variant/70 gap-0 rounded-none border-b border-dashed px-0 [.border-b]:pb-2"
-  >
+  <Card.Header class="border-outline-variant/70 gap-0 border-b border-dashed pb-2">
     <span
       class="bg-on-primary-container/30 border-on-surface/20 dark:bg-primary/15 dark:border-primary/40 text-mono-sm text-on-surface inline-flex w-fit items-center rounded-sm border px-2 py-0.5 font-mono tabular-nums"
     >
@@ -42,7 +40,7 @@
     </span>
   </Card.Header>
 
-  <Card.Content class="flex flex-col gap-2.5 px-0">
+  <Card.Content class="flex flex-col gap-2.5">
     <Card.Title class="font-headline text-title-lg text-on-surface">
       <h3>{item.role}</h3>
     </Card.Title>
