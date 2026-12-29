@@ -1,0 +1,14 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='768' height='768' viewBox='0 0 768 768'>
+  <path d='M32 96H96L160 160H224' stroke='rgba(196,181,253,0.72)' stroke-width='1.4' fill='none'/>
+  <rect x='30' y='94' width='4' height='4' fill='rgba(196,181,253,0.85)'/>
+  <rect x='222' y='158' width='4' height='4' fill='rgba(196,181,253,0.85)'/>
+  <path d='M736 96H672L608 160V224' stroke='rgba(94,234,212,0.72)' stroke-width='1.4' fill='none'/>
+  <rect x='734' y='94' width='4' height='4' fill='rgba(94,234,212,0.85)'/>
+  <rect x='606' y='222' width='4' height='4' fill='rgba(94,234,212,0.85)'/>
+  <path d='M32 480V544L96 608H160' stroke='rgba(253,186,116,0.72)' stroke-width='1.4' fill='none'/>
+  <rect x='30' y='478' width='4' height='4' fill='rgba(253,186,116,0.85)'/>
+  <rect x='158' y='606' width='4' height='4' fill='rgba(253,186,116,0.85)'/>
+  <path d='M736 544H672L608 608V672' stroke='rgba(147,197,253,0.72)' stroke-width='1.4' fill='none'/>
+  <rect x='734' y='542' width='4' height='4' fill='rgba(147,197,253,0.85)'/>
+  <rect x='606' y='670' width='4' height='4' fill='rgba(147,197,253,0.85)'/>
+</svg>

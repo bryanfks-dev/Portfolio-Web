@@ -26,7 +26,7 @@
 
 <section
   id="resume"
-  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-12 lg:py-16"
+  class="md:px-gutter-xl max-w-page mx-auto w-full px-5 py-12 lg:py-16"
 >
   <div
     class="gap-gutter-md mb-10 flex flex-col justify-between sm:flex-row sm:items-end"
@@ -57,13 +57,16 @@
       <Card
         as="article"
         class={cn(
-          'group relative rounded-md p-6 border-2 border-on-surface/15 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.14)] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1 grid grid-cols-1 md:grid-cols-12 gap-5 items-center',
+          'group [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1',
           index % 2 === 0 ? 'md:-rotate-[0.6deg]' : 'md:rotate-[0.6deg]',
         )}
+        surfaceClass="p-6 grid grid-cols-1 md:grid-cols-12 gap-5 items-center"
       >
-        <Paperclip
-          class="ease-state-change pointer-events-none absolute -top-3 right-4 z-10 rotate-12 transition-transform duration-150 group-hover:scale-110"
-        />
+        {#snippet accent()}
+          <Paperclip
+            class="ease-state-change pointer-events-none absolute -top-3 right-4 z-20 rotate-12 transition-transform duration-150 group-hover:scale-110"
+          />
+        {/snippet}
 
         <div class="flex items-start gap-3.5 md:col-span-4">
           <div

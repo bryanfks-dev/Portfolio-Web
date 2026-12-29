@@ -23,7 +23,7 @@
 		{sideOffset}
 		{align}
 		class={cn(
-			"bg-surface-container-lowest text-on-surface border-on-surface/15 data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 flex w-72 origin-(--bits-popover-content-transform-origin) flex-col gap-1.5 rounded-md border-2 p-2 text-sm shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.16)] outline-hidden duration-150",
+			"bg-surface-container-lowest text-on-surface border-on-surface/15 data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 z-50 flex w-72 origin-(--bits-popover-content-transform-origin) flex-col gap-1.5 rounded-xs border-2 p-2 text-sm shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.16)] outline-hidden duration-150",
 			className
 		)}
 		{...restProps}

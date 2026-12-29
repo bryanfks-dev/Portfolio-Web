@@ -86,7 +86,7 @@
         aria-selected={isSelected}
         onclick={() => handleSelect(option.id)}
         class={cn(
-          'w-full justify-between gap-2.5 px-2.5 py-1.5',
+          'w-full justify-between gap-2.5 rounded-[2px] px-2.5 py-1.5',
           isSelected
             ? 'bg-on-primary-container/25 border-on-surface/15 text-on-surface hover:bg-on-primary-container/25 dark:bg-primary/15 dark:border-primary/35 dark:hover:bg-primary/15 hover:text-on-surface -rotate-1 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.12)]'
             : 'text-on-surface-variant hover:bg-surface-container/70 hover:text-on-surface border-transparent hover:translate-x-0.5',

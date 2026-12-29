@@ -36,16 +36,22 @@
 <Card
   as="article"
   class={cn(
-    'group relative h-full rounded-md p-5 pt-6 flex flex-col justify-between gap-4 border-2 border-on-surface/15 shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.18)] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-2 hover:shadow-[9px_9px_0px_0px_rgba(var(--shadow-tint),0.34)]',
+    'group h-full filter-[drop-shadow(6px_6px_0px_rgba(var(--shadow-tint),0.18))] dark:filter-[drop-shadow(6px_6px_0px_rgba(var(--shadow-tint),0.28))] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-2 hover:filter-[drop-shadow(9px_9px_0px_rgba(var(--shadow-tint),0.34))] dark:hover:filter-[drop-shadow(9px_9px_0px_rgba(var(--shadow-tint),0.46))]',
     tiltClass,
+    featuredWideOnTablet && 'md:col-span-2 lg:col-span-1',
+  )}
+  surfaceClass={cn(
+    'p-5 pt-6 justify-between gap-4',
     featuredWideOnTablet &&
-      'md:col-span-2 md:grid md:grid-cols-12 md:gap-5 md:items-center lg:col-span-1 lg:flex lg:flex-col lg:items-stretch',
+      'md:grid md:grid-cols-12 md:gap-5 md:items-center lg:flex lg:flex-col lg:items-stretch',
   )}
 >
-  <PushPin
-    variant={pinVariant}
-    class="ease-state-change pointer-events-none absolute -top-2.5 left-1/2 z-10 -translate-x-1/2 transition-transform duration-150 group-hover:scale-110"
-  />
+  {#snippet accent()}
+    <PushPin
+      variant={pinVariant}
+      class="ease-state-change pointer-events-none absolute -top-2.5 left-1/2 z-20 -translate-x-1/2 transition-transform duration-150 group-hover:scale-110"
+    />
+  {/snippet}
 
   <div
     class={cn(
@@ -55,7 +61,7 @@
   >
     <div
       class={cn(
-        'relative overflow-hidden rounded-sm border border-on-surface/10',
+        'relative overflow-hidden rounded-[2px] border border-on-surface/10',
         featuredWideOnTablet && 'md:col-span-5',
       )}
     >

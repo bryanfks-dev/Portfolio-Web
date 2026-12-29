@@ -1,0 +1,15 @@
+<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'>
+  <path d='M64 0v256M128 0v256M192 0v256M0 64h256M0 128h256M0 192h256' stroke='rgba(100,116,139,0.07)' stroke-width='0.75' fill='none'/>
+  <path d='M32 0v256' stroke='rgba(252,165,165,0.14)' stroke-width='1' fill='none'/>
+  <path d='M0 32h256' stroke='rgba(196,181,253,0.14)' stroke-width='1.5' fill='none'/>
+  <path d='M96 0v256' stroke='rgba(134,239,172,0.14)' stroke-width='0.75' fill='none'/>
+  <path d='M0 96h256' stroke='rgba(253,186,116,0.14)' stroke-width='1.25' fill='none'/>
+  <path d='M160 0v256' stroke='rgba(147,197,253,0.14)' stroke-width='1.75' fill='none'/>
+  <path d='M0 160h256' stroke='rgba(249,168,212,0.14)' stroke-width='0.85' fill='none'/>
+  <path d='M224 0v256' stroke='rgba(94,234,212,0.14)' stroke-width='1.15' fill='none'/>
+  <path d='M0 224h256' stroke='rgba(252,211,77,0.14)' stroke-width='2' fill='none'/>
+  <path d='M28 32h8M32 28v8' stroke='rgba(196,181,253,0.22)' stroke-width='1.25' fill='none'/>
+  <path d='M92 96h8M96 92v8' stroke='rgba(253,186,116,0.22)' stroke-width='1.1' fill='none'/>
+  <path d='M156 160h8M160 156v8' stroke='rgba(147,197,253,0.22)' stroke-width='1.5' fill='none'/>
+  <rect x='222' y='222' width='4' height='4' fill='rgba(252,211,77,0.22)'/>
+</svg>

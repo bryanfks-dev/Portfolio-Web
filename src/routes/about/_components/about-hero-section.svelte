@@ -46,7 +46,7 @@
 
 <section class="border-outline-variant/40 border-b">
   <div
-    class="md:px-gutter-xl lg:pt-section mx-auto max-w-300 px-5 pt-10 pb-12 md:pt-12"
+    class="md:px-gutter-xl lg:pt-section max-w-page mx-auto px-5 pt-10 pb-12 md:pt-12"
   >
     <div class="gap-gutter-xl grid grid-cols-1 items-start md:grid-cols-12">
       <!-- Left Column: Portrait + Quick Facts -->
@@ -67,11 +67,14 @@
         </div>
 
         <Card
-          class="border-on-surface/15 ease-state-change relative flex flex-col gap-3 rounded-md border-2 p-5 pt-6 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-transform duration-150 hover:rotate-0 md:-rotate-1"
+          class="[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-transform duration-150 hover:rotate-0 md:-rotate-1"
+          surfaceClass="gap-3 p-5 pt-6"
         >
-          <TapeAccent
-            class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 left-1/2 h-4 w-14 -translate-x-1/2 rotate-1"
-          />
+          {#snippet accent()}
+            <TapeAccent
+              class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rotate-1"
+            />
+          {/snippet}
           {#each facts as fact (fact.id)}
             <div
               class={cn(
@@ -141,9 +144,10 @@
           {#each coreStack as group, index (group.id)}
             <Card
               class={cn(
-                'rounded-md p-4 border-2 border-on-surface/15 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-all duration-150 ease-state-change hover:rotate-0 hover:-translate-y-1 flex flex-col gap-2',
+                'h-full [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] transition-all duration-150 ease-state-change hover:rotate-0 hover:-translate-y-1',
                 stackTilts[index % stackTilts.length],
               )}
+              surfaceClass="p-4 gap-2"
             >
               <h2 class="font-headline text-title-md text-primary">
                 {group.title}

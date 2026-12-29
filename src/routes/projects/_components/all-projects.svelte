@@ -50,7 +50,7 @@
 <!-- Page Header -->
 <section class="border-outline-variant/40 border-b">
   <div
-    class="md:px-gutter-xl lg:pt-section mx-auto max-w-300 px-5 pt-10 pb-10 md:pt-12 md:pb-12"
+    class="md:px-gutter-xl lg:pt-section max-w-page mx-auto px-5 pt-10 pb-10 md:pt-12 md:pb-12"
   >
     <div class="flex max-w-2xl flex-col gap-4">
       <div class="flex flex-wrap items-center gap-3.5">
@@ -78,11 +78,11 @@
 
 <!-- Projects Grid -->
 <section
-  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-10 md:py-12 lg:py-16"
+  class="md:px-gutter-xl max-w-page mx-auto w-full px-5 py-10 md:py-12 lg:py-16"
 >
   <!-- Segmented Category Filter -->
   <div
-    class="bg-surface-container-lowest/90 border-outline-variant/70 mb-8 flex w-full flex-wrap items-center gap-1.5 rounded-md border border-dashed p-1.5 sm:inline-flex sm:w-auto sm:gap-2 sm:p-2 lg:mb-10"
+    class="bg-surface-container-lowest/90 border-outline-variant/70 mb-8 flex w-full flex-wrap items-center gap-1.5 rounded-xs border border-dashed p-1.5 sm:inline-flex sm:w-auto sm:gap-2 sm:p-2 lg:mb-10"
     role="tablist"
     aria-label="Filter projects by category"
   >
@@ -94,7 +94,7 @@
         aria-selected={isActive}
         onclick={() => selectFilter(filter.id)}
         class={cn(
-          'px-3.5 py-2 whitespace-nowrap',
+          'rounded-[2px] px-3.5 py-2 whitespace-nowrap',
           isActive
             ? 'bg-on-primary-container/30 border-on-surface/20 text-on-surface hover:bg-on-primary-container/30 dark:bg-primary/15 dark:border-primary/40 dark:hover:bg-primary/15 hover:text-on-surface -rotate-1 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.16)]'
             : 'border-transparent bg-transparent text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface',
@@ -103,7 +103,7 @@
         <span>{filter.label}</span>
         <span
           class={cn(
-            'rounded-xs px-1.5 py-0.5 font-mono text-mono-sm tabular-nums',
+            'rounded-[2px] px-1.5 py-0.5 font-mono text-mono-sm tabular-nums',
             isActive
               ? 'bg-secondary-container text-on-secondary-container'
               : 'bg-surface-container text-outline',
@@ -128,7 +128,12 @@
   </div>
 
   {#if selectedProject}
-    <Card bind:ref={drawerRef} id="architecture-drawer" class="mt-6 p-6">
+    <Card
+      bind:ref={drawerRef}
+      id="architecture-drawer"
+      class="mt-6 [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))]"
+      surfaceClass="p-6"
+    >
       <div class="mb-3 flex items-start justify-between gap-4">
         <div>
           <span class="text-mono-sm text-secondary font-mono">

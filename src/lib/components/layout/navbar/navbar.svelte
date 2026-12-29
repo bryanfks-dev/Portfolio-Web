@@ -37,7 +37,7 @@
   class="bg-surface-container/80 hero-motif sticky top-0 z-30 backdrop-blur-sm"
 >
   <div
-    class="px-gutter-lg lg:px-page-margin mx-auto flex h-16 max-w-5xl items-center justify-between gap-3 sm:gap-6 md:grid md:h-20 md:grid-cols-[1fr_auto_1fr]"
+    class="px-gutter-lg lg:px-page-margin max-w-page mx-auto flex h-16 items-center justify-between gap-3 sm:gap-6 md:grid md:h-20 md:grid-cols-[1fr_auto_1fr]"
   >
     <NavbarBrand {brand} />
 

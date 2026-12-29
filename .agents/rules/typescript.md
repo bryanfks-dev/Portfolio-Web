@@ -8,6 +8,7 @@ description: TypeScript coding standards and type-safety conventions for this re
 Follow these conventions for all TypeScript (`.ts`, `.svelte.ts`, and `<script lang="ts">`) code in this project.
 
 - **File naming**: Always use `kebab-case` for all `.ts` (and `.svelte.ts`) file names (e.g., `theme-config.ts`, `use-feature.svelte.ts`).
+- **Identifier naming**: Always use `camelCase` for variable, parameter, and function names, and `PascalCase` for `interface`, `type`, `enum`, and `class` names.
 - **Strict type safety**: `strict: true` is enabled in `tsconfig.json`. Never use `any`; use `unknown` and narrow with type guards, `typeof`, `instanceof`, or schema validation.
 - **Type-only imports/exports**: Always use `import type` and `export type` when importing or re-exporting types, interfaces, or type aliases.
 - **Explicit boundaries, inferred locals**: Explicitly type function parameters, return types of exported/public functions, and component `Props`. Let TypeScript infer obvious local variables.

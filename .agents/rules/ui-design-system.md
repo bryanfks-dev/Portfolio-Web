@@ -12,6 +12,7 @@ description: Styling, design system, shadcn-svelte, icons, and accessibility rul
 - When a `shadcn-svelte` component's default styling differs from the Stitch design system, update the shared `shadcn-svelte` component in `src/lib/components/ui/` so it matches Stitch globally; if a style difference only applies to one specific usage, pass the override via `class` in the local component.
 - Merge Tailwind classes with `cn(...)` from `#lib/utils`.
 - Always check Tailwind CSS class suggestions and canonical class names (e.g., Tailwind v4 canonical utilities and design-system tokens) after creating or editing `class` attributes, and auto-apply valid suggestions.
+- For nested rounded containers (e.g., an image or panel inside a rounded card), compute the inner radius with `inner_radius = max(0, outer_radius - inset)` so inner corners stay concentric with the outer container.
 
 ## Icons & SVGs
 

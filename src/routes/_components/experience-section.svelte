@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { ArrowRight02Icon, File01Icon } from '@hugeicons/core-free-icons';
-  import { HugeiconsIcon } from '@hugeicons/svelte';
+  import { ArrowRight02Icon, File01Icon } from "@hugeicons/core-free-icons";
+  import { HugeiconsIcon } from "@hugeicons/svelte";
 
-  import CloudscaleLogo from '#lib/components/icons/cloudscale-logo.svelte';
-  import FincoreLogo from '#lib/components/icons/fincore-logo.svelte';
-  import Paperclip from '#lib/components/icons/paperclip.svelte';
-  import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
-  import QuestionMarkSketch from '#lib/components/icons/question-mark-sketch.svelte';
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
-  import { Card } from '#lib/components/ui/card';
-  import type { ExperienceItem } from '#lib/data/about';
-  import { cn } from '#lib/utils';
+  import CloudscaleLogo from "#lib/components/icons/cloudscale-logo.svelte";
+  import FincoreLogo from "#lib/components/icons/fincore-logo.svelte";
+  import PayrailLogo from "#lib/components/icons/payrail-logo.svelte";
+  import QuestionMarkSketch from "#lib/components/icons/question-mark-sketch.svelte";
+  import { UnderlinedText } from "#lib/components/ui/underlined-text";
+  import { Card } from "#lib/components/ui/card";
+  import type { ExperienceItem } from "#lib/data/about";
+  import { cn } from "#lib/utils";
+  import Paperclip from "#lib/components/icons/paperclip.svelte";
 
   interface Props {
     items: readonly ExperienceItem[];
@@ -18,11 +18,11 @@
 
   let { items }: Props = $props();
 
-  const tiltClasses = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'] as const;
+  const tiltClasses = ["md:-rotate-1", "md:rotate-1", "md:-rotate-1"] as const;
 </script>
 
 <section id="experience" class="border-outline-variant/35 border-t">
-  <div class="px-gutter-lg lg:px-page-margin mx-auto max-w-5xl py-16">
+  <div class="px-gutter-lg lg:px-page-margin max-w-page mx-auto py-16">
     <div
       class="gap-gutter-md mb-10 flex flex-col justify-between sm:flex-row sm:items-end"
     >
@@ -59,17 +59,18 @@
         <Card
           as="article"
           class={cn(
-            'group relative rounded-md p-5 border-2 border-on-surface/15 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.16)] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1 flex flex-col gap-2.5',
+            "group h-full filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.16))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.24))] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1",
             tiltClasses[index % tiltClasses.length],
           )}
+          surfaceClass="p-5 gap-2.5"
         >
-          <Paperclip
-            class="ease-state-change pointer-events-none absolute -top-3 right-4 z-10 rotate-12 transition-transform duration-150 group-hover:scale-110"
-          />
+          {#snippet accent()}
+            <Paperclip
+              class="ease-state-change pointer-events-none absolute -top-3 right-4 z-20 rotate-12 transition-transform duration-150 group-hover:scale-110"
+            />
+          {/snippet}
 
-          <div
-            class="border-outline-variant/70 border-b border-dashed pb-2"
-          >
+          <div class="border-outline-variant/70 border-b border-dashed pb-2">
             <span
               class="bg-on-primary-container/30 border-on-surface/20 dark:bg-primary/15 dark:border-primary/40 text-mono-sm text-on-surface inline-flex items-center rounded-sm border px-2 py-0.5 font-mono tabular-nums"
             >
@@ -85,9 +86,9 @@
               class="bg-primary/15 border-primary/35 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-xs border"
               aria-hidden="true"
             >
-              {#if item.id === 'payrail'}
+              {#if item.id === "payrail"}
                 <PayrailLogo class="size-3.5" />
-              {:else if item.id === 'cloudscale'}
+              {:else if item.id === "cloudscale"}
                 <CloudscaleLogo class="size-3.5" />
               {:else}
                 <FincoreLogo class="size-3.5" />
@@ -97,9 +98,7 @@
               {item.company}
             </p>
           </div>
-          <p
-            class="font-body text-body-md text-on-surface-variant pt-0.5"
-          >
+          <p class="font-body text-body-md text-on-surface-variant pt-0.5">
             {item.summary}
           </p>
         </Card>

@@ -10,7 +10,7 @@
 
 <span
   class={cn(
-    'bg-on-primary-container/50 border-on-surface/10 dark:bg-primary/30 dark:border-primary/30 pointer-events-none absolute rounded-xs border',
+    'bg-on-primary-container/50 border-on-surface/10 dark:bg-primary/30 dark:border-primary/30 pointer-events-none absolute z-10 rounded-xs border',
     className,
   )}
   aria-hidden="true"

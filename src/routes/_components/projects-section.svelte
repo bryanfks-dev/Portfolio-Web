@@ -27,7 +27,7 @@
 
 <section
   id="projects"
-  class="px-gutter-lg lg:px-page-margin mx-auto w-full max-w-5xl py-16"
+  class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full py-16"
 >
   <div
     class="gap-gutter-md mb-10 flex flex-col justify-between sm:flex-row sm:items-end"
@@ -73,7 +73,12 @@
   </div>
 
   {#if selectedProject}
-    <Card bind:ref={drawerRef} id="architecture-drawer" class="mt-6 p-6">
+    <Card
+      bind:ref={drawerRef}
+      id="architecture-drawer"
+      class="mt-6 [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))]"
+      surfaceClass="p-6"
+    >
       <div class="mb-3 flex items-start justify-between gap-4">
         <div>
           <span class="text-mono-sm text-secondary font-mono">

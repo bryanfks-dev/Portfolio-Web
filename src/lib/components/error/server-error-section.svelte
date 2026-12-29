@@ -27,7 +27,7 @@
 
 <section class="flex flex-1 items-center">
   <div
-    class="px-gutter-lg lg:px-page-margin mx-auto w-full max-w-5xl py-16 lg:py-20"
+    class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full py-16 lg:py-20"
   >
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-7">

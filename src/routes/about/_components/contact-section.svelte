@@ -117,7 +117,7 @@
 
 <section
   id="contact"
-  class="md:px-gutter-xl mx-auto w-full max-w-300 px-5 py-12 lg:py-16"
+  class="md:px-gutter-xl max-w-page mx-auto w-full px-5 py-12 lg:py-16"
 >
   <div class="gap-gutter-xl grid grid-cols-1 items-start lg:grid-cols-12">
     <div class="gap-gutter-md flex flex-col lg:col-span-5">
@@ -135,7 +135,8 @@
       </p>
 
       <Card
-        class="border-primary/45 ease-state-change flex-row items-center justify-between gap-3 rounded-md border-2 border-dashed p-4 shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.10)] transition-transform duration-150 hover:rotate-0 md:-rotate-1"
+        class="[filter:drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.10))] dark:[filter:drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.18))] ease-state-change transition-transform duration-150 hover:rotate-0 md:-rotate-1"
+        surfaceClass="border-primary/45 flex-row items-center justify-between gap-3 border-dashed p-4"
       >
         <div class="flex flex-col">
           <span class="font-label text-label-sm text-on-surface-variant">
@@ -166,10 +167,13 @@
 
     <div class="lg:col-span-7">
       <Card
-        class="border-on-surface/15 ease-surface-enter relative rounded-md border-2 p-6 pt-7 shadow-[5px_5px_0px_0px_rgba(var(--shadow-tint),0.15)] transition-transform duration-240 hover:rotate-0 md:rotate-[0.5deg]"
+        class="[filter:drop-shadow(5px_5px_0px_rgba(var(--shadow-tint),0.15))] dark:[filter:drop-shadow(5px_5px_0px_rgba(var(--shadow-tint),0.24))] ease-surface-enter transition-transform duration-240 hover:rotate-0 md:rotate-[0.5deg]"
+        surfaceClass="p-6 pt-7"
       >
-        <TapeAccent class="-top-2.5 left-8 h-4 w-16 -rotate-6" />
-        <TapeAccent class="-top-2.5 right-8 h-4 w-16 rotate-6" />
+        {#snippet accent()}
+          <TapeAccent class="-top-2.5 left-8 z-20 h-4 w-16 -rotate-6" />
+          <TapeAccent class="-top-2.5 right-8 z-20 h-4 w-16 rotate-6" />
+        {/snippet}
 
         <form onsubmit={handleSubmit} novalidate class="flex flex-col gap-5">
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">

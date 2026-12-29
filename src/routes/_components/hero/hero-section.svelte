@@ -56,7 +56,7 @@
 
 <section class="border-outline-variant/40 border-b">
   <div
-    class="px-gutter-lg lg:px-page-margin mx-auto max-w-5xl pt-14 pb-16"
+    class="px-gutter-lg lg:px-page-margin max-w-page mx-auto pt-14 pb-16"
   >
     <!-- Top Editorial Headline -->
     <div class="pb-10">
@@ -100,7 +100,7 @@
             class="relative -rotate-1 hover:rotate-0"
           >
             <TapeAccent
-              class="bg-on-primary-container/45 dark:bg-primary/25 -top-1.5 left-3.5 h-2.5 w-6 -rotate-6 rounded-[1px]"
+              class="bg-on-primary-container/80 border-on-surface/20 dark:bg-inverse-surface/75 dark:border-on-primary/35 -top-1.5 left-3.5 z-10 h-2.5 w-6 -rotate-6 rounded-[1px] backdrop-blur-[1px]"
             />
             <HugeiconsIcon
               icon={Mail01Icon}

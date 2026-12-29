@@ -2,6 +2,7 @@
   import { Mail01Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
+  import PeelCorner from '#lib/components/icons/peel-corner.svelte';
   import { SocialLink } from '#lib/components/ui/social-link';
   import { TerminalBadge } from '#lib/components/ui/terminal-badge';
   import { Button } from '#lib/components/ui/button';
@@ -24,12 +25,17 @@
   };
 </script>
 
-<footer
-  class="bg-surface-container-lowest/90 border-outline-variant/65 border-t border-dashed"
->
+<footer class="relative w-full">
   <div
-    class="px-gutter-lg lg:px-page-margin mx-auto flex max-w-5xl flex-col gap-6 pt-10 pb-28 md:py-12"
+    class="relative w-full [filter:drop-shadow(0_-2px_0_rgba(var(--shadow-tint),0.08))] dark:[filter:drop-shadow(0_-2px_0_rgba(var(--shadow-tint),0.12))]"
   >
+    <div
+      class="bg-surface-container-lowest/95 dark:bg-surface-container-low/95 border-outline-variant/65 dark:border-outline-variant/60 relative w-full border-t-2 border-dashed"
+      style:clip-path="polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%)"
+    >
+      <div
+        class="px-gutter-lg lg:px-page-margin max-w-page mx-auto flex flex-col gap-6 pt-10 pb-28 md:py-12"
+      >
     <div
       class="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"
     >
@@ -102,5 +108,8 @@
         </Button>
       </div>
     </div>
+      </div>
+    </div>
+    <PeelCorner size="lg" />
   </div>
 </footer>

@@ -26,7 +26,7 @@
 <!-- Project Header -->
 <section class="border-outline-variant/40 border-b">
   <div
-    class="sm:px-gutter-lg lg:px-page-margin lg:pt-section mx-auto max-w-5xl px-4 pt-10 pb-8 md:pt-12 md:pb-10 lg:pb-12"
+    class="sm:px-gutter-lg lg:px-page-margin lg:pt-section max-w-page mx-auto px-4 pt-10 pb-8 md:pt-12 md:pb-10 lg:pb-12"
   >
     <div class="gap-gutter-lg flex flex-col">
       <div>
@@ -97,7 +97,7 @@
 
 <!-- Hero Preview Image -->
 <section
-  class="sm:px-gutter-lg lg:px-page-margin mx-auto w-full max-w-5xl px-4 pt-8 pb-6 md:pt-12 md:pb-10"
+  class="sm:px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full px-4 pt-8 pb-6 md:pt-12 md:pb-10"
 >
   <div
     class="group ease-surface-enter relative transition-transform duration-240 hover:rotate-0 md:rotate-[-0.4deg]"
@@ -117,10 +117,11 @@
 </section>
 
 <!-- Metadata Strip -->
-<section class="sm:px-gutter-lg lg:px-page-margin mx-auto w-full max-w-5xl px-4 pb-8 md:pb-10 lg:pb-12">
+<section class="sm:px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full px-4 pb-8 md:pb-10 lg:pb-12">
   <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
     <Card
-      class="border-on-surface/15 ease-state-change flex flex-col gap-1.5 rounded-md border-2 p-4 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:-rotate-1"
+      class="[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:-rotate-1"
+      surfaceClass="gap-1.5 p-4"
     >
       <span
         class="font-mono text-mono-sm text-outline tracking-wider uppercase"
@@ -132,7 +133,8 @@
       </span>
     </Card>
     <Card
-      class="border-on-surface/15 ease-state-change flex flex-col gap-1.5 rounded-md border-2 p-4 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:rotate-1"
+      class="[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:rotate-1"
+      surfaceClass="gap-1.5 p-4"
     >
       <span
         class="font-mono text-mono-sm text-outline tracking-wider uppercase"
@@ -146,7 +148,8 @@
       </span>
     </Card>
     <Card
-      class="border-on-surface/15 ease-state-change flex flex-col gap-1.5 rounded-md border-2 p-4 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:-rotate-1"
+      class="[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:-rotate-1"
+      surfaceClass="gap-1.5 p-4"
     >
       <span
         class="font-mono text-mono-sm text-outline tracking-wider uppercase"
@@ -158,7 +161,8 @@
       </span>
     </Card>
     <Card
-      class="border-on-surface/15 ease-state-change flex flex-col gap-1.5 rounded-md border-2 p-4 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:rotate-1"
+      class="[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:rotate-1"
+      surfaceClass="gap-1.5 p-4"
     >
       <span
         class="font-mono text-mono-sm text-outline tracking-wider uppercase"
@@ -173,7 +177,7 @@
 </section>
 
 <!-- Case Study Body -->
-<section class="px-gutter-lg lg:px-page-margin mx-auto w-full max-w-5xl pb-16">
+<section class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full pb-16">
   <div class="gap-gutter-xl grid grid-cols-1 items-start lg:grid-cols-12">
     <div class="flex flex-col gap-10 lg:col-span-8">
       <div class="flex flex-col gap-3">
@@ -217,14 +221,17 @@
       </div>
 
       <Card
-        class="border-primary/45 ease-state-change relative flex flex-col gap-2.5 rounded-md border-2 border-dashed p-6 pt-7 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-transform duration-150 hover:rotate-0 md:rotate-[-0.5deg]"
+        class="[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-transform duration-150 hover:rotate-0 md:rotate-[-0.5deg]"
+        surfaceClass="border-primary/45 gap-2.5 border-dashed p-6 pt-7"
       >
-        <TapeAccent
-          class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 left-8 h-4 w-16 -rotate-3"
-        />
-        <TapeAccent
-          class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 right-8 h-4 w-16 rotate-3"
-        />
+        {#snippet accent()}
+          <TapeAccent
+            class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 left-8 z-20 h-4 w-16 -rotate-3"
+          />
+          <TapeAccent
+            class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 right-8 z-20 h-4 w-16 rotate-3"
+          />
+        {/snippet}
         <span
           class="bg-primary/10 font-mono text-mono-sm text-primary inline-flex w-fit items-center gap-1.5 rounded-xs px-2 py-0.5"
         >
@@ -239,11 +246,14 @@
     <!-- Sidebar: Technologies Used -->
     <Card
       as="aside"
-      class="border-on-surface/15 ease-surface-enter relative flex flex-col gap-4 rounded-md border-2 p-6 pt-7 shadow-[5px_5px_0px_0px_rgba(var(--shadow-tint),0.14)] transition-transform duration-240 hover:rotate-0 lg:col-span-4 lg:rotate-1"
+      class="[filter:drop-shadow(5px_5px_0px_rgba(var(--shadow-tint),0.14))] dark:[filter:drop-shadow(5px_5px_0px_rgba(var(--shadow-tint),0.22))] ease-surface-enter transition-transform duration-240 hover:rotate-0 lg:col-span-4 lg:rotate-1"
+      surfaceClass="gap-4 p-6 pt-7"
     >
-      <TapeAccent
-        class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 left-1/2 h-5 w-16 -translate-x-1/2 -rotate-2"
-      />
+      {#snippet accent()}
+        <TapeAccent
+          class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 left-1/2 z-20 h-5 w-16 -translate-x-1/2 -rotate-2"
+        />
+      {/snippet}
       <h2 class="font-headline text-title-lg text-on-surface">
         Tools &amp; <UnderlinedText>Stack</UnderlinedText>
       </h2>
@@ -277,7 +287,7 @@
 </section>
 
 <!-- Previous / Next Project Navigation -->
-<section class="px-gutter-lg lg:px-page-margin mx-auto w-full max-w-5xl pb-16">
+<section class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full pb-16">
   <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
     <a
       href="/projects/{project.prevSlug}"

@@ -21,7 +21,7 @@ const readInitialTheme = (): ThemeMode => {
   } catch {
     // Ignore storage access errors
   }
-  return document.documentElement.classList.contains('dark')
+  return document.documentElement.dataset.theme === 'dark'
     ? 'dark'
     : 'light';
 };
@@ -32,7 +32,7 @@ export const setThemeContext = (): ThemeContext => {
   const setTheme = (mode: ThemeMode): void => {
     current = mode;
     if (typeof document !== 'undefined') {
-      document.documentElement.classList.toggle('dark', mode === 'dark');
+      document.documentElement.dataset.theme = mode;
     }
     try {
       localStorage.setItem(STORAGE_KEY, mode);
@@ -44,7 +44,7 @@ export const setThemeContext = (): ThemeContext => {
   $effect(() => {
     const initial = readInitialTheme();
     current = initial;
-    document.documentElement.classList.toggle('dark', initial === 'dark');
+    document.documentElement.dataset.theme = initial;
   });
 
   const context: ThemeContext = {
