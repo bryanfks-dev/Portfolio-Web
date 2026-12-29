@@ -17,12 +17,29 @@
   setThemeContext();
 
   const activePath = $derived(page.url.pathname);
+  const canonicalUrl = $derived(`${page.url.origin}${page.url.pathname}`);
 </script>
 
 <svelte:head>
   <meta name="application-name" content="My Portfolio" />
   <meta name="author" content="Bryan Fernando Kurniawan Suhartono" />
   <meta name="robots" content="index,follow" />
+  <meta
+    name="theme-color"
+    media="(prefers-color-scheme: light)"
+    content="#f8f7f4"
+  />
+  <meta
+    name="theme-color"
+    media="(prefers-color-scheme: dark)"
+    content="#070a10"
+  />
+  <link rel="canonical" href={canonicalUrl} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={SITE_PROFILE.name} />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content={canonicalUrl} />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href={favicon} type="image/svg+xml" />
 </svelte:head>
 

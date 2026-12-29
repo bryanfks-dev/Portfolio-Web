@@ -3,13 +3,15 @@
 
   import NotFoundSection from '#lib/components/error/not-found-section.svelte';
   import ServerErrorSection from '#lib/components/error/server-error-section.svelte';
+  import { SITE_PROFILE } from '#lib/data/site';
 
   const status = $derived(page.status);
   const message = $derived(page.error?.message);
 </script>
 
 <svelte:head>
-  <title>{status} — Arjun Nair</title>
+  <title>{status} — {SITE_PROFILE.name}</title>
+  <meta name="robots" content="noindex,nofollow" />
 </svelte:head>
 
 {#if status === 404}

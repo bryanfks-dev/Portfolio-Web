@@ -1,15 +1,17 @@
 <script lang="ts">
+  import SeoHead from '#lib/components/layout/seo-head.svelte';
+
   import type { PageProps } from './$types';
   import { ProjectDetail } from './_components/project-detail';
 
   let { data }: PageProps = $props();
 </script>
 
-<svelte:head>
-  <title>{data.project.title} — Arjun Nair</title>
-  <meta name="description" content={data.project.summary} />
-  <meta property="og:title" content={`${data.project.title} — Arjun Nair`} />
-  <meta property="og:description" content={data.project.summary} />
-</svelte:head>
+<SeoHead
+  title={data.project.title}
+  description={data.project.summary}
+  imageSrc={data.project.image.img.src}
+  imageAlt={data.project.imageAlt}
+/>
 
 <ProjectDetail project={data.project} />
