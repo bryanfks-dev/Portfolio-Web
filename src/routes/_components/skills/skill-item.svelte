@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { SkillItem } from '#lib/data/skills';
   import { cn } from '#lib/utils';
 
   interface Props {

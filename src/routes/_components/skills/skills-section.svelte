@@ -4,7 +4,6 @@
 
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import type { SkillCategory } from '#lib/data/skills';
 
   import SkillCard from './skill-card.svelte';
 

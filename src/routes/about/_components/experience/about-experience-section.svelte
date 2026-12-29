@@ -5,7 +5,6 @@
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import type { DetailedExperienceItem } from '#lib/data/about';
 
   import ExperienceCard from './experience-card.svelte';
 

@@ -5,7 +5,6 @@
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
-  import type { ProjectItem } from '#lib/data/projects';
 
   interface Props {
     project: ProjectItem;

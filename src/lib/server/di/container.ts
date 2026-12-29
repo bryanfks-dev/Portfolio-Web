@@ -1,16 +1,16 @@
-import { createServerGateways } from './gateways';
-import { createServerInfrastructure } from './infrastructure';
-import { createServerServices } from './services';
-import type {
-  ServerContainerOverrides,
-  ServerGateways,
-  ServerInfrastructure,
-  ServerServices,
-} from './types';
+import { createServerGateways, type ServerGateways } from './gateways';
+import {
+  createServerInfrastructure,
+  type ServerInfrastructure,
+} from './infrastructure';
+import { createServerServices, type ServerServices } from './services';
 
-/**
- * Singleton server-side dependency injection container.
- */
+export interface ServerContainerOverrides {
+  readonly infrastructure?: Partial<ServerInfrastructure>;
+  readonly gateways?: Partial<ServerGateways>;
+  readonly services?: Partial<ServerServices>;
+}
+
 export class ServerContainer {
   private static instance: ServerContainer | null = null;
 

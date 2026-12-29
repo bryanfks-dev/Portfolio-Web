@@ -1,6 +1,5 @@
 <script lang="ts">
   import { createNavIndicatorCrossfade } from '#lib/components/layout/nav-indicator-transition';
-  import type { NavLinkItem } from '#lib/data/site';
 
   import MobileBottomNavItem from './mobile-bottom-nav-item.svelte';
 

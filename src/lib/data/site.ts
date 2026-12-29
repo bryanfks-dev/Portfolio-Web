@@ -1,22 +1,5 @@
 import portraitImage from '#lib/assets/engineer-portrait.jpg?enhanced';
 
-export interface NavLinkItem {
-  readonly id: string;
-  readonly label: string;
-  readonly mobileLabel?: string;
-  readonly tabletLabel?: string;
-  readonly href: string;
-  readonly external?: boolean;
-}
-
-export interface SocialLinkItem {
-  readonly id: string;
-  readonly label: string;
-  readonly href: string;
-  readonly external?: boolean;
-  readonly mono?: boolean;
-}
-
 export const SITE_PROFILE = {
   brand: 'arjun.systems',
   name: 'Arjun Nair',

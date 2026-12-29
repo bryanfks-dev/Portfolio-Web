@@ -2,8 +2,6 @@ import { fail } from '@sveltejs/kit';
 import { message, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 
-import type { WebResponse } from '#lib/types';
-
 import type { Actions } from './$types';
 import { contactSchema } from './_schemas/contact';
 

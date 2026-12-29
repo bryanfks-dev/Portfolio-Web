@@ -2,7 +2,6 @@
   import * as Card from '#lib/components/ui/card';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
-  import type { AboutFactItem } from '#lib/data/about';
   import { cn } from '#lib/utils';
 
   interface Props {
@@ -13,7 +12,7 @@
 </script>
 
 <Card.Root
-  class="ease-state-change [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] transition-transform duration-150 hover:rotate-0 md:-rotate-1 dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))]"
+  class="ease-state-change filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] transition-transform duration-150 hover:rotate-0 md:-rotate-1 dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))]"
   surfaceClass="p-5 pt-6"
 >
   {#snippet accent()}

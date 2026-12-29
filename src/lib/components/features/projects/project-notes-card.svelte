@@ -4,7 +4,6 @@
 
   import { Button } from '#lib/components/ui/button';
   import * as Card from '#lib/components/ui/card';
-  import type { ProjectItem } from '#lib/data/projects';
 
   interface Props {
     project: ProjectItem;

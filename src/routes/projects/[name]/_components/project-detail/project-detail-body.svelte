@@ -1,6 +1,4 @@
 <script lang="ts">
-  import type { ProjectItem } from '#lib/data/projects';
-
   import BenchmarksCard from './benchmarks-card.svelte';
   import ImpactOutcomesCard from './impact-outcomes-card.svelte';
 

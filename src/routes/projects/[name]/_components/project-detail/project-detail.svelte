@@ -1,6 +1,5 @@
 <script lang="ts">
   import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
-  import type { ProjectItem } from '#lib/data/projects';
 
   import ProjectDetailBody from './project-detail-body.svelte';
   import ProjectDetailHeader from './project-detail-header.svelte';

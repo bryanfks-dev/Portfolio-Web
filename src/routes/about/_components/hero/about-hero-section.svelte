@@ -4,7 +4,6 @@
   import { Badge } from '#lib/components/ui/badge';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
-  import type { AboutFactItem, AboutStackItem } from '#lib/data/about';
 
   import CoreStackCard from './core-stack-card.svelte';
   import QuickFactsCard from './quick-facts-card.svelte';

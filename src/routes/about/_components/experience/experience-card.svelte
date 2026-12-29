@@ -8,7 +8,6 @@
   import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
   import * as Card from '#lib/components/ui/card';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
-  import type { DetailedExperienceItem } from '#lib/data/about';
   import { cn } from '#lib/utils';
 
   interface Props {

@@ -1,4 +1,4 @@
-export interface WebResponse {
+interface WebResponse {
   readonly success: boolean;
   readonly message: string;
 }

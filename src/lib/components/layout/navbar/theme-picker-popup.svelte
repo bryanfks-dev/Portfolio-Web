@@ -10,7 +10,6 @@
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import * as Popover from '#lib/components/ui/popover';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
-  import type { ThemeMode, ThemeOption } from '#lib/types/theme';
   import { cn } from '#lib/utils';
 
   interface Props {

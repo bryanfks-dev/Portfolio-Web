@@ -1,6 +1,10 @@
 import { ContactService } from '#lib/server/services/contact-service';
 
-import type { ServerGateways, ServerServices } from './types';
+import type { ServerGateways } from './gateways';
+
+export interface ServerServices {
+  readonly contact: ContactService;
+}
 
 export const createServerServices = (
   gateways: ServerGateways,

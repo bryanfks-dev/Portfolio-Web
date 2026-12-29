@@ -3,9 +3,8 @@
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
   import { Button } from '#lib/components/ui/button';
-  import type { NavLinkItem } from '#lib/data/site';
+  import { THEME_OPTIONS } from '#lib/data/theme';
   import { getThemeContext } from '#lib/hooks/theme-context.svelte';
-  import { THEME_OPTIONS, type ThemeMode } from '#lib/types/theme';
 
   import NavbarBrand from './navbar-brand.svelte';
   import NavbarLinks from './navbar-links.svelte';

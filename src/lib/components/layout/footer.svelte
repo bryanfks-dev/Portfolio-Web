@@ -6,7 +6,6 @@
   import { Button } from '#lib/components/ui/button';
   import { SocialLink } from '#lib/components/ui/social-link';
   import { TerminalBadge } from '#lib/components/ui/terminal-badge';
-  import type { SocialLinkItem } from '#lib/data/site';
 
   interface Props {
     name: string;

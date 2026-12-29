@@ -2,7 +2,9 @@ import { MAIL_APP_PASSWORD, MAIL_USER } from '$app/env/private';
 
 import { MailTransporter } from '#lib/server/infrastructure/mail-transporter';
 
-import type { ServerInfrastructure } from './types';
+export interface ServerInfrastructure {
+  readonly mailTransporter: MailTransporter;
+}
 
 export const createServerInfrastructure = (
   overrides: Partial<ServerInfrastructure> = {},
