@@ -8,7 +8,7 @@
   } from '#lib/data/about';
   import { SITE_PROFILE } from '#lib/data/site';
 
-  import type { ContactSuperForm } from '../_schemas/contact';
+  import type { ContactSuperForm } from '../_schemas/contact-schema';
   import { ContactSection } from './contact';
   import { AboutExperienceSection } from './experience';
   import { AboutHeroSection } from './hero';

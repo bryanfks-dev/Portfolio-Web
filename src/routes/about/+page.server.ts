@@ -3,7 +3,7 @@ import { message, superValidate } from 'sveltekit-superforms';
 import { zod4 } from 'sveltekit-superforms/adapters';
 
 import type { Actions } from './$types';
-import { contactSchema } from './_schemas/contact';
+import { contactSchema } from './_schemas/contact-schema';
 
 export const load = async () => {
   const form = await superValidate(zod4(contactSchema));

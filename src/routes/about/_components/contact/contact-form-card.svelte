@@ -2,7 +2,7 @@
   import * as Card from '#lib/components/ui/card';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
 
-  import type { ContactSuperForm } from '../../_schemas/contact';
+  import type { ContactSuperForm } from '../../_schemas/contact-schema';
   import ContactForm from './contact-form.svelte';
 
   interface Props {

@@ -2,7 +2,7 @@
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
 
-  import type { ContactSuperForm } from '../../_schemas/contact';
+  import type { ContactSuperForm } from '../../_schemas/contact-schema';
   import ContactFormCard from './contact-form-card.svelte';
   import DirectEmailCard from './direct-email-card.svelte';
 

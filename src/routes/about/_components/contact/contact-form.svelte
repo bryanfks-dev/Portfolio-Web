@@ -11,7 +11,10 @@
   import { Input } from '#lib/components/ui/input';
   import { Textarea } from '#lib/components/ui/textarea';
 
-  import { contactSchema, type ContactSuperForm } from '../../_schemas/contact';
+  import {
+    contactSchema,
+    type ContactSuperForm,
+  } from '../../_schemas/contact-schema';
 
   interface Props {
     contactForm: ContactSuperForm;
@@ -36,9 +39,7 @@
 <form method="POST" use:enhance>
   <Field.Group>
     {#if $message}
-      <Alert.Root
-        variant={$message.success ? 'default' : 'destructive'}
-      >
+      <Alert.Root variant={$message.success ? 'default' : 'destructive'}>
         <Alert.Description>{$message.message}</Alert.Description>
       </Alert.Root>
     {/if}
