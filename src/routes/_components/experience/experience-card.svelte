@@ -4,6 +4,7 @@
   import Paperclip from '#lib/components/icons/paperclip.svelte';
   import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
   import * as Card from '#lib/components/ui/card';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import type { ExperienceItem } from '#lib/data/about';
   import { cn } from '#lib/utils';
 
@@ -35,11 +36,12 @@
   <Card.Header
     class="border-outline-variant/70 gap-0 border-b border-dashed pb-2"
   >
-    <span
-      class="bg-on-primary-container/30 border-on-surface/20 dark:bg-primary/15 dark:border-primary/40 text-mono-sm text-on-surface inline-flex w-fit items-center rounded-sm border px-2 py-0.5 font-mono tabular-nums"
+    <HighlightedText
+      variant="marker"
+      class="text-mono-sm text-primary w-fit font-mono tabular-nums"
     >
       {item.period}
-    </span>
+    </HighlightedText>
   </Card.Header>
 
   <Card.Content class="flex flex-col gap-2.5">

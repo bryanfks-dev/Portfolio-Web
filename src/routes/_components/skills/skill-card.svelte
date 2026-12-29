@@ -1,8 +1,11 @@
 <script lang="ts">
   import * as Card from '#lib/components/ui/card';
+  import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
   import type { SkillCategory } from '#lib/data/skills';
   import { cn } from '#lib/utils';
+
+  import SkillItem from './skill-item.svelte';
 
   interface Props {
     category: SkillCategory;
@@ -46,52 +49,32 @@
     </Card.Title>
   </Card.Header>
   <Card.Content>
-    <ul class="font-label text-label-sm flex flex-wrap gap-2">
+    <ul
+      class="font-label text-label-sm flex flex-wrap items-center gap-x-5 gap-y-3"
+    >
       {#each category.skills as skill, skillIndex (skill.id)}
         {@const isPreferred = skill.proficiency === 'preferred'}
         <li
           title={isPreferred ? 'Preferred' : 'Capable'}
           class={cn(
-            'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm transition-transform duration-150 ease-state-change hover:-translate-y-0.5',
+            'ease-state-change transition-transform duration-150 hover:-translate-y-0.5',
             isPreferred
               ? cn(
-                  'bg-on-primary-container/30 border border-on-surface/20 dark:bg-primary/15 dark:border-primary/40 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.16)]',
+                  'mx-1',
                   skillIndex % 2 === 0 ? 'hover:-rotate-1' : 'hover:rotate-1',
                 )
-              : 'border border-dashed border-outline-variant bg-surface-container/35 dark:border-outline/55 dark:bg-surface-container-high/55',
+              : 'border-outline-variant bg-surface-container/35 dark:border-outline/55 dark:bg-surface-container-high/55 inline-flex items-center gap-1.5 rounded-sm border border-dashed px-2.5 py-1',
           )}
         >
-          <img
-            src={`https://cdn.simpleicons.org/${skill.iconSlug}/${isPreferred ? '574500' : '63605A'}`}
-            alt=""
-            width="16"
-            height="16"
-            class={cn(
-              'size-4 shrink-0 dark:hidden',
-              !isPreferred && 'skill-icon-capable',
-            )}
-          />
-          <img
-            src={`https://cdn.simpleicons.org/${skill.iconSlug}/${isPreferred ? 'F2CA50' : 'B8B4AC'}`}
-            alt=""
-            width="16"
-            height="16"
-            class="hidden size-4 shrink-0 dark:block"
-          />
-          <span
-            class={cn(
-              isPreferred
-                ? 'text-on-surface font-medium'
-                : 'text-on-surface-variant',
-            )}
-          >
-            {#if skill.mobileName}
-              <span class="md:hidden">{skill.mobileName}</span>
-              <span class="hidden md:inline">{skill.name}</span>
-            {:else}
-              {skill.name}
-            {/if}
-          </span>
+          {#if isPreferred}
+            <HighlightedText variant="marker">
+              <span class="inline-flex items-center gap-1.5 px-1 py-0.5">
+                <SkillItem {skill} {isPreferred} />
+              </span>
+            </HighlightedText>
+          {:else}
+            <SkillItem {skill} {isPreferred} />
+          {/if}
         </li>
       {/each}
     </ul>

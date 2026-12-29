@@ -41,16 +41,19 @@
         class="flex shrink-0 flex-wrap items-center gap-3"
         aria-label="Skill proficiency legend"
       >
-        <span
-          class="bg-on-primary-container/30 border-on-surface/20 dark:bg-primary/15 dark:border-primary/40 font-label text-label-sm text-on-surface inline-flex -rotate-2 items-center gap-1.5 rounded-sm border px-2.5 py-1 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.16)]"
+        <HighlightedText
+          variant="marker"
+          class="font-label text-label-sm text-on-surface mx-1"
         >
-          <HugeiconsIcon
-            icon={StarIcon}
-            size={14}
-            class="text-primary shrink-0"
-          />
-          <span>Preferred</span>
-        </span>
+          <span class="inline-flex items-center gap-1.5 px-1 py-0.5">
+            <HugeiconsIcon
+              icon={StarIcon}
+              size={14}
+              class="text-primary shrink-0"
+            />
+            <span>Preferred</span>
+          </span>
+        </HighlightedText>
         <span
           class="border-outline-variant bg-surface-container/35 dark:border-outline/55 dark:bg-surface-container-high/55 font-label text-label-sm text-on-surface-variant inline-flex rotate-2 items-center gap-1.5 rounded-sm border border-dashed px-2.5 py-1"
         >
