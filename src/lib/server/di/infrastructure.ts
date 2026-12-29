@@ -1,6 +1,6 @@
 import { MAIL_APP_PASSWORD, MAIL_USER } from '$app/env/private';
 
-import { MailTransporter } from '#lib/server/infrastructure/mail-transporter';
+import { MailTransporter } from '#lib/server/infrastructure';
 
 export interface ServerInfrastructure {
   readonly mailTransporter: MailTransporter;

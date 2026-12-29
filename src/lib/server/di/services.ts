@@ -1,4 +1,4 @@
-import { ContactService } from '#lib/server/services/contact-service';
+import { ContactService } from '#lib/server/services';
 
 import type { ServerGateways } from './gateways';
 

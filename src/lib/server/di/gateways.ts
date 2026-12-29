@@ -1,4 +1,4 @@
-import { MailGateway } from '#lib/server/gateways/mail-gateway';
+import { MailGateway } from '#lib/server/gateways';
 import type { ServerInfrastructure } from './infrastructure';
 
 export interface ServerGateways {
