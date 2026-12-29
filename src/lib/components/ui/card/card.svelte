@@ -23,7 +23,7 @@
   bind:this={ref}
   data-slot="card"
   class={cn(
-    'rounded-card bg-light-surface-container-lowest text-light-on-surface flex flex-col',
+    'rounded-card bg-surface-container-lowest text-on-surface flex flex-col',
     interactive && 'cursor-pointer',
     className,
   )}

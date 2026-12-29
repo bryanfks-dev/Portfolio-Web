@@ -36,7 +36,7 @@
   <a
     href={social.href}
     class={cn(
-      'border-light-primary/50 bg-light-primary/10 font-mono text-mono-sm text-light-primary ease-state-change group inline-flex -rotate-1 items-center gap-1.5 rounded-sm border border-dashed px-2.5 py-1 transition-all duration-150 hover:-translate-y-0.5 hover:rotate-0',
+      'border-primary/50 bg-primary/10 font-mono text-mono-sm text-primary ease-state-change group inline-flex -rotate-1 items-center gap-1.5 rounded-sm border border-dashed px-2.5 py-1 transition-all duration-150 hover:-translate-y-0.5 hover:rotate-0',
       className,
     )}
   >
@@ -55,7 +55,7 @@
     target={social.external ? '_blank' : undefined}
     rel={social.external ? 'noopener noreferrer' : undefined}
     class={cn(
-      'group inline-flex items-center gap-1.5 font-label text-label-lg text-light-on-surface-variant underline decoration-dashed decoration-light-outline-variant underline-offset-4 hover:text-light-primary hover:decoration-light-primary hover:-translate-y-0.5 transition-all duration-150 ease-state-change',
+      'group inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant underline decoration-dashed decoration-outline-variant underline-offset-4 hover:text-primary hover:decoration-primary hover:-translate-y-0.5 transition-all duration-150 ease-state-change',
       tilt === 'left' ? 'hover:-rotate-1' : 'hover:rotate-1',
       className,
     )}

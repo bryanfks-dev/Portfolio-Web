@@ -8,9 +8,9 @@
     variants: {
       variant: {
         primary:
-          'border-light-primary/55 bg-light-primary/10 text-light-primary shadow-[2px_2px_0px_0px_rgba(128,96,0,0.18)]',
+          'border-primary/55 bg-primary/10 text-primary shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.18)]',
         error:
-          'border-light-error/55 bg-light-error/10 text-light-error shadow-[2px_2px_0px_0px_rgba(128,96,0,0.16)]',
+          'border-error/55 bg-error/10 text-error shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.16)]',
       },
       tilt: {
         left: '-rotate-2',

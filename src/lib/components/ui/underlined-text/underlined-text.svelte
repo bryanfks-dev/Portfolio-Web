@@ -18,7 +18,7 @@
   {@render children()}
   <NavUnderline
     class={cn(
-      'text-light-primary/75 absolute left-0 w-full',
+      'text-primary/75 absolute left-0 w-full',
       size === 'lg' ? '-bottom-1.5 h-3' : '-bottom-1 h-2.5',
     )}
   />

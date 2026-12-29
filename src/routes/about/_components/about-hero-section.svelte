@@ -1,4 +1,6 @@
 <script lang="ts">
+  import type { Picture } from 'vite-imagetools';
+
   import { Badge } from '#lib/components/ui/badge';
   import { Card } from '#lib/components/ui/card';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
@@ -7,7 +9,7 @@
   import { cn } from '#lib/utils';
 
   interface Props {
-    portrait: string;
+    portrait: Picture;
     portraitAlt: string;
     title: string;
     lead: string;
@@ -42,7 +44,7 @@
   });
 </script>
 
-<section class="border-light-outline-variant/40 border-b">
+<section class="border-outline-variant/40 border-b">
   <div
     class="md:px-gutter-xl lg:pt-section mx-auto max-w-300 px-5 pt-10 pb-12 md:pt-12"
   >
@@ -51,46 +53,46 @@
       <div class="gap-gutter-lg flex flex-col md:col-span-5 lg:col-span-4">
         <div class="group relative">
           <div
-            class="bg-light-primary/20 border-light-primary/40 ease-surface-enter absolute inset-0 rotate-3 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border transition-transform duration-240 group-hover:rotate-6"
+            class="bg-primary/20 border-primary/40 ease-surface-enter absolute inset-0 rotate-3 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border transition-transform duration-240 group-hover:rotate-6"
             aria-hidden="true"
           ></div>
-          <img
+          <enhanced:img
             src={portrait}
             alt={portraitAlt}
-            class="border-light-outline-variant/80 ease-surface-enter relative h-80 w-full -rotate-1 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border-2 object-cover shadow-[6px_6px_0px_0px_rgba(128,96,0,0.24)] transition-all duration-240 group-hover:rotate-0"
+            class="border-outline-variant/80 ease-surface-enter relative h-80 w-full -rotate-1 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border-2 object-cover shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.24)] transition-all duration-240 group-hover:rotate-0"
           />
           <TapeAccent
-            class="bg-light-on-primary-container/55 ease-surface-enter -top-2.5 left-1/2 h-4 w-16 -translate-x-1/2 -rotate-2 backdrop-blur-[1px] transition-transform duration-240 group-hover:-translate-y-0.5 group-hover:rotate-0"
+            class="bg-on-primary-container/55 dark:bg-primary/30 ease-surface-enter -top-2.5 left-1/2 h-4 w-16 -translate-x-1/2 -rotate-2 backdrop-blur-[1px] transition-transform duration-240 group-hover:-translate-y-0.5 group-hover:rotate-0"
           />
         </div>
 
         <Card
-          class="border-light-on-surface/15 ease-state-change relative flex flex-col gap-3 rounded-md border-2 p-5 pt-6 shadow-[4px_4px_0px_0px_rgba(115,92,0,0.12)] transition-transform duration-150 hover:rotate-0 md:-rotate-1"
+          class="border-on-surface/15 ease-state-change relative flex flex-col gap-3 rounded-md border-2 p-5 pt-6 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-transform duration-150 hover:rotate-0 md:-rotate-1"
         >
           <TapeAccent
-            class="bg-light-on-primary-container/45 -top-2.5 left-1/2 h-4 w-14 -translate-x-1/2 rotate-1"
+            class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 left-1/2 h-4 w-14 -translate-x-1/2 rotate-1"
           />
           {#each facts as fact (fact.id)}
             <div
               class={cn(
                 'flex items-center justify-between gap-2',
                 fact.highlight &&
-                  'pt-1 border-t border-dashed border-light-outline-variant/60',
+                  'pt-1 border-t border-dashed border-outline-variant/60',
               )}
             >
-              <span class="font-label text-label-sm text-light-outline">
+              <span class="font-label text-label-sm text-outline">
                 {fact.label}
               </span>
               {#if fact.highlight}
                 <span
-                  class="bg-light-on-primary-container/30 border-light-on-surface/15 font-mono text-mono-sm text-light-primary inline-flex items-center rounded-xs border px-2 py-0.5"
+                  class="bg-on-primary-container/30 border-on-surface/15 font-mono text-mono-sm text-primary dark:bg-primary/15 dark:border-primary/35 inline-flex items-center rounded-xs border px-2 py-0.5"
                 >
                   {fact.value}
                 </span>
               {:else}
                 <span
                   class={cn(
-                    'font-mono text-mono-sm text-light-on-surface',
+                    'font-mono text-mono-sm text-on-surface',
                     fact.tabular && 'tabular-nums',
                   )}
                 >
@@ -107,14 +109,14 @@
         <div class="flex flex-wrap items-center gap-3.5">
           <Badge>&gt;_ About Me</Badge>
           <span
-            class="border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1"
+            class="border-outline-variant font-mono text-mono-sm text-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1"
           >
             Seattle · Systems &amp; Backend
           </span>
         </div>
 
         <h1
-          class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance"
+          class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance"
         >
           {titleParts.before}{#if titleParts.underlined}
             <UnderlinedText size="lg">{titleParts.underlined}</UnderlinedText>
@@ -123,12 +125,12 @@
 
         <div class="flex max-w-prose flex-col gap-4">
           <p
-            class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty"
+            class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty"
           >
             {lead}
           </p>
           <p
-            class="font-body text-body-md text-light-on-surface-variant text-pretty"
+            class="font-body text-body-md text-on-surface-variant text-pretty"
           >
             {philosophy}
           </p>
@@ -139,14 +141,14 @@
           {#each coreStack as group, index (group.id)}
             <Card
               class={cn(
-                'rounded-md p-4 border-2 border-light-on-surface/15 shadow-[4px_4px_0px_0px_rgba(115,92,0,0.12)] transition-all duration-150 ease-state-change hover:rotate-0 hover:-translate-y-1 flex flex-col gap-2',
+                'rounded-md p-4 border-2 border-on-surface/15 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-all duration-150 ease-state-change hover:rotate-0 hover:-translate-y-1 flex flex-col gap-2',
                 stackTilts[index % stackTilts.length],
               )}
             >
-              <h2 class="font-headline text-title-md text-light-primary">
+              <h2 class="font-headline text-title-md text-primary">
                 {group.title}
               </h2>
-              <p class="text-mono-sm text-light-on-surface-variant font-mono">
+              <p class="text-mono-sm text-on-surface-variant font-mono">
                 {group.items}
               </p>
             </Card>

@@ -21,14 +21,14 @@
 
 <a
   href="/"
-  class="group focus-visible:outline-light-primary inline-flex shrink-0 items-center gap-2.5 justify-self-start rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2"
+  class="group focus-visible:outline-primary inline-flex shrink-0 items-center gap-2.5 justify-self-start rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2"
 >
   <TerminalBadge size="sm" />
   <span
-    class="font-headline text-title-lg text-light-on-surface tracking-tight"
+    class="font-headline text-title-lg text-on-surface tracking-tight"
   >
     {brandParts.prefix}{#if brandParts.suffix}
-      <span class="text-light-primary">
+      <span class="text-primary">
         {brandParts.suffix}
       </span>
     {/if}

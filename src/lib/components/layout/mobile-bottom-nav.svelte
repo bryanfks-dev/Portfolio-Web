@@ -28,7 +28,7 @@
 
 <nav
   aria-label="Mobile primary"
-  class="bg-light-surface-container-lowest/95 border-light-on-surface/15 fixed inset-x-6 bottom-3 z-40 rounded-md border-2 shadow-[4px_4px_0px_0px_rgba(115,92,0,0.18)] backdrop-blur-md md:hidden"
+  class="bg-surface-container-lowest/95 border-on-surface/15 fixed inset-x-6 bottom-3 z-40 rounded-md border-2 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.18)] backdrop-blur-md md:hidden"
 >
   <div class="flex items-center justify-around gap-2 px-3 py-2">
     {#each links as link (link.id)}
@@ -42,10 +42,10 @@
         target={link.external ? '_blank' : undefined}
         rel={link.external ? 'noopener noreferrer' : undefined}
         class={cn(
-          'ease-state-change focus-visible:outline-light-primary inline-flex h-10 w-11 cursor-pointer items-center justify-center rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2',
+          'ease-state-change focus-visible:outline-primary inline-flex h-10 w-11 cursor-pointer items-center justify-center rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2',
           isCurrent
-            ? 'bg-light-on-primary-container/30 border-light-on-surface/15 text-light-primary -rotate-2 border shadow-[2px_2px_0px_0px_rgba(115,92,0,0.12)] transition-transform duration-150'
-            : 'text-light-on-surface-variant hover:text-light-primary transition-all duration-150 hover:-translate-y-0.5',
+            ? 'bg-on-primary-container/30 border-on-surface/15 text-primary dark:bg-primary/15 dark:border-primary/35 -rotate-2 border shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-transform duration-150'
+            : 'text-on-surface-variant hover:text-primary transition-all duration-150 hover:-translate-y-0.5',
         )}
       >
         <HugeiconsIcon {icon} size={20} class="shrink-0" />

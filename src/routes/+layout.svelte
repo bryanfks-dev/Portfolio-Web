@@ -7,10 +7,13 @@
   import MobileBottomNav from '#lib/components/layout/mobile-bottom-nav.svelte';
   import { Navbar } from '#lib/components/layout/navbar';
   import { NAV_LINKS, SITE_PROFILE, SOCIAL_LINKS } from '#lib/data/site';
+  import { setThemeContext } from '#lib/hooks/theme-context.svelte';
 
   import type { LayoutProps } from './$types';
 
   let { children }: LayoutProps = $props();
+
+  setThemeContext();
 
   const activePath = $derived(page.url.pathname);
 </script>
@@ -30,7 +33,7 @@
     contactHref="mailto:{SITE_PROFILE.email}"
   />
 
-  <main class="bg-light-surface-container/75 hero-motif flex flex-1 flex-col">
+  <main class="bg-surface-container/75 hero-motif flex flex-1 flex-col">
     {@render children()}
   </main>
 

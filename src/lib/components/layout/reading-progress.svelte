@@ -25,11 +25,11 @@
 </script>
 
 <div
-  class="bg-light-outline-variant/25 pointer-events-none fixed inset-x-0 top-0 z-50 h-1"
+  class="bg-outline-variant/25 pointer-events-none fixed inset-x-0 top-0 z-50 h-1"
   aria-hidden="true"
 >
   <div
-    class="bg-light-primary h-full transition-[width] duration-75 ease-out"
+    class="bg-primary h-full transition-[width] duration-75 ease-out"
     style:width="{progress}%"
   ></div>
 </div>

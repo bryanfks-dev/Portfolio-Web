@@ -2,7 +2,7 @@
   import { Cancel01Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import ProjectCard from '#lib/components/home/project-card.svelte';
+  import ProjectCard from '#lib/components/features/projects/project-card.svelte';
   import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
@@ -48,7 +48,7 @@
 <ReadingProgress />
 
 <!-- Page Header -->
-<section class="border-light-outline-variant/40 border-b">
+<section class="border-outline-variant/40 border-b">
   <div
     class="md:px-gutter-xl lg:pt-section mx-auto max-w-300 px-5 pt-10 pb-10 md:pt-12 md:pb-12"
   >
@@ -56,18 +56,18 @@
       <div class="flex flex-wrap items-center gap-3.5">
         <Badge>&gt;_ Ship Log</Badge>
         <span
-          class="border-light-outline-variant font-mono text-mono-sm text-light-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1"
+          class="border-outline-variant font-mono text-mono-sm text-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1"
         >
           Open Source &amp; Production
         </span>
       </div>
       <h1
-        class="font-display text-display-lg-mobile lg:text-display-lg text-light-on-surface"
+        class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface"
       >
         All <UnderlinedText size="lg">Projects</UnderlinedText>
       </h1>
       <p
-        class="font-body text-body-md md:text-body-lg text-light-on-surface-variant text-pretty"
+        class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty"
       >
         Backend services, developer tools, and open-source libraries built in
         Go, Rust, and SQL.
@@ -82,7 +82,7 @@
 >
   <!-- Segmented Category Filter -->
   <div
-    class="bg-light-surface-container-lowest/90 border-light-outline-variant/70 mb-8 flex w-full flex-wrap items-center gap-1.5 rounded-md border border-dashed p-1.5 sm:inline-flex sm:w-auto sm:gap-2 sm:p-2 lg:mb-10"
+    class="bg-surface-container-lowest/90 border-outline-variant/70 mb-8 flex w-full flex-wrap items-center gap-1.5 rounded-md border border-dashed p-1.5 sm:inline-flex sm:w-auto sm:gap-2 sm:p-2 lg:mb-10"
     role="tablist"
     aria-label="Filter projects by category"
   >
@@ -96,8 +96,8 @@
         class={cn(
           'px-3.5 py-2 whitespace-nowrap',
           isActive
-            ? 'bg-light-on-primary-container/30 border-light-on-surface/20 text-light-on-surface hover:bg-light-on-primary-container/30 hover:text-light-on-surface -rotate-1 shadow-[2px_2px_0px_0px_rgba(115,92,0,0.16)]'
-            : 'border-transparent bg-transparent text-light-on-surface-variant hover:bg-light-surface-container/60 hover:text-light-on-surface',
+            ? 'bg-on-primary-container/30 border-on-surface/20 text-on-surface hover:bg-on-primary-container/30 dark:bg-primary/15 dark:border-primary/40 dark:hover:bg-primary/15 hover:text-on-surface -rotate-1 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.16)]'
+            : 'border-transparent bg-transparent text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface',
         )}
       >
         <span>{filter.label}</span>
@@ -105,8 +105,8 @@
           class={cn(
             'rounded-xs px-1.5 py-0.5 font-mono text-mono-sm tabular-nums',
             isActive
-              ? 'bg-light-secondary-container text-light-on-secondary-container'
-              : 'bg-light-surface-container text-light-outline',
+              ? 'bg-secondary-container text-on-secondary-container'
+              : 'bg-surface-container text-outline',
           )}
         >
           {getCategoryCount(filter.id)}
@@ -131,10 +131,10 @@
     <Card bind:ref={drawerRef} id="architecture-drawer" class="mt-6 p-6">
       <div class="mb-3 flex items-start justify-between gap-4">
         <div>
-          <span class="text-mono-sm text-light-secondary font-mono">
+          <span class="text-mono-sm text-secondary font-mono">
             PROJECT NOTES
           </span>
-          <h2 class="font-headline text-headline-md text-light-on-surface">
+          <h2 class="font-headline text-headline-md text-on-surface">
             {selectedProject.title}
           </h2>
         </div>
@@ -143,18 +143,18 @@
           size="icon"
           onclick={closeProjectNotes}
           aria-label="Close project notes"
-          class="bg-light-surface-container hover:bg-light-surface-container-high hover:text-light-on-surface"
+          class="bg-surface-container hover:bg-surface-container-high hover:text-on-surface"
         >
           <HugeiconsIcon icon={Cancel01Icon} size={16} />
         </Button>
       </div>
       <p
-        class="font-body text-body-md text-light-on-surface-variant mb-4 max-w-prose"
+        class="font-body text-body-md text-on-surface-variant mb-4 max-w-prose"
       >
         {selectedProject.notesBody}
       </p>
       <div
-        class="text-mono-md text-light-on-surface bg-light-surface-container rounded-sm p-4 font-mono"
+        class="text-mono-md text-on-surface bg-surface-container rounded-sm p-4 font-mono"
       >
         {selectedProject.notesMetrics}
       </div>

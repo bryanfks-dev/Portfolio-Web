@@ -1,0 +1,138 @@
+<script lang="ts">
+  import type { Picture } from 'vite-imagetools';
+  import {
+    ArrowRight02Icon,
+    CommandLineIcon,
+    Mail01Icon,
+  } from '@hugeicons/core-free-icons';
+  import { HugeiconsIcon } from '@hugeicons/svelte';
+
+  import { Badge } from '#lib/components/ui/badge';
+  import { Button } from '#lib/components/ui/button';
+  import { SocialLink } from '#lib/components/ui/social-link';
+  import { TapeAccent } from '#lib/components/ui/tape-accent';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
+  import type { SocialLinkItem } from '#lib/data/site';
+
+  import HeroAvatar from './hero-avatar.svelte';
+
+  interface Props {
+    location: string;
+    specialty: string;
+    headlineHighlight: string;
+    headlineRest: string;
+    name: string;
+    tagline: string;
+    bio: string;
+    portrait: Picture;
+    portraitAlt: string;
+    email: string;
+    socials: readonly SocialLinkItem[];
+  }
+
+  let {
+    specialty,
+    headlineHighlight,
+    headlineRest,
+    bio,
+    portrait,
+    portraitAlt,
+    socials,
+  }: Props = $props();
+
+  const headlineParts = $derived.by(() => {
+    const marker = 'reliable APIs';
+    const index = headlineRest.indexOf(marker);
+    if (index === -1) {
+      return { before: headlineRest, underlined: '', after: '' };
+    }
+    return {
+      before: headlineRest.slice(0, index),
+      underlined: marker,
+      after: headlineRest.slice(index + marker.length),
+    };
+  });
+</script>
+
+<section class="border-outline-variant/40 border-b">
+  <div
+    class="px-gutter-lg lg:px-page-margin mx-auto max-w-5xl pt-14 pb-16"
+  >
+    <!-- Top Editorial Headline -->
+    <div class="pb-10">
+      <div class="mb-5 flex flex-wrap items-center gap-3.5">
+        <Badge>
+          <HugeiconsIcon icon={CommandLineIcon} size={14} class="shrink-0" />
+          <span>Build · Ship · Repeat</span>
+        </Badge>
+        <span
+          class="border-outline-variant text-mono-sm text-on-surface-variant inline-flex items-center rounded-sm border border-dashed px-2.5 py-1 font-mono"
+        >
+          {specialty}
+        </span>
+      </div>
+      <h1
+        class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface max-w-4xl text-balance"
+      >
+        <span class="text-primary">{headlineHighlight}</span>
+        {headlineParts.before}{#if headlineParts.underlined}
+          <UnderlinedText size="lg">{headlineParts.underlined}</UnderlinedText>
+        {/if}{headlineParts.after}
+      </h1>
+    </div>
+
+    <!-- Bottom Editorial Masthead Split -->
+    <div class="gap-gutter-xl grid grid-cols-1 items-center lg:grid-cols-12">
+      <div class="lg:col-span-3">
+        <HeroAvatar src={portrait} alt={portraitAlt} />
+      </div>
+
+      <div class="flex flex-col items-start gap-6 lg:col-span-9">
+        <p
+          class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty"
+        >
+          {bio}
+        </p>
+
+        <div class="gap-gutter-md flex flex-wrap items-center">
+          <Button
+            href="/about#contact"
+            class="relative -rotate-1 hover:rotate-0"
+          >
+            <TapeAccent
+              class="bg-on-primary-container/45 dark:bg-primary/25 -top-1.5 left-3.5 h-2.5 w-6 -rotate-6 rounded-[1px]"
+            />
+            <HugeiconsIcon
+              icon={Mail01Icon}
+              size={16}
+              class="ease-state-change shrink-0 transition-transform duration-150 group-hover:-rotate-12"
+            />
+            <span>Start a conversation</span>
+          </Button>
+
+          <Button
+            href="/about#resume"
+            variant="secondary"
+            class="rotate-1 hover:rotate-0"
+          >
+            <span>About &amp; resume</span>
+            <HugeiconsIcon
+              icon={ArrowRight02Icon}
+              size={16}
+              class="ease-state-change shrink-0 transition-transform duration-150 group-hover:translate-x-1"
+            />
+          </Button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 pt-1">
+          {#each socials as social, index (social.id)}
+            <SocialLink
+              {social}
+              tilt={index % 2 === 0 ? 'left' : 'right'}
+            />
+          {/each}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

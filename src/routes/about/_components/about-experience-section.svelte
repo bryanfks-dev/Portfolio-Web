@@ -33,11 +33,11 @@
   >
     <div class="flex flex-col gap-2">
       <h2
-        class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface"
+        class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
         <UnderlinedText>Experience</UnderlinedText> &amp; Resume
       </h2>
-      <p class="font-body text-body-md text-light-on-surface-variant">
+      <p class="font-body text-body-md text-on-surface-variant">
         {subtitle}
       </p>
     </div>
@@ -57,7 +57,7 @@
       <Card
         as="article"
         class={cn(
-          'group relative rounded-md p-6 border-2 border-light-on-surface/15 shadow-[4px_4px_0px_0px_rgba(115,92,0,0.14)] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1 grid grid-cols-1 md:grid-cols-12 gap-5 items-center',
+          'group relative rounded-md p-6 border-2 border-on-surface/15 shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.14)] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1 grid grid-cols-1 md:grid-cols-12 gap-5 items-center',
           index % 2 === 0 ? 'md:-rotate-[0.6deg]' : 'md:rotate-[0.6deg]',
         )}
       >
@@ -68,7 +68,7 @@
         <div class="flex items-start gap-3.5 md:col-span-4">
           <div
             class={cn(
-              'bg-light-surface-container border border-light-on-surface/10 mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm transition-transform duration-150 ease-state-change group-hover:rotate-0',
+              'bg-surface-container border border-on-surface/10 mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm transition-transform duration-150 ease-state-change group-hover:rotate-0',
               index % 2 === 0 ? '-rotate-3' : 'rotate-3',
             )}
             aria-hidden="true"
@@ -85,11 +85,11 @@
 
           <div class="flex min-w-0 flex-col gap-1.5">
             <span
-              class="bg-light-on-primary-container/30 border-light-on-surface/15 text-mono-sm text-light-primary inline-flex w-fit items-center rounded-xs border px-2 py-0.5 font-mono tabular-nums"
+              class="bg-on-primary-container/30 border-on-surface/15 text-mono-sm text-primary dark:bg-primary/15 dark:border-primary/35 inline-flex w-fit items-center rounded-xs border px-2 py-0.5 font-mono tabular-nums"
             >
               {item.period}
             </span>
-            <h3 class="font-headline text-title-lg text-light-on-surface">
+            <h3 class="font-headline text-title-lg text-on-surface">
               {item.role}
             </h3>
 
@@ -102,20 +102,20 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Visit {item.company} website"
-                  class="text-light-on-surface hover:text-light-primary ease-state-change focus-visible:outline-light-primary inline-flex items-center gap-1 rounded-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
+                  class="text-on-surface hover:text-primary ease-state-change focus-visible:outline-primary inline-flex items-center gap-1 rounded-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
                 >
                   <span>{item.company}</span>
                   <HugeiconsIcon
                     icon={ArrowUpRight01Icon}
                     size={15}
-                    class="text-light-primary shrink-0"
+                    class="text-primary shrink-0"
                   />
                 </a>
-                <span class="text-light-outline" aria-hidden="true">·</span>
-                <span class="text-light-outline">{item.location}</span>
+                <span class="text-outline" aria-hidden="true">·</span>
+                <span class="text-outline">{item.location}</span>
               </div>
             {:else}
-              <span class="font-body text-label-lg text-light-outline">
+              <span class="font-body text-label-lg text-outline">
                 {item.company} · {item.location}
               </span>
             {/if}
@@ -123,10 +123,10 @@
         </div>
 
         <div
-          class="md:border-light-outline-variant/65 flex flex-col gap-2 md:col-span-8 md:border-l md:border-dashed md:pl-6"
+          class="md:border-outline-variant/65 flex flex-col gap-2 md:col-span-8 md:border-l md:border-dashed md:pl-6"
         >
           <p
-            class="font-body text-body-md text-light-on-surface-variant text-pretty"
+            class="font-body text-body-md text-on-surface-variant text-pretty"
           >
             {item.summary}
           </p>

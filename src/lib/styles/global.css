@@ -7,46 +7,122 @@
 @plugin '@tailwindcss/typography';
 
 :root {
-  --background: #fff9ee;
-  --foreground: #1e1b13;
-  --card: #ffffff;
-  --card-foreground: #1e1b13;
-  --popover: #ffffff;
-  --popover-foreground: #1e1b13;
+  --background: #f8f7f4;
+  --on-background: #171614;
+  --foreground: #171614;
+  --card: #fcfcfa;
+  --card-foreground: #171614;
+  --popover: #fcfcfa;
+  --popover-foreground: #171614;
   --primary: #574500;
-  --primary-foreground: #ffffff;
+  --on-primary: #fcfcfa;
+  --primary-foreground: #fcfcfa;
+  --primary-container: #735c00;
+  --on-primary-container: #f6d676;
   --secondary: #6a5d39;
-  --secondary-foreground: #ffffff;
-  --muted: #f4eddf;
-  --muted-foreground: #4c4637;
-  --accent: #f4e1b3;
-  --accent-foreground: #71633f;
+  --on-secondary: #fcfcfa;
+  --secondary-foreground: #fcfcfa;
+  --secondary-container: #efe2bd;
+  --on-secondary-container: #5c4f2f;
+  --tertiary: #254583;
+  --on-tertiary: #fcfcfa;
+  --tertiary-container: #3f5d9c;
+  --on-tertiary-container: #cbd8ff;
+  --error: #ba1a1a;
+  --on-error: #fcfcfa;
+  --error-container: #ffdad5;
+  --on-error-container: #930009;
+  --surface: #f8f7f4;
+  --surface-dim: #eae8e2;
+  --surface-bright: #f8f7f4;
+  --surface-container-lowest: #fcfcfa;
+  --surface-container-low: #f6f5f1;
+  --surface-container: #eeede8;
+  --surface-container-high: #e7e5df;
+  --surface-container-highest: #dcd9d2;
+  --on-surface: #171614;
+  --surface-variant: #e7e5df;
+  --on-surface-variant: #45433e;
+  --outline: #63605a;
+  --outline-variant: #d4d1c9;
+  --inverse-surface: #242320;
+  --inverse-on-surface: #f8f7f4;
+  --inverse-primary: #e3c466;
+  --muted: #eeede8;
+  --muted-foreground: #45433e;
+  --accent: #efe2bd;
+  --accent-foreground: #5c4f2f;
   --destructive: #ba1a1a;
-  --border: #cfc6b2;
-  --input: #cfc6b2;
+  --border: #d4d1c9;
+  --input: #d4d1c9;
   --ring: #574500;
   --radius: 10px;
+  --shadow-tint: 115, 92, 0;
+  --scrollbar-track: #f5f3ec;
+  --scrollbar-track-border: rgba(115, 92, 0, 0.14);
+  --scrollbar-thumb: rgba(115, 92, 0, 0.28);
+  --scrollbar-thumb-hover: rgba(115, 92, 0, 0.58);
+  --scrollbar-thumb-active: #735c00;
+  --scrollbar-firefox: rgba(115, 92, 0, 0.35);
 }
 
 .dark {
-  --background: #16130b;
+  --background: #090d14;
+  --on-background: #eae1d4;
   --foreground: #eae1d4;
-  --card: #110e07;
+  --card: #05080d;
   --card-foreground: #eae1d4;
-  --popover: #110e07;
+  --popover: #0e141f;
   --popover-foreground: #eae1d4;
   --primary: #f2ca50;
+  --on-primary: #3c2f00;
   --primary-foreground: #3c2f00;
+  --primary-container: #d4af37;
+  --on-primary-container: #554300;
   --secondary: #dac58d;
+  --on-secondary: #3c2f05;
   --secondary-foreground: #3c2f05;
-  --muted: #231f17;
+  --secondary-container: #544519;
+  --on-secondary-container: #f7e1a6;
+  --tertiary: #bfcdff;
+  --on-tertiary: #082b72;
+  --tertiary-container: #97b0ff;
+  --on-tertiary-container: #254188;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --surface: #090d14;
+  --surface-dim: #090d14;
+  --surface-bright: #1b2433;
+  --surface-container-lowest: #05080d;
+  --surface-container-low: #0e141f;
+  --surface-container: #131b29;
+  --surface-container-high: #192336;
+  --surface-container-highest: #202d45;
+  --on-surface: #eae1d4;
+  --surface-variant: #1e293b;
+  --on-surface-variant: #b8b4ac;
+  --outline: #a4a097;
+  --outline-variant: #1e293b;
+  --inverse-surface: #eae1d4;
+  --inverse-on-surface: #343027;
+  --inverse-primary: #735c00;
+  --muted: #131b29;
   --muted-foreground: #b8b4ac;
   --accent: #544519;
   --accent-foreground: #f7e1a6;
   --destructive: #ffb4ab;
-  --border: #4d4635;
-  --input: #4d4635;
+  --border: #1e293b;
+  --input: #1e293b;
   --ring: #f2ca50;
+  --shadow-tint: 242, 202, 80;
+  --scrollbar-track: #0d1017;
+  --scrollbar-track-border: rgba(242, 202, 80, 0.14);
+  --scrollbar-thumb: rgba(242, 202, 80, 0.3);
+  --scrollbar-thumb-hover: rgba(242, 202, 80, 0.62);
+  --scrollbar-thumb-active: #f2ca50;
+  --scrollbar-firefox: rgba(242, 202, 80, 0.38);
 }
 
 @theme inline {
@@ -125,77 +201,41 @@
   --text-mono-sm--letter-spacing: 0px;
   --text-mono-sm--font-weight: 500;
 
-  /* Light Mode Palette (Stitch Design System) */
-  --color-light-primary: #574500;
-  --color-light-on-primary: #ffffff;
-  --color-light-primary-container: #735c00;
-  --color-light-on-primary-container: #f6d676;
-  --color-light-secondary: #6a5d39;
-  --color-light-on-secondary: #ffffff;
-  --color-light-secondary-container: #f4e1b3;
-  --color-light-on-secondary-container: #71633f;
-  --color-light-tertiary: #254583;
-  --color-light-on-tertiary: #ffffff;
-  --color-light-tertiary-container: #3f5d9c;
-  --color-light-on-tertiary-container: #cbd8ff;
-  --color-light-error: #ba1a1a;
-  --color-light-on-error: #ffffff;
-  --color-light-error-container: #ffdad5;
-  --color-light-on-error-container: #930009;
-  --color-light-background: #fff9ee;
-  --color-light-on-background: #1e1b13;
-  --color-light-surface: #fff9ee;
-  --color-light-surface-dim: #e0d9cb;
-  --color-light-surface-bright: #fff9ee;
-  --color-light-surface-container-lowest: #ffffff;
-  --color-light-surface-container-low: #faf3e4;
-  --color-light-surface-container: #f4eddf;
-  --color-light-surface-container-high: #eee8d9;
-  --color-light-surface-container-highest: #e9e2d4;
-  --color-light-on-surface: #1e1b13;
-  --color-light-surface-variant: #ece2cd;
-  --color-light-on-surface-variant: #4c4637;
-  --color-light-outline: #756e5e;
-  --color-light-outline-variant: #cfc6b2;
-  --color-light-inverse-surface: #333027;
-  --color-light-inverse-on-surface: #f7f0e2;
-  --color-light-inverse-primary: #e3c466;
-
-  /* Dark Mode Palette (Stitch Design System) */
-  --color-dark-primary: #f2ca50;
-  --color-dark-on-primary: #3c2f00;
-  --color-dark-primary-container: #d4af37;
-  --color-dark-on-primary-container: #554300;
-  --color-dark-secondary: #dac58d;
-  --color-dark-on-secondary: #3c2f05;
-  --color-dark-secondary-container: #544519;
-  --color-dark-on-secondary-container: #f7e1a6;
-  --color-dark-tertiary: #bfcdff;
-  --color-dark-on-tertiary: #082b72;
-  --color-dark-tertiary-container: #97b0ff;
-  --color-dark-on-tertiary-container: #254188;
-  --color-dark-error: #ffb4ab;
-  --color-dark-on-error: #690005;
-  --color-dark-error-container: #93000a;
-  --color-dark-on-error-container: #ffdad6;
-  --color-dark-background: #16130b;
-  --color-dark-on-background: #eae1d4;
-  --color-dark-surface: #16130b;
-  --color-dark-surface-dim: #16130b;
-  --color-dark-surface-bright: #3d392f;
-  --color-dark-surface-container-lowest: #110e07;
-  --color-dark-surface-container-low: #1f1b13;
-  --color-dark-surface-container: #231f17;
-  --color-dark-surface-container-high: #2d2a21;
-  --color-dark-surface-container-highest: #38342b;
-  --color-dark-on-surface: #eae1d4;
-  --color-dark-surface-variant: #4d4635;
-  --color-dark-on-surface-variant: #b8b4ac;
-  --color-dark-outline: #949088;
-  --color-dark-outline-variant: #4d4635;
-  --color-dark-inverse-surface: #eae1d4;
-  --color-dark-inverse-on-surface: #343027;
-  --color-dark-inverse-primary: #735c00;
+  /* Semantic Color Palette (Stitch Design System) */
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+  --color-background: var(--background);
+  --color-on-background: var(--on-background);
+  --color-surface: var(--surface);
+  --color-surface-dim: var(--surface-dim);
+  --color-surface-bright: var(--surface-bright);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-surface-container: var(--surface-container);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-surface: var(--on-surface);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-inverse-primary: var(--inverse-primary);
 
   /* Semantic UI Aliases */
   --color-ring: var(--ring);
@@ -207,15 +247,12 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
-  --color-secondary: var(--secondary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary: var(--primary);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-foreground: var(--foreground);
-  --color-background: var(--background);
 
   /* Spacing Tokens (DESIGN.md) */
   --spacing-gutter-xs: 4px;
@@ -247,7 +284,7 @@
     @apply scroll-smooth font-sans;
   }
   body {
-    @apply bg-light-surface-container-low text-light-on-surface font-body antialiased;
+    @apply bg-surface-container-low text-on-surface font-body antialiased;
   }
 }
 
@@ -282,6 +319,11 @@
 
 .skill-icon-capable {
   filter: brightness(0.52) contrast(1.2);
+}
+
+.dark .skill-icon-preferred,
+.dark .skill-icon-capable {
+  filter: none;
 }
 
 .hover-spotlight {
@@ -378,4 +420,39 @@
   .skill-item:hover {
     transform: none;
   }
+}
+
+/* Custom Tactile Scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-firefox) var(--scrollbar-track);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+  border-left: 1px solid var(--scrollbar-track-border);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--scrollbar-thumb-hover);
+}
+
+::-webkit-scrollbar-thumb:active {
+  background-color: var(--scrollbar-thumb-active);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
 }

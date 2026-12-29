@@ -25,8 +25,8 @@
       class={cn(
         'font-label text-label-lg ease-state-change py-1 whitespace-nowrap transition-all duration-150',
         isCurrent
-          ? 'text-light-primary relative font-medium'
-          : 'text-light-on-surface-variant hover:text-light-on-surface hover:-translate-y-0.5',
+          ? 'text-primary relative font-medium'
+          : 'text-on-surface-variant hover:text-on-surface hover:-translate-y-0.5',
       )}
     >
       {#if link.tabletLabel}
@@ -37,7 +37,7 @@
       {/if}
       {#if isCurrent}
         <NavUnderline
-          class="text-light-primary/75 absolute -bottom-0.5 left-0 h-1.5 w-full"
+          class="text-primary/75 absolute -bottom-0.5 left-0 h-1.5 w-full"
         />
       {/if}
     </a>

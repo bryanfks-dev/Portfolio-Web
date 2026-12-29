@@ -1,4 +1,4 @@
-import portraitImage from '#lib/assets/engineer-portrait.jpg';
+import portraitImage from '#lib/assets/engineer-portrait.jpg?enhanced';
 
 export interface NavLinkItem {
   readonly id: string;

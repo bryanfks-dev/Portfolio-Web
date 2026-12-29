@@ -1,7 +1,9 @@
-import edgelimitImage from '#lib/assets/project-edgelimit.jpg';
-import ledgerflowImage from '#lib/assets/project-ledgerflow.jpg';
-import logtailerImage from '#lib/assets/project-logtailer.jpg';
-import vaultkeyImage from '#lib/assets/project-vaultkey.jpg';
+import type { Picture } from 'vite-imagetools';
+
+import edgelimitImage from '#lib/assets/project-edgelimit.jpg?enhanced';
+import ledgerflowImage from '#lib/assets/project-ledgerflow.jpg?enhanced';
+import logtailerImage from '#lib/assets/project-logtailer.jpg?enhanced';
+import vaultkeyImage from '#lib/assets/project-vaultkey.jpg?enhanced';
 
 export type ProjectCategoryId = 'all' | 'apis' | 'tools' | 'infra';
 
@@ -15,6 +17,11 @@ export interface ProjectToolItem {
   readonly iconSlug: string;
 }
 
+export interface ProjectImpactItem {
+  readonly highlight: string;
+  readonly detail: string;
+}
+
 export interface ProjectItem {
   readonly id: string;
   readonly slug: string;
@@ -26,7 +33,7 @@ export interface ProjectItem {
   readonly summary: string;
   readonly notesBody: string;
   readonly notesMetrics: string;
-  readonly image: string;
+  readonly image: Picture;
   readonly imageAlt: string;
   readonly href: string;
   readonly role: string;
@@ -34,6 +41,7 @@ export interface ProjectItem {
   readonly repoUrl: string;
   readonly overview: string;
   readonly architecture: string;
+  readonly impacts: readonly ProjectImpactItem[];
   readonly metrics: string;
   readonly tools: readonly ProjectToolItem[];
   readonly prevSlug: string;
@@ -74,6 +82,23 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Payment and credit services often start with a single balance column that mutates in place. Under concurrent requests or network retries, that approach makes race conditions and reconciliation mismatches hard to trace. LedgerFlow API models every movement as an immutable debit and credit pair so account balances are always derived from verifiable entries.',
     architecture:
       'Each write request carries a client-supplied idempotency key enforced by a unique constraint inside a serializable PostgreSQL transaction. In the same commit, LedgerFlow writes an outbox row that a background Go worker relays to Kafka, guaranteeing downstream consumers never see uncommitted balances.',
+    impacts: [
+      {
+        highlight: '0.00% reconciliation drift',
+        detail:
+          'across 40M+ monthly ledger entries, eliminating end-of-day balance mismatches.',
+      },
+      {
+        highlight: '3.2× faster dispute triage',
+        detail:
+          ', cutting payment debugging from 45 minutes to under 14 minutes with immutable debit-credit trails.',
+      },
+      {
+        highlight: 'Zero duplicate charges',
+        detail:
+          'during downstream gateway retry storms via serializable idempotency keys.',
+      },
+    ],
     metrics:
       'Throughput: 12,500 tx/s  |  Test coverage: 94%  |  Reconciliation drift: 0.00%',
     tools: [
@@ -110,6 +135,23 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Centralized rate limiters add a network round-trip to every API request and can become a single point of failure when traffic spikes. EdgeLimit keeps hot-path checks in local atomic memory and reconciles quota leases asynchronously.',
     architecture:
       'Built in Rust using lock-free atomic counters for sub-millisecond local decisions. A lightweight background task syncs window counts with Redis every 250ms, falling back gracefully to local limits if Redis is unreachable.',
+    impacts: [
+      {
+        highlight: '< 0.2ms local check latency',
+        detail:
+          'on the hot path, removing per-request Redis network round-trips under peak traffic.',
+      },
+      {
+        highlight: '99.98% uptime during Redis failovers',
+        detail:
+          'via automatic fallback to local sliding-window atomic counters.',
+      },
+      {
+        highlight: '68% lower Redis CPU usage',
+        detail:
+          'across multi-region API gateways through 250ms batched quota lease sync.',
+      },
+    ],
     metrics:
       'Local check: < 0.2ms  |  Sync interval: 250ms  |  Binary size: 4.2MB',
     tools: [
@@ -145,6 +187,23 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Grepping rotated JSON log files across multiple hosts slows down incident triage. LogTailer tails NDJSON streams, compresses batches in memory, and writes directly to ClickHouse for fast SQL filtering.',
     architecture:
       'Uses a ring-buffered Go collector with 500ms batch flushes and ZSTD compression. The companion CLI translates simple key-value flags into ClickHouse queries with sub-second response times.',
+    impacts: [
+      {
+        highlight: '< 300ms trace queries',
+        detail:
+          'across 100M+ structured NDJSON log lines stored with ZSTD columnar compression.',
+      },
+      {
+        highlight: '78% storage reduction',
+        detail:
+          'compared to raw rotated JSON log files using memory-batched ClickHouse inserts.',
+      },
+      {
+        highlight: '5× faster incident triage',
+        detail:
+          'for on-call engineers filtering multi-host request IDs directly from the CLI.',
+      },
+    ],
     metrics:
       'Batch flush: 500ms  |  Compression: ZSTD  |  Query latency: < 300ms',
     tools: [
@@ -180,6 +239,23 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Calling cloud KMS APIs on every payload encryption adds latency and cost at scale. VaultKey runs alongside services as an mTLS sidecar handling envelope encryption locally.',
     architecture:
       'Caches decrypted data-encryption keys in mlock()-protected memory with automatic 24-hour rotation and zero plaintext disk persistence.',
+    impacts: [
+      {
+        highlight: '84% lower KMS API spend',
+        detail:
+          'by caching envelope data-encryption keys locally in mlock()-protected memory.',
+      },
+      {
+        highlight: '0.4ms local decrypt latency',
+        detail:
+          'over mTLS sidecar sockets instead of 25ms+ remote cloud KMS calls.',
+      },
+      {
+        highlight: 'Zero plaintext key persistence',
+        detail:
+          'with automated 24-hour rotation and locked non-swappable memory pages.',
+      },
+    ],
     metrics:
       'Decrypt latency: 0.4ms  |  KMS API cost reduction: 84%  |  Zero disk persistence',
     tools: [
@@ -215,6 +291,23 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Unchecked ALTER TABLE migrations can acquire AccessExclusiveLock and stall production queries. SchemaDiff parses SQL migration files in CI and catches unsafe operations early.',
     architecture:
       'Parses PostgreSQL AST nodes in Go and evaluates 18 lock-safety rules, outputting human-readable warnings or JSON annotations for GitHub Actions.',
+    impacts: [
+      {
+        highlight: 'Zero migration-induced outages',
+        detail:
+          'after adopting automated AccessExclusiveLock checks across 120+ production deploys.',
+      },
+      {
+        highlight: '< 120ms CI check runtime',
+        detail:
+          'with inline SARIF/JSON annotations directly on pull request diffs.',
+      },
+      {
+        highlight: '18 PostgreSQL lock-safety rules',
+        detail:
+          'enforced automatically, catching missing CONCURRENTLY flags and table rewrites.',
+      },
+    ],
     metrics:
       'Rules: 18 lock checks  |  CI runtime: < 120ms  |  Output: JSON / SARIF',
     tools: [
@@ -250,6 +343,23 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
       'Monitoring consumer group lag across dozens of Kafka partitions and safely replaying dead-letter messages requires consistent tooling across teams.',
     architecture:
       'Polls Kafka broker offsets every 5 seconds, exports per-partition lag to Prometheus/OpenTelemetry, and provides an interactive CLI for filtered dead-letter replays.',
+    impacts: [
+      {
+        highlight: '5s lag detection resolution',
+        detail:
+          'across 200+ Kafka partitions exported to Prometheus and OpenTelemetry.',
+      },
+      {
+        highlight: '10× faster dead-letter replays',
+        detail:
+          'using interactive offset- and key-filtered CLI recovery instead of ad-hoc scripts.',
+      },
+      {
+        highlight: 'Unified observability standard',
+        detail:
+          'adopted across 6 backend services with zero custom consumer instrumentation.',
+      },
+    ],
     metrics:
       'Poll interval: 5s  |  Metrics: Prometheus & OTel  |  Replay: Filtered by offset/key',
     tools: [

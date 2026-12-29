@@ -6,7 +6,7 @@
   import { SKILL_CATEGORIES } from '#lib/data/skills';
 
   import ExperienceSection from './experience-section.svelte';
-  import HeroSection from './hero-section.svelte';
+  import { HeroSection } from './hero';
   import ProjectsSection from './projects-section.svelte';
   import SkillsSection from './skills-section.svelte';
 </script>
