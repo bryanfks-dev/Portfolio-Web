@@ -3,6 +3,7 @@
   import { page } from '$app/state';
 
   import favicon from '#lib/assets/favicon.svg';
+  import BackgroundStationery from '#lib/components/layout/background-stationery.svelte';
   import Footer from '#lib/components/layout/footer.svelte';
   import MobileBottomNav from '#lib/components/layout/mobile-bottom-nav.svelte';
   import { Navbar } from '#lib/components/layout/navbar';
@@ -33,8 +34,13 @@
     contactHref="mailto:{SITE_PROFILE.email}"
   />
 
-  <main class="bg-surface-container/75 hero-motif flex flex-1 flex-col">
-    {@render children()}
+  <main
+    class="bg-surface-container/75 hero-motif relative flex flex-1 flex-col overflow-x-clip"
+  >
+    <BackgroundStationery />
+    <div class="relative z-10 flex flex-1 flex-col">
+      {@render children()}
+    </div>
   </main>
 
   <Footer
