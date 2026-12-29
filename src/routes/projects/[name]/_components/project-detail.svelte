@@ -26,7 +26,7 @@
 <!-- Project Header -->
 <section class="border-outline-variant/40 border-b">
   <div
-    class="sm:px-gutter-lg lg:px-page-margin lg:pt-section max-w-page mx-auto px-4 pt-10 pb-8 md:pt-12 md:pb-10 lg:pb-12"
+    class="px-gutter-lg lg:px-page-margin lg:pt-section max-w-page mx-auto pt-10 pb-8 md:pt-12 md:pb-10 lg:pb-12"
   >
     <div class="gap-gutter-lg flex flex-col">
       <div>
@@ -97,7 +97,7 @@
 
 <!-- Hero Preview Image -->
 <section
-  class="sm:px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full px-4 pt-8 pb-6 md:pt-12 md:pb-10"
+  class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full pt-8 pb-6 md:pt-12 md:pb-10"
 >
   <div
     class="group ease-surface-enter relative transition-transform duration-240 hover:rotate-0 md:rotate-[-0.4deg]"
@@ -117,7 +117,7 @@
 </section>
 
 <!-- Metadata Strip -->
-<section class="sm:px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full px-4 pb-8 md:pb-10 lg:pb-12">
+<section class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full pb-8 md:pb-10 lg:pb-12">
   <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
     <Card
       class="[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-all duration-150 hover:-translate-y-1 hover:rotate-0 md:-rotate-1"

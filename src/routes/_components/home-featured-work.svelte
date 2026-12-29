@@ -5,10 +5,10 @@
   import { SITE_PROFILE, SOCIAL_LINKS } from '#lib/data/site';
   import { SKILL_CATEGORIES } from '#lib/data/skills';
 
-  import ExperienceSection from './experience-section.svelte';
+  import { ExperienceSection } from './experience';
   import { HeroSection } from './hero';
-  import ProjectsSection from './projects-section.svelte';
-  import SkillsSection from './skills-section.svelte';
+  import { ProjectsSection } from './projects';
+  import { SkillsSection } from './skills';
 </script>
 
 <ReadingProgress />

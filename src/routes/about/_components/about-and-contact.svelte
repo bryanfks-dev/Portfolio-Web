@@ -8,9 +8,9 @@
   } from '#lib/data/about';
   import { SITE_PROFILE } from '#lib/data/site';
 
-  import AboutExperienceSection from './about-experience-section.svelte';
-  import AboutHeroSection from './about-hero-section.svelte';
-  import ContactSection from './contact-section.svelte';
+  import { ContactSection } from './contact';
+  import { AboutExperienceSection } from './experience';
+  import { AboutHeroSection } from './hero';
 </script>
 
 <ReadingProgress />

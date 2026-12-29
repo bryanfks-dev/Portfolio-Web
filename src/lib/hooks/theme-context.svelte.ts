@@ -12,7 +12,9 @@ export interface ThemeContext {
 }
 
 const readInitialTheme = (): ThemeMode => {
-  if (typeof document === 'undefined') return 'light';
+  if (typeof document === 'undefined') {
+    return 'light';
+  }
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === 'light' || saved === 'dark') {

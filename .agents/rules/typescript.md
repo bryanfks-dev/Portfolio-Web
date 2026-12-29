@@ -16,5 +16,6 @@ Follow these conventions for all TypeScript (`.ts`, `.svelte.ts`, and `<script l
 - **Immutability & literal unions**: Prefer `readonly` properties/arrays and `as const` objects or string literal unions over TypeScript `enum`.
 - **Arrow functions**: Always declare standalone, helper, and exported functions as `const name = (...) => { ... }` instead of `function` declarations (excluding class methods).
 - **Guard clauses & flat control flow**: Always use guard clauses (early `return`, `throw`, or `continue`) to handle invalid inputs, edge cases, and preconditions at the top of a function or block. Avoid deeply nested `if`/`else` chains and unnecessary `else` blocks after a return.
+- **No single-line control flow**: Never write single-line `if`/`else` statements or loops (e.g., `if (cond) return;` or `for (...) doSomething();`). Always wrap the body in braces `{ ... }` on separate lines.
 - **Nullability & type narrowing**: Avoid non-null assertions (`!`) and unsafe type casts (`as Foo`). Use guard clauses, optional chaining (`?.`), nullish coalescing (`??`), and exhaustive `switch` checks (`never`) for discriminated unions.
 - **Imports**: Use the `#lib` / `#lib/*` subpath imports defined in `package.json` (and SvelteKit's `$app/*`, `$env/*`, `./$types`) rather than deep relative `../../../` paths.

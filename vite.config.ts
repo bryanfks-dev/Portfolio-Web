@@ -36,5 +36,12 @@ export default defineConfig(({ mode }) => {
       port: Number(env.SERVER_PORT),
     },
     devtools: { apply: 'serve', clientAuth: true },
+    build: {
+      target: 'baseline-widely-available',
+      minify: 'oxc',
+      cssMinify: 'lightningcss',
+      sourcemap: false,
+      reportCompressedSize: false,
+    }
   };
 });

@@ -1,0 +1,57 @@
+<script lang="ts">
+  import { ArrowRight02Icon, File01Icon } from "@hugeicons/core-free-icons";
+  import { HugeiconsIcon } from "@hugeicons/svelte";
+
+  import QuestionMarkSketch from "#lib/components/icons/question-mark-sketch.svelte";
+  import { UnderlinedText } from "#lib/components/ui/underlined-text";
+  import type { ExperienceItem } from "#lib/data/about";
+
+  import ExperienceCard from "./experience-card.svelte";
+
+  interface Props {
+    items: readonly ExperienceItem[];
+  }
+
+  let { items }: Props = $props();
+</script>
+
+<section id="experience" class="border-outline-variant/35 border-t">
+  <div class="px-gutter-lg lg:px-page-margin max-w-page mx-auto py-16">
+    <div
+      class="gap-gutter-md mb-10 flex flex-col justify-between sm:flex-row sm:items-end"
+    >
+      <h2
+        class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+      >
+        Where I've
+        <UnderlinedText>Been</UnderlinedText>
+        <QuestionMarkSketch
+          class="text-primary -mt-1 ml-0.5 inline-block h-7 w-5 rotate-6 align-middle"
+        />
+      </h2>
+
+      <a
+        href="/about#resume"
+        class="group font-label text-label-lg text-primary decoration-primary/60 hover:decoration-primary focus-visible:outline-primary ease-state-change inline-flex shrink-0 items-center gap-1.5 rounded-xs underline decoration-dashed underline-offset-4 transition-all duration-150 hover:-translate-y-0.5 hover:-rotate-1 focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        <HugeiconsIcon
+          icon={File01Icon}
+          size={16}
+          class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+        />
+        <span>View full resume &amp; bio</span>
+        <HugeiconsIcon
+          icon={ArrowRight02Icon}
+          size={16}
+          class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+        />
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 items-stretch gap-6 pt-2 md:grid-cols-3">
+      {#each items as item, index (item.id)}
+        <ExperienceCard {item} {index} />
+      {/each}
+    </div>
+  </div>
+</section>

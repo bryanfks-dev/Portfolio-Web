@@ -383,7 +383,9 @@ export const findProjectByName = (
   identifier: string,
 ): ProjectItem | undefined => {
   const normalized = decodeURIComponent(identifier).trim().toLowerCase();
-  if (!normalized) return undefined;
+  if (!normalized) {
+    return undefined;
+  }
 
   const slugified = normalized
     .replace(/[^a-z0-9]+/g, '-')

@@ -1,12 +1,9 @@
 <script lang="ts">
-  import { Cancel01Icon } from '@hugeicons/core-free-icons';
-  import { HugeiconsIcon } from '@hugeicons/svelte';
-
   import ProjectCard from '#lib/components/features/projects/project-card.svelte';
+  import ProjectNotesCard from '#lib/components/features/projects/project-notes-card.svelte';
   import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
-  import { Card } from '#lib/components/ui/card';
   import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import {
     ALL_PROJECTS,
@@ -18,19 +15,22 @@
 
   let activeFilter = $state<ProjectCategoryId>('all');
   let selectedProject = $state<ProjectItem | null>(null);
-  let drawerRef = $state<HTMLElement | null>(null);
 
   const pinVariants = ['left', 'center', 'right'] as const;
 
   const filteredProjects = $derived.by(() => {
-    if (activeFilter === 'all') return ALL_PROJECTS;
+    if (activeFilter === 'all') {
+      return ALL_PROJECTS;
+    }
     return ALL_PROJECTS.filter(
       (project) => project.filterCategory === activeFilter,
     );
   });
 
   const getCategoryCount = (categoryId: ProjectCategoryId): number => {
-    if (categoryId === 'all') return ALL_PROJECTS.length;
+    if (categoryId === 'all') {
+      return ALL_PROJECTS.length;
+    }
     return ALL_PROJECTS.filter(
       (project) => project.filterCategory === categoryId,
     ).length;
@@ -50,7 +50,7 @@
 <!-- Page Header -->
 <section class="border-outline-variant/40 border-b">
   <div
-    class="md:px-gutter-xl lg:pt-section max-w-page mx-auto px-5 pt-10 pb-10 md:pt-12 md:pb-12"
+    class="px-gutter-lg lg:px-page-margin lg:pt-section max-w-page mx-auto pt-10 pb-10 md:pt-12 md:pb-12"
   >
     <div class="flex max-w-2xl flex-col gap-4">
       <div class="flex flex-wrap items-center gap-3.5">
@@ -78,7 +78,7 @@
 
 <!-- Projects Grid -->
 <section
-  class="md:px-gutter-xl max-w-page mx-auto w-full px-5 py-10 md:py-12 lg:py-16"
+  class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full py-10 md:py-12 lg:py-16"
 >
   <!-- Segmented Category Filter -->
   <div
@@ -128,41 +128,10 @@
   </div>
 
   {#if selectedProject}
-    <Card
-      bind:ref={drawerRef}
-      id="architecture-drawer"
-      class="mt-6 [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))]"
-      surfaceClass="p-6"
-    >
-      <div class="mb-3 flex items-start justify-between gap-4">
-        <div>
-          <span class="text-mono-sm text-secondary font-mono">
-            PROJECT NOTES
-          </span>
-          <h2 class="font-headline text-headline-md text-on-surface">
-            {selectedProject.title}
-          </h2>
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          onclick={closeProjectNotes}
-          aria-label="Close project notes"
-          class="bg-surface-container hover:bg-surface-container-high hover:text-on-surface"
-        >
-          <HugeiconsIcon icon={Cancel01Icon} size={16} />
-        </Button>
-      </div>
-      <p
-        class="font-body text-body-md text-on-surface-variant mb-4 max-w-prose"
-      >
-        {selectedProject.notesBody}
-      </p>
-      <div
-        class="text-mono-md text-on-surface bg-surface-container rounded-sm p-4 font-mono"
-      >
-        {selectedProject.notesMetrics}
-      </div>
-    </Card>
+    <ProjectNotesCard
+      project={selectedProject}
+      headingTag="h2"
+      onClose={closeProjectNotes}
+    />
   {/if}
 </section>

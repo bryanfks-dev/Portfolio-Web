@@ -27,7 +27,7 @@
 
 <footer class="relative w-full">
   <div
-    class="relative w-full [filter:drop-shadow(0_-2px_0_rgba(var(--shadow-tint),0.08))] dark:[filter:drop-shadow(0_-2px_0_rgba(var(--shadow-tint),0.12))]"
+    class="relative w-full filter-[drop-shadow(0_-2px_0_rgba(var(--shadow-tint),0.08))] dark:filter-[drop-shadow(0_-2px_0_rgba(var(--shadow-tint),0.12))]"
   >
     <div
       class="bg-surface-container-lowest/95 dark:bg-surface-container-low/95 border-outline-variant/65 dark:border-outline-variant/60 relative w-full border-t-2 border-dashed"

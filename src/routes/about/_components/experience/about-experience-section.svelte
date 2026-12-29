@@ -1,0 +1,56 @@
+<script lang="ts">
+  import { File02Icon } from '@hugeicons/core-free-icons';
+  import { HugeiconsIcon } from '@hugeicons/svelte';
+
+  import { Button } from '#lib/components/ui/button';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
+  import type { DetailedExperienceItem } from '#lib/data/about';
+
+  import ExperienceCard from './experience-card.svelte';
+
+  interface Props {
+    subtitle: string;
+    items: readonly DetailedExperienceItem[];
+  }
+
+  let { subtitle, items }: Props = $props();
+
+  const handlePrintResume = (): void => {
+    window.print();
+  };
+</script>
+
+<section
+  id="resume"
+  class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full py-12 lg:py-16"
+>
+  <div
+    class="gap-gutter-md mb-10 flex flex-col justify-between sm:flex-row sm:items-end"
+  >
+    <div class="flex flex-col gap-2">
+      <h2
+        class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
+      >
+        <UnderlinedText>Experience</UnderlinedText> &amp; Resume
+      </h2>
+      <p class="font-body text-body-md text-on-surface-variant">
+        {subtitle}
+      </p>
+    </div>
+
+    <Button
+      variant="secondary"
+      onclick={handlePrintResume}
+      class="shrink-0 self-start rotate-1 hover:rotate-0 sm:self-auto"
+    >
+      <HugeiconsIcon icon={File02Icon} size={16} class="shrink-0" />
+      <span>View printable resume</span>
+    </Button>
+  </div>
+
+  <div class="flex flex-col gap-5">
+    {#each items as item, index (item.id)}
+      <ExperienceCard {item} {index} />
+    {/each}
+  </div>
+</section>

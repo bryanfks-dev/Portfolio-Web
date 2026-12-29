@@ -35,6 +35,7 @@ Follow these conventions for all `.svelte`, `.svelte.ts`, and SvelteKit route fi
   - Place reusable rune-based state or hooks in `.svelte.ts` files under `src/lib/hooks/` (e.g., `use-feature.svelte.ts`).
 - **Component colocation**:
   - If a component is tightly coupled to and only used within a single parent component, group the parent and its child component(s) inside a dedicated directory (or place the child component(s) in a subdirectory), rather than leaving them flat alongside unrelated components (e.g., `navbar/navbar.svelte` and `navbar/theme-picker-popup.svelte`).
+  - Each component subdirectory must include an `index.ts` barrel file that exports all components inside that directory (e.g., `export { Root, ... }` and named component aliases).
   - Place page-specific components that are only used by a single route inside a `_components/` directory within that route (e.g., `src/routes/_components/`, `src/routes/about/_components/`, `src/routes/projects/_components/`).
   - Keep shared components (used across multiple routes) and error page components (`src/lib/components/error/`) in `src/lib/components/`.
 - **Event handling & control flow**:

@@ -3,7 +3,7 @@
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
   import PushPin from '#lib/components/icons/push-pin.svelte';
-  import { Card } from '#lib/components/ui/card';
+  import * as Card from '#lib/components/ui/card';
   import type { ProjectItem } from '#lib/data/projects';
   import { cn } from '#lib/utils';
 
@@ -27,13 +27,15 @@
   const tiltClass = $derived(tiltClasses[tiltIndex % tiltClasses.length]);
 
   const handleDetailsClick = (event: MouseEvent): void => {
-    if (!onSelectNotes) return;
+    if (!onSelectNotes) {
+      return;
+    }
     event.preventDefault();
     onSelectNotes(project);
   };
 </script>
 
-<Card
+<Card.Root
   as="article"
   class={cn(
     'group h-full filter-[drop-shadow(6px_6px_0px_rgba(var(--shadow-tint),0.18))] dark:filter-[drop-shadow(6px_6px_0px_rgba(var(--shadow-tint),0.28))] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-2 hover:filter-[drop-shadow(9px_9px_0px_rgba(var(--shadow-tint),0.34))] dark:hover:filter-[drop-shadow(9px_9px_0px_rgba(var(--shadow-tint),0.46))]',
@@ -83,32 +85,30 @@
       )}
     >
       <div class="flex flex-col gap-2.5">
-        <header class="flex items-start justify-between gap-3">
-          <div class="flex flex-col gap-1">
-            <h3 class="font-headline text-title-lg text-on-surface">
-              {project.title}
-            </h3>
-            <p class="text-mono-sm text-outline font-mono">
-              {project.stack}
-            </p>
-          </div>
-          <span
+        <Card.Header class="gap-x-3 gap-y-1 px-0">
+          <Card.Title class="font-headline text-title-lg text-on-surface">
+            <h3>{project.title}</h3>
+          </Card.Title>
+          <Card.Description class="text-mono-sm text-outline font-mono">
+            {project.stack}
+          </Card.Description>
+          <Card.Action
             class="text-mono-sm text-primary shrink-0 font-mono tabular-nums"
           >
             {project.year}
-          </span>
-        </header>
+          </Card.Action>
+        </Card.Header>
 
-        <p
-          class="font-body text-body-md text-on-surface-variant text-pretty"
-        >
-          {project.summary}
-        </p>
+        <Card.Content class="px-0">
+          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+            {project.summary}
+          </p>
+        </Card.Content>
       </div>
 
       {#if featuredWideOnTablet}
-        <footer
-          class="border-outline-variant/70 hidden items-center justify-between gap-4 border-t border-dashed pt-3 md:flex lg:hidden"
+        <Card.Footer
+          class="border-outline-variant/70 hidden justify-between gap-4 rounded-none border-t border-dashed px-0 [.border-t]:pt-3 md:flex lg:hidden"
         >
           <span
             class="bg-surface-container text-mono-sm text-on-surface-variant rounded-full px-2.5 py-0.5 font-mono"
@@ -127,14 +127,14 @@
               class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
             />
           </a>
-        </footer>
+        </Card.Footer>
       {/if}
     </div>
   </div>
 
-  <footer
+  <Card.Footer
     class={cn(
-      'pt-3 border-t border-dashed border-outline-variant/70 flex items-center justify-between gap-4',
+      'border-outline-variant/70 justify-between gap-4 rounded-none border-t border-dashed px-0 [.border-t]:pt-3',
       featuredWideOnTablet && 'md:hidden lg:flex',
     )}
   >
@@ -155,5 +155,5 @@
         class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
       />
     </a>
-  </footer>
-</Card>
+  </Card.Footer>
+</Card.Root>

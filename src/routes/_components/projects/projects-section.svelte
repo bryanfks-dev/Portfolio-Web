@@ -1,13 +1,12 @@
 <script lang="ts">
-  import { ArrowRight02Icon, Cancel01Icon } from '@hugeicons/core-free-icons';
+  import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import { UnderlinedText } from '#lib/components/ui/underlined-text';
-  import { Button } from '#lib/components/ui/button';
-  import { Card } from '#lib/components/ui/card';
-  import type { ProjectItem } from '#lib/data/projects';
-
   import ProjectCard from '#lib/components/features/projects/project-card.svelte';
+  import ProjectNotesCard from '#lib/components/features/projects/project-notes-card.svelte';
+  import { Button } from '#lib/components/ui/button';
+  import { UnderlinedText } from '#lib/components/ui/underlined-text';
+  import type { ProjectItem } from '#lib/data/projects';
 
   interface Props {
     projects: readonly ProjectItem[];
@@ -16,7 +15,6 @@
   let { projects }: Props = $props();
 
   let selectedProject = $state<ProjectItem | null>(null);
-  let drawerRef = $state<HTMLDivElement | null>(null);
 
   const pinVariants = ['left', 'center', 'right'] as const;
 
@@ -73,41 +71,6 @@
   </div>
 
   {#if selectedProject}
-    <Card
-      bind:ref={drawerRef}
-      id="architecture-drawer"
-      class="mt-6 [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))]"
-      surfaceClass="p-6"
-    >
-      <div class="mb-3 flex items-start justify-between gap-4">
-        <div>
-          <span class="text-mono-sm text-secondary font-mono">
-            PROJECT NOTES
-          </span>
-          <h3 class="font-headline text-headline-md text-on-surface">
-            {selectedProject.title}
-          </h3>
-        </div>
-        <Button
-          variant="ghost"
-          size="icon"
-          onclick={closeProjectNotes}
-          aria-label="Close project notes"
-          class="bg-surface-container hover:bg-surface-container-high hover:text-on-surface"
-        >
-          <HugeiconsIcon icon={Cancel01Icon} size={16} />
-        </Button>
-      </div>
-      <p
-        class="font-body text-body-md text-on-surface-variant mb-4 max-w-prose"
-      >
-        {selectedProject.notesBody}
-      </p>
-      <div
-        class="text-mono-md text-on-surface bg-surface-container rounded-sm p-4 font-mono"
-      >
-        {selectedProject.notesMetrics}
-      </div>
-    </Card>
+    <ProjectNotesCard project={selectedProject} onClose={closeProjectNotes} />
   {/if}
 </section>

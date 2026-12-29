@@ -2,11 +2,12 @@
   import type { Picture } from 'vite-imagetools';
 
   import { Badge } from '#lib/components/ui/badge';
-  import { Card } from '#lib/components/ui/card';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
   import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import type { AboutFactItem, AboutStackItem } from '#lib/data/about';
-  import { cn } from '#lib/utils';
+
+  import CoreStackCard from './core-stack-card.svelte';
+  import QuickFactsCard from './quick-facts-card.svelte';
 
   interface Props {
     portrait: Picture;
@@ -28,8 +29,6 @@
     coreStack,
   }: Props = $props();
 
-  const stackTilts = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'] as const;
-
   const titleParts = $derived.by(() => {
     const marker = 'work & background';
     const index = title.indexOf(marker);
@@ -46,7 +45,7 @@
 
 <section class="border-outline-variant/40 border-b">
   <div
-    class="md:px-gutter-xl lg:pt-section max-w-page mx-auto px-5 pt-10 pb-12 md:pt-12"
+    class="px-gutter-lg lg:px-page-margin lg:pt-section max-w-page mx-auto pt-10 pb-12 md:pt-12"
   >
     <div class="gap-gutter-xl grid grid-cols-1 items-start md:grid-cols-12">
       <!-- Left Column: Portrait + Quick Facts -->
@@ -66,45 +65,7 @@
           />
         </div>
 
-        <Card
-          class="[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-transform duration-150 hover:rotate-0 md:-rotate-1"
-          surfaceClass="gap-3 p-5 pt-6"
-        >
-          {#snippet accent()}
-            <TapeAccent
-              class="bg-on-primary-container/45 dark:bg-primary/25 -top-2.5 left-1/2 z-20 h-4 w-14 -translate-x-1/2 rotate-1"
-            />
-          {/snippet}
-          {#each facts as fact (fact.id)}
-            <div
-              class={cn(
-                'flex items-center justify-between gap-2',
-                fact.highlight &&
-                  'pt-1 border-t border-dashed border-outline-variant/60',
-              )}
-            >
-              <span class="font-label text-label-sm text-outline">
-                {fact.label}
-              </span>
-              {#if fact.highlight}
-                <span
-                  class="bg-on-primary-container/30 border-on-surface/15 font-mono text-mono-sm text-primary dark:bg-primary/15 dark:border-primary/35 inline-flex items-center rounded-xs border px-2 py-0.5"
-                >
-                  {fact.value}
-                </span>
-              {:else}
-                <span
-                  class={cn(
-                    'font-mono text-mono-sm text-on-surface',
-                    fact.tabular && 'tabular-nums',
-                  )}
-                >
-                  {fact.value}
-                </span>
-              {/if}
-            </div>
-          {/each}
-        </Card>
+        <QuickFactsCard {facts} />
       </div>
 
       <!-- Right Column: Bio + Core Stack -->
@@ -142,20 +103,7 @@
         <!-- Core Technical Stack -->
         <div class="grid grid-cols-1 gap-4 pt-3 sm:grid-cols-3">
           {#each coreStack as group, index (group.id)}
-            <Card
-              class={cn(
-                'h-full [filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:[filter:drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] transition-all duration-150 ease-state-change hover:rotate-0 hover:-translate-y-1',
-                stackTilts[index % stackTilts.length],
-              )}
-              surfaceClass="p-4 gap-2"
-            >
-              <h2 class="font-headline text-title-md text-primary">
-                {group.title}
-              </h2>
-              <p class="text-mono-sm text-on-surface-variant font-mono">
-                {group.items}
-              </p>
-            </Card>
+            <CoreStackCard {group} {index} />
           {/each}
         </div>
       </div>
