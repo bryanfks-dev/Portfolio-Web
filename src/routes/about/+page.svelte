@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AboutAndContact from '#lib/components/about/AboutAndContact.svelte';
+  import AboutAndContact from '#lib/components/about/about-and-contact.svelte';
 </script>
 
 <svelte:head>

@@ -2,8 +2,8 @@
   import { ArrowRight02Icon, File01Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import Paperclip from '#lib/components/icons/Paperclip.svelte';
-  import QuestionMarkSketch from '#lib/components/icons/QuestionMarkSketch.svelte';
+  import Paperclip from '#lib/components/icons/paperclip.svelte';
+  import QuestionMarkSketch from '#lib/components/icons/question-mark-sketch.svelte';
   import { UnderlinedText } from '#lib/components/ui/underlined-text';
   import { Card } from '#lib/components/ui/card';
   import type { ExperienceItem } from '#lib/data/about';

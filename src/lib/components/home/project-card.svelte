@@ -2,7 +2,7 @@
   import { ArrowRight02Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import PushPin from '#lib/components/icons/PushPin.svelte';
+  import PushPin from '#lib/components/icons/push-pin.svelte';
   import { Card } from '#lib/components/ui/card';
   import type { ProjectItem } from '#lib/data/projects';
   import { cn } from '#lib/utils';

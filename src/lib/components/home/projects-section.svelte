@@ -7,7 +7,7 @@
   import { Card } from '#lib/components/ui/card';
   import type { ProjectItem } from '#lib/data/projects';
 
-  import ProjectCard from './ProjectCard.svelte';
+  import ProjectCard from './project-card.svelte';
 
   interface Props {
     projects: readonly ProjectItem[];

@@ -2,10 +2,10 @@
   import { ArrowUpRight01Icon, File02Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import CloudscaleLogo from '#lib/components/icons/CloudscaleLogo.svelte';
-  import FincoreLogo from '#lib/components/icons/FincoreLogo.svelte';
-  import Paperclip from '#lib/components/icons/Paperclip.svelte';
-  import PayrailLogo from '#lib/components/icons/PayrailLogo.svelte';
+  import CloudscaleLogo from '#lib/components/icons/cloudscale-logo.svelte';
+  import FincoreLogo from '#lib/components/icons/fincore-logo.svelte';
+  import Paperclip from '#lib/components/icons/paperclip.svelte';
+  import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
   import { Button } from '#lib/components/ui/button';
   import { Card } from '#lib/components/ui/card';
   import { UnderlinedText } from '#lib/components/ui/underlined-text';

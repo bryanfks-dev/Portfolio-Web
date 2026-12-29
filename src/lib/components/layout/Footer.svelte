@@ -86,10 +86,11 @@
           {email}
         </a>
 
-        <button
-          type="button"
+        <Button
+          variant="ghost"
+          size="sm"
           onclick={scrollToTop}
-          class="group text-mono-sm text-light-on-surface-variant hover:text-light-primary ease-state-change inline-flex cursor-pointer items-center gap-1 font-mono transition-colors duration-150"
+          class="text-mono-sm text-light-on-surface-variant hover:text-light-primary h-auto gap-1 px-0 py-0 font-mono hover:bg-transparent"
         >
           <span>Back to top</span>
           <span
@@ -98,7 +99,7 @@
           >
             ↑
           </span>
-        </button>
+        </Button>
       </div>
     </div>
   </div>

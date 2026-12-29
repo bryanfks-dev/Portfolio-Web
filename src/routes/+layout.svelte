@@ -3,9 +3,9 @@
   import { page } from '$app/state';
 
   import favicon from '#lib/assets/favicon.svg';
-  import Footer from '#lib/components/layout/Footer.svelte';
-  import MobileBottomNav from '#lib/components/layout/MobileBottomNav.svelte';
-  import Navbar from '#lib/components/layout/Navbar.svelte';
+  import Footer from '#lib/components/layout/footer.svelte';
+  import MobileBottomNav from '#lib/components/layout/mobile-bottom-nav.svelte';
+  import { Navbar } from '#lib/components/layout/navbar';
   import { NAV_LINKS, SITE_PROFILE, SOCIAL_LINKS } from '#lib/data/site';
 
   import type { LayoutProps } from './$types';

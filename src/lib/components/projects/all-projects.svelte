@@ -2,8 +2,8 @@
   import { Cancel01Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import ProjectCard from '#lib/components/home/ProjectCard.svelte';
-  import ReadingProgress from '#lib/components/layout/ReadingProgress.svelte';
+  import ProjectCard from '#lib/components/home/project-card.svelte';
+  import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { Card } from '#lib/components/ui/card';
@@ -88,22 +88,22 @@
   >
     {#each PROJECT_FILTERS as filter (filter.id)}
       {@const isActive = activeFilter === filter.id}
-      <button
-        type="button"
+      <Button
+        variant="ghost"
         role="tab"
         aria-selected={isActive}
         onclick={() => selectFilter(filter.id)}
         class={cn(
-          'px-3.5 py-2 rounded-sm border font-label text-label-lg whitespace-nowrap inline-flex items-center gap-2 transition-all duration-150 ease-state-change focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary cursor-pointer',
+          'px-3.5 py-2 whitespace-nowrap',
           isActive
-            ? 'bg-light-on-primary-container/30 border-light-on-surface/20 text-light-on-surface shadow-[2px_2px_0px_0px_rgba(115,92,0,0.16)] -rotate-1'
-            : 'bg-transparent border-transparent text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container/60',
+            ? 'bg-light-on-primary-container/30 border-light-on-surface/20 text-light-on-surface hover:bg-light-on-primary-container/30 hover:text-light-on-surface -rotate-1 shadow-[2px_2px_0px_0px_rgba(115,92,0,0.16)]'
+            : 'border-transparent bg-transparent text-light-on-surface-variant hover:bg-light-surface-container/60 hover:text-light-on-surface',
         )}
       >
         <span>{filter.label}</span>
         <span
           class={cn(
-            'px-1.5 py-0.5 rounded-xs font-mono text-mono-sm tabular-nums',
+            'rounded-xs px-1.5 py-0.5 font-mono text-mono-sm tabular-nums',
             isActive
               ? 'bg-light-secondary-container text-light-on-secondary-container'
               : 'bg-light-surface-container text-light-outline',
@@ -111,7 +111,7 @@
         >
           {getCategoryCount(filter.id)}
         </span>
-      </button>
+      </Button>
     {/each}
   </div>
 

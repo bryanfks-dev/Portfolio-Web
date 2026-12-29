@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ReadingProgress from '#lib/components/layout/ReadingProgress.svelte';
+  import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import {
     ABOUT_CONTENT,
     ABOUT_CORE_STACK,
@@ -8,9 +8,9 @@
   } from '#lib/data/about';
   import { SITE_PROFILE } from '#lib/data/site';
 
-  import AboutExperienceSection from './AboutExperienceSection.svelte';
-  import AboutHeroSection from './AboutHeroSection.svelte';
-  import ContactSection from './ContactSection.svelte';
+  import AboutExperienceSection from './about-experience-section.svelte';
+  import AboutHeroSection from './about-hero-section.svelte';
+  import ContactSection from './contact-section.svelte';
 </script>
 
 <ReadingProgress />

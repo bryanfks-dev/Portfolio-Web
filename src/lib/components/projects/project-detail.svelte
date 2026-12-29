@@ -7,7 +7,7 @@
   } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import ReadingProgress from '#lib/components/layout/ReadingProgress.svelte';
+  import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { Card } from '#lib/components/ui/card';
@@ -103,7 +103,7 @@
 >
   <Dialog.Root>
     <div
-      class="group ease-surface-enter relative transition-transform duration-240 hover:rotate-0 md:-rotate-[0.4deg]"
+      class="group ease-surface-enter relative transition-transform duration-240 hover:rotate-0 md:rotate-[-0.4deg]"
     >
       <TapeAccent
         class="-top-2.5 left-10 z-10 h-5 w-20 -rotate-6 backdrop-blur-[1px]"
@@ -233,7 +233,7 @@
       </div>
 
       <Card
-        class="border-light-primary/45 ease-state-change relative flex flex-col gap-2.5 rounded-md border-2 border-dashed p-6 pt-7 shadow-[4px_4px_0px_0px_rgba(115,92,0,0.12)] transition-transform duration-150 hover:rotate-0 md:-rotate-[0.5deg]"
+        class="border-light-primary/45 ease-state-change relative flex flex-col gap-2.5 rounded-md border-2 border-dashed p-6 pt-7 shadow-[4px_4px_0px_0px_rgba(115,92,0,0.12)] transition-transform duration-150 hover:rotate-0 md:rotate-[-0.5deg]"
       >
         <TapeAccent
           class="bg-light-on-primary-container/45 -top-2.5 left-8 h-4 w-16 -rotate-2"

@@ -1,7 +1,7 @@
 <script lang="ts">
   import type { Snippet } from 'svelte';
 
-  import NavUnderline from '#lib/components/icons/NavUnderline.svelte';
+  import NavUnderline from '#lib/components/icons/nav-underline.svelte';
   import { cn } from '#lib/utils';
 
   export interface UnderlinedTextProps {

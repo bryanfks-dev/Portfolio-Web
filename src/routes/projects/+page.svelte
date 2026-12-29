@@ -1,5 +1,5 @@
 <script lang="ts">
-  import AllProjects from '#lib/components/projects/AllProjects.svelte';
+  import AllProjects from '#lib/components/projects/all-projects.svelte';
 </script>
 
 <svelte:head>
