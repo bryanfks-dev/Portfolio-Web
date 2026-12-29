@@ -40,13 +40,13 @@
         <HugeiconsIcon
           icon={File01Icon}
           size={16}
-          className="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+          class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
         />
         <span>View full resume &amp; bio</span>
         <HugeiconsIcon
           icon={ArrowRight02Icon}
           size={16}
-          className="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+          class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
         />
       </a>
     </div>

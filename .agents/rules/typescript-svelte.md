@@ -58,6 +58,7 @@ Follow these conventions for all TypeScript (`.ts`) and Svelte (`.svelte`, `.sve
 - **Icons & SVGs**:
   - Never embed raw `<svg>` markup directly inside page or feature components.
   - Always search `@hugeicons/core-free-icons` first for a matching icon and render it with `<HugeiconsIcon />` from `@hugeicons/svelte`.
+  - Always use the `class` prop instead of the deprecated `className` prop on `<HugeiconsIcon />`.
   - If no matching Hugeicons icon exists (e.g. custom brand logos or illustrations), create a dedicated reusable Svelte component under `src/lib/components/icons/` and import it instead of inlining `<svg>`.
 - **Accessibility**:
   - Use semantic HTML (`<main>`, `<nav>`, `<header>`, `<section>`, `<button>` for actions, `<a href>` for navigation).

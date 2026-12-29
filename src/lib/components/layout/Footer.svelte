@@ -64,7 +64,7 @@
           <HugeiconsIcon
             icon={Mail01Icon}
             size={15}
-            className="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+            class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
           />
           <span>Contact me</span>
         </Button>

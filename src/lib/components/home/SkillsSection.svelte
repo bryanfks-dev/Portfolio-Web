@@ -44,7 +44,7 @@
           <HugeiconsIcon
             icon={StarIcon}
             size={14}
-            className="text-light-primary shrink-0"
+            class="text-light-primary shrink-0"
           />
           <span>Preferred</span>
         </span>
@@ -54,7 +54,7 @@
           <HugeiconsIcon
             icon={DashedLineCircleIcon}
             size={14}
-            className="text-light-outline shrink-0"
+            class="text-light-outline shrink-0"
           />
           <span>Capable</span>
         </span>

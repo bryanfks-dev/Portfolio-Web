@@ -39,7 +39,7 @@
           <HugeiconsIcon
             icon={ArrowLeft02Icon}
             size={16}
-            className="shrink-0 transition-transform duration-150 ease-state-change group-hover:-translate-x-0.5"
+            class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-translate-x-0.5"
           />
           <span>Back to all projects</span>
         </a>
@@ -79,7 +79,7 @@
             <HugeiconsIcon
               icon={SourceCodeIcon}
               size={16}
-              className="shrink-0"
+              class="shrink-0"
             />
             <span>View repository</span>
           </Button>
@@ -123,7 +123,7 @@
         <span
           class="bg-light-surface-container-lowest/90 text-light-on-surface font-label text-label-sm ease-state-change pointer-events-none absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-sm px-2.5 py-1.5 opacity-90 shadow-sm backdrop-blur-sm transition-opacity duration-150 group-hover:opacity-100"
         >
-          <HugeiconsIcon icon={Maximize01Icon} size={14} className="shrink-0" />
+          <HugeiconsIcon icon={Maximize01Icon} size={14} class="shrink-0" />
           <span>Expand</span>
         </span>
       </Dialog.Trigger>
@@ -292,7 +292,7 @@
       <HugeiconsIcon
         icon={ArrowLeft02Icon}
         size={20}
-        className="text-light-secondary shrink-0 transition-transform duration-150 ease-state-change group-hover:-translate-x-1"
+        class="text-light-secondary shrink-0 transition-transform duration-150 ease-state-change group-hover:-translate-x-1"
       />
       <div class="flex min-w-0 flex-col gap-1 text-right">
         <span class="text-mono-sm text-light-outline font-mono">
@@ -323,7 +323,7 @@
       <HugeiconsIcon
         icon={ArrowRight02Icon}
         size={20}
-        className="text-light-primary shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+        class="text-light-primary shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
       />
     </a>
   </div>

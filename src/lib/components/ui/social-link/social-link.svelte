@@ -44,7 +44,7 @@
       <HugeiconsIcon
         icon={Mail01Icon}
         size={14}
-        className="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+        class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
       />
     {/if}
     <span>{social.label}</span>
@@ -61,7 +61,7 @@
     )}
   >
     {#if icon}
-      <HugeiconsIcon {icon} size={16} className="shrink-0" />
+      <HugeiconsIcon {icon} size={16} class="shrink-0" />
     {/if}
     <span>{social.label}</span>
     <span

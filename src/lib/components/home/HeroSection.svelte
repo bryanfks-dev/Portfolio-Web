@@ -64,7 +64,7 @@
           <HugeiconsIcon
             icon={CommandLineIcon}
             size={14}
-            className="shrink-0"
+            class="shrink-0"
           />
           <span>Build · Ship · Repeat</span>
         </Badge>
@@ -146,7 +146,7 @@
             <HugeiconsIcon
               icon={Mail01Icon}
               size={16}
-              className="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+              class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
             />
             <span>Start a conversation</span>
           </Button>
@@ -160,7 +160,7 @@
             <HugeiconsIcon
               icon={ArrowRight02Icon}
               size={16}
-              className="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+              class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
             />
           </Button>
         </div>

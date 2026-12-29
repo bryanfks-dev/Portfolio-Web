@@ -55,7 +55,7 @@
       <HugeiconsIcon
         icon={ArrowRight02Icon}
         size={16}
-        className="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
+        class="shrink-0 transition-transform duration-150 ease-state-change group-hover:translate-x-1"
       />
     </Button>
   </div>

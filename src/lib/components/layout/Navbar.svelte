@@ -149,13 +149,13 @@
             <HugeiconsIcon
               icon={Moon02Icon}
               size={20}
-              className="shrink-0 text-light-primary"
+              class="shrink-0 text-light-primary"
             />
           {:else}
             <HugeiconsIcon
               icon={Sun01Icon}
               size={20}
-              className="shrink-0 text-light-primary"
+              class="shrink-0 text-light-primary"
             />
           {/if}
         </Button>
@@ -188,13 +188,13 @@
                     <HugeiconsIcon
                       icon={Moon02Icon}
                       size={16}
-                      className="shrink-0 text-light-on-surface-variant"
+                      class="shrink-0 text-light-on-surface-variant"
                     />
                   {:else}
                     <HugeiconsIcon
                       icon={Sun01Icon}
                       size={16}
-                      className="shrink-0 text-light-primary"
+                      class="shrink-0 text-light-primary"
                     />
                   {/if}
                   <span>{option.label}</span>
@@ -217,7 +217,7 @@
         <HugeiconsIcon
           icon={Mail01Icon}
           size={16}
-          className="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+          class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
         />
         <span>Get in touch</span>
       </Button>

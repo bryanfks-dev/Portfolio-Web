@@ -144,7 +144,7 @@
                 <HugeiconsIcon
                   icon={AtIcon}
                   size={16}
-                  className="text-light-on-surface-variant absolute left-3 pointer-events-none"
+                  class="text-light-on-surface-variant absolute left-3 pointer-events-none"
                 />
                 <Input
                   type="email"

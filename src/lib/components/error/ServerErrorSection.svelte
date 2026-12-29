@@ -44,7 +44,7 @@
 
     <div class="flex flex-wrap items-center gap-4">
       <Button onclick={retryRequest} class="-rotate-1 hover:rotate-0">
-        <HugeiconsIcon icon={RefreshIcon} size={16} className="shrink-0" />
+        <HugeiconsIcon icon={RefreshIcon} size={16} class="shrink-0" />
         <span>Retry request</span>
       </Button>
 

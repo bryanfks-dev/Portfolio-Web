@@ -47,7 +47,7 @@
       onclick={handlePrintResume}
       class="shrink-0 self-start rotate-1 hover:rotate-0 sm:self-auto"
     >
-      <HugeiconsIcon icon={File02Icon} size={16} className="shrink-0" />
+      <HugeiconsIcon icon={File02Icon} size={16} class="shrink-0" />
       <span>View printable resume</span>
     </Button>
   </div>
@@ -108,7 +108,7 @@
                   <HugeiconsIcon
                     icon={ArrowUpRight01Icon}
                     size={15}
-                    className="text-light-primary shrink-0"
+                    class="text-light-primary shrink-0"
                   />
                 </a>
                 <span class="text-light-outline" aria-hidden="true">·</span>
