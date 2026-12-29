@@ -1,0 +1,50 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="20"
+  height="20"
+  viewBox="0 0 20 20"
+  fill="none"
+>
+  <!-- Hairline shadow -->
+  <path
+    d="M14 6L2 18"
+    stroke="#171614"
+    stroke-opacity="0.25"
+    stroke-width="1"
+    stroke-linecap="round"
+    transform="translate(0.7 0.7)"
+  />
+  <circle
+    cx="15.5"
+    cy="4.5"
+    r="1.8"
+    fill="#171614"
+    fill-opacity="0.25"
+    transform="translate(0.7 0.7)"
+  />
+
+  <!-- Hairline steel needle -->
+  <path
+    d="M14 6L2 18"
+    stroke="#171614"
+    stroke-width="1.2"
+    stroke-linecap="round"
+  />
+  <path
+    d="M14 6L2.2 17.8"
+    stroke="#e7e5df"
+    stroke-width="0.6"
+    stroke-linecap="round"
+  />
+
+  <!-- Tiny pin head -->
+  <circle
+    cx="15.5"
+    cy="4.5"
+    r="1.8"
+    fill="#f2ca50"
+    stroke="#171614"
+    stroke-width="0.9"
+  />
+  <circle cx="14.9" cy="3.9" r="0.45" fill="#fcfcfa" />
+</svg>

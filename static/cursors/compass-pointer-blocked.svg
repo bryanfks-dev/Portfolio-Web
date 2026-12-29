@@ -1,0 +1,100 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="32"
+  height="32"
+  viewBox="0 0 32 32"
+  fill="none"
+>
+  <!-- Hard cartoon ruler shadow -->
+  <rect
+    x="2.5"
+    y="21.5"
+    width="27"
+    height="8"
+    rx="1.6"
+    fill="#171614"
+    fill-opacity="0.35"
+    transform="translate(1.4 1.4)"
+  />
+
+  <!-- Chunky drafting ruler underneath -->
+  <rect
+    x="2.5"
+    y="21.5"
+    width="27"
+    height="8"
+    rx="1.6"
+    fill="#fcfcfa"
+    stroke="#171614"
+    stroke-width="2"
+  />
+  <path
+    d="M7 21.5V25M11.5 21.5V24M16 21.5V25.5M20.5 21.5V24M25 21.5V25"
+    stroke="#171614"
+    stroke-width="1.5"
+    stroke-linecap="round"
+  />
+
+  <!-- Compass resting above the ruler -->
+  <g transform="translate(1 -4)">
+    <!-- Top handle knob -->
+    <path
+      d="M24.8 3L29 7.2L26.5 9.7L22.3 5.5L24.8 3Z"
+      fill="#f2ca50"
+      stroke="#171614"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- Secondary leg -->
+    <path
+      d="M21 8.5L24.2 11.2L16.8 25L13.6 23.2L21 8.5Z"
+      fill="#d4d1c9"
+      stroke="#171614"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M13.6 23.2L16.8 25L14 27.6L13.6 23.2Z"
+      fill="#574500"
+      stroke="#171614"
+      stroke-width="1.5"
+      stroke-linejoin="round"
+    />
+
+    <!-- Primary leg -->
+    <path
+      d="M19.5 6.8L22.8 9.6L9.6 24.4L6.4 21.2L19.5 6.8Z"
+      fill="#fcfcfa"
+      stroke="#171614"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M6.4 21.2L9.6 24.4L3 29L6.4 21.2Z"
+      fill="#171614"
+      stroke="#171614"
+      stroke-width="1.4"
+      stroke-linejoin="round"
+    />
+
+    <!-- Crossbar -->
+    <path
+      d="M13.5 14.5C15.8 16 17.6 17.8 19 20"
+      stroke="#574500"
+      stroke-width="2"
+      stroke-linecap="round"
+    />
+
+    <!-- Chunky brass hinge -->
+    <circle
+      cx="22.6"
+      cy="8"
+      r="3.6"
+      fill="#f2ca50"
+      stroke="#171614"
+      stroke-width="2"
+    />
+    <circle cx="22.6" cy="8" r="1.2" fill="#171614" />
+  </g>
+</svg>
