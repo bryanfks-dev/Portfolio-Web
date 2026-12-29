@@ -23,7 +23,10 @@
   href="/"
   class="group focus-visible:outline-primary inline-flex shrink-0 items-center gap-2.5 justify-self-start rounded-xs focus-visible:outline-2 focus-visible:outline-offset-2"
 >
-  <TerminalBadge size="sm" />
+  <TerminalBadge
+    size="sm"
+    class="ease-state-change transition-transform duration-150"
+  />
   <span
     class="font-headline text-title-lg text-on-surface tracking-tight"
   >

@@ -47,7 +47,7 @@
     <Button
       href="/projects"
       variant="secondary"
-      class="shrink-0 rotate-1 self-start hover:rotate-0 md:self-auto"
+      class="ease-state-change shrink-0 rotate-1 self-start transition-all duration-150 hover:rotate-0 md:self-auto"
     >
       <span>View all projects</span>
       <HugeiconsIcon

@@ -80,9 +80,11 @@
               ? 'contact-name-error'
               : undefined}
             placeholder="Elena Rostova"
-            class={errors.senderName
-              ? 'border-error focus:border-error focus:ring-error'
-              : undefined}
+            class={cn(
+              'ease-state-change transition-colors duration-150',
+              errors.senderName &&
+                'border-error focus:border-error focus:ring-error',
+            )}
           />
           {#if errors.senderName}
             <p
@@ -116,7 +118,7 @@
               placeholder="hiring@company.com"
               inputmode="email"
               class={cn(
-                'pl-10',
+                'ease-state-change pl-10 transition-colors duration-150',
                 errors.senderEmail &&
                   'border-error focus:border-error focus:ring-error',
               )}
@@ -147,9 +149,11 @@
             ? 'contact-details-error'
             : undefined}
           placeholder="Tell me about the team, backend challenges, or timeline..."
-          class={errors.details
-            ? 'border-error focus:border-error focus:ring-error'
-            : undefined}
+          class={cn(
+            'ease-state-change min-h-30 transition-colors duration-150',
+            errors.details &&
+              'border-error focus:border-error focus:ring-error',
+          )}
         />
         {#if errors.details}
           <p
@@ -166,7 +170,10 @@
         <span class="text-mono-sm text-on-surface-variant font-mono">
           Replies typically within 24 hours
         </span>
-        <Button type="submit" class="-rotate-1 hover:rotate-0">
+        <Button
+          type="submit"
+          class="ease-state-change -rotate-1 transition-all duration-150 hover:rotate-0"
+        >
           <span>Send inquiry</span>
         </Button>
       </div>

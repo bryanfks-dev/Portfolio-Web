@@ -7,7 +7,7 @@
   import { cn, tv, type VariantProps, type WithElementRef } from '#lib/utils';
 
   export const buttonVariants = tv({
-    base: 'group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-transparent font-label text-label-lg transition-all duration-150 ease-state-change select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+    base: 'group inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-sm border border-transparent font-label text-label-lg select-none cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
     variants: {
       variant: {
         default:

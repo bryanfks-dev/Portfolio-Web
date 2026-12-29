@@ -57,6 +57,7 @@
             <SocialLink
               {social}
               tilt={index % 2 === 0 ? 'left' : 'right'}
+              class="ease-state-change transition-all duration-150 [&_svg]:transition-transform [&_svg]:duration-150 [&_svg]:ease-state-change [&>span:last-child]:transition-transform [&>span:last-child]:duration-150 [&>span:last-child]:ease-state-change"
             />
           {/if}
         {/each}
@@ -65,7 +66,7 @@
           href="mailto:{email}"
           variant="default"
           size="md"
-          class="border-on-surface/25 -rotate-1 gap-1.5 shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.22)] hover:-translate-y-0.5 hover:rotate-0 active:translate-x-px active:translate-y-0.5 active:shadow-none"
+          class="border-on-surface/25 ease-state-change -rotate-1 gap-1.5 shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.22)] transition-all duration-150 hover:-translate-y-0.5 hover:rotate-0 active:translate-x-px active:translate-y-0.5 active:shadow-none"
         >
           <HugeiconsIcon
             icon={Mail01Icon}
@@ -96,7 +97,7 @@
           variant="ghost"
           size="sm"
           onclick={scrollToTop}
-          class="text-mono-sm text-on-surface-variant hover:text-primary h-auto gap-1 px-0 py-0 font-mono hover:bg-transparent"
+          class="text-mono-sm text-on-surface-variant hover:text-primary ease-state-change h-auto gap-1 px-0 py-0 font-mono transition-colors duration-150 hover:bg-transparent"
         >
           <span>Back to top</span>
           <span

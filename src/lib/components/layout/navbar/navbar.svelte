@@ -54,7 +54,7 @@
         href={contactHref}
         variant="soft"
         size="sm"
-        class="border-primary/45 text-label-lg rotate-1 gap-1.5 shadow-[2px_3px_0px_0px_rgba(var(--shadow-tint),0.18)] hover:-translate-y-0.5 hover:rotate-0 active:translate-x-px active:translate-y-0.5 active:shadow-none sm:gap-2 sm:px-5 sm:py-2.5"
+        class="border-primary/45 text-label-lg ease-state-change rotate-1 gap-1.5 shadow-[2px_3px_0px_0px_rgba(var(--shadow-tint),0.18)] transition-all duration-150 hover:-translate-y-0.5 hover:rotate-0 active:translate-x-px active:translate-y-0.5 active:shadow-none sm:gap-2 sm:px-5 sm:py-2.5"
       >
         <HugeiconsIcon
           icon={Mail01Icon}

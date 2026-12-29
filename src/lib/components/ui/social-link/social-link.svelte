@@ -36,7 +36,7 @@
   <a
     href={social.href}
     class={cn(
-      'border-primary/50 bg-primary/10 font-mono text-mono-sm text-primary ease-state-change group inline-flex -rotate-1 items-center gap-1.5 rounded-sm border border-dashed px-2.5 py-1 transition-all duration-150 hover:-translate-y-0.5 hover:rotate-0',
+      'border-primary/50 bg-primary/10 font-mono text-mono-sm text-primary group inline-flex -rotate-1 items-center gap-1.5 rounded-sm border border-dashed px-2.5 py-1 hover:-translate-y-0.5 hover:rotate-0',
       className,
     )}
   >
@@ -44,7 +44,7 @@
       <HugeiconsIcon
         icon={Mail01Icon}
         size={14}
-        class="shrink-0 transition-transform duration-150 ease-state-change group-hover:-rotate-12"
+        class="shrink-0 group-hover:-rotate-12"
       />
     {/if}
     <span>{social.label}</span>
@@ -55,7 +55,7 @@
     target={social.external ? '_blank' : undefined}
     rel={social.external ? 'noopener noreferrer' : undefined}
     class={cn(
-      'group inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant underline decoration-dashed decoration-outline-variant underline-offset-4 hover:text-primary hover:decoration-primary hover:-translate-y-0.5 transition-all duration-150 ease-state-change',
+      'group inline-flex items-center gap-1.5 font-label text-label-lg text-on-surface-variant underline decoration-dashed decoration-outline-variant underline-offset-4 hover:text-primary hover:decoration-primary hover:-translate-y-0.5',
       tilt === 'left' ? 'hover:-rotate-1' : 'hover:rotate-1',
       className,
     )}
@@ -65,7 +65,7 @@
     {/if}
     <span>{social.label}</span>
     <span
-      class="ease-state-change text-xs opacity-65 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      class="text-xs opacity-65 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
       aria-hidden="true"
     >
       ↗

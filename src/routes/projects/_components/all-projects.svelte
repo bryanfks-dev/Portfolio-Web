@@ -90,7 +90,7 @@
         aria-selected={isActive}
         onclick={() => selectFilter(filter.id)}
         class={cn(
-          'rounded-[2px] px-3.5 py-2 whitespace-nowrap',
+          'ease-state-change rounded-[2px] px-3.5 py-2 whitespace-nowrap transition-all duration-150',
           isActive
             ? 'bg-on-primary-container/30 border-on-surface/20 text-on-surface hover:bg-on-primary-container/30 dark:bg-primary/15 dark:border-primary/40 dark:hover:bg-primary/15 hover:text-on-surface -rotate-1 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.16)]'
             : 'border-transparent bg-transparent text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface',

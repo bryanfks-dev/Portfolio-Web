@@ -54,7 +54,7 @@
       size="icon-lg"
       onclick={copyEmail}
       aria-label={copied ? 'Copied email address' : 'Copy email address'}
-      class="text-on-surface-variant hover:bg-transparent hover:text-primary"
+      class="text-on-surface-variant hover:text-primary ease-state-change transition-colors duration-150 hover:bg-transparent"
     >
       {#if copied}
         <HugeiconsIcon icon={Tick02Icon} size={18} />

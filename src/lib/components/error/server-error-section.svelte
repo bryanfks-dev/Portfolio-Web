@@ -50,12 +50,19 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
-          <Button onclick={retryRequest} class="-rotate-1 hover:rotate-0">
+          <Button
+            onclick={retryRequest}
+            class="ease-state-change -rotate-1 transition-all duration-150 hover:rotate-0"
+          >
             <HugeiconsIcon icon={RefreshIcon} size={16} class="shrink-0" />
             <span>Retry request</span>
           </Button>
 
-          <Button href="/" variant="secondary" class="rotate-1 hover:rotate-0">
+          <Button
+            href="/"
+            variant="secondary"
+            class="ease-state-change rotate-1 transition-all duration-150 hover:rotate-0"
+          >
             <span>Back to work</span>
           </Button>
         </div>

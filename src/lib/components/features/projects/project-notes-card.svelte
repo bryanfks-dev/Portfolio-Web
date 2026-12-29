@@ -33,7 +33,7 @@
         size="icon"
         onclick={onClose}
         aria-label="Close project notes"
-        class="bg-surface-container hover:bg-surface-container-high hover:text-on-surface"
+        class="bg-surface-container hover:bg-surface-container-high hover:text-on-surface ease-state-change transition-colors duration-150"
       >
         <HugeiconsIcon icon={Cancel01Icon} size={16} />
       </Button>

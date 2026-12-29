@@ -35,7 +35,10 @@
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
-          <Button href="/" class="-rotate-1 hover:rotate-0">
+          <Button
+            href="/"
+            class="ease-state-change -rotate-1 transition-all duration-150 hover:rotate-0"
+          >
             <HugeiconsIcon icon={ArrowLeft02Icon} size={16} class="shrink-0" />
             <span>Back to work</span>
           </Button>
@@ -43,7 +46,7 @@
           <Button
             href="/projects"
             variant="secondary"
-            class="rotate-1 hover:rotate-0"
+            class="ease-state-change rotate-1 transition-all duration-150 hover:rotate-0"
           >
             <span>View all projects</span>
           </Button>

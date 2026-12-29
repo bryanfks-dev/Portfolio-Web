@@ -5,10 +5,9 @@ export type ThemeMode = (typeof THEME_MODES)[number];
 export interface ThemeOption {
   readonly id: ThemeMode;
   readonly label: string;
-  readonly code: string;
 }
 
 export const THEME_OPTIONS: readonly ThemeOption[] = [
-  { id: 'light', label: 'Light', code: 'LIGHT' },
-  { id: 'dark', label: 'Dark', code: 'DARK' },
+  { id: 'light', label: 'Light' },
+  { id: 'dark', label: 'Dark' },
 ] as const;

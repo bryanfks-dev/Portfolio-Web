@@ -33,7 +33,7 @@
         variant="outline"
         size="icon"
         aria-label="Select theme"
-        class="border-outline-variant/80 hover:bg-surface-container-lowest hover:text-primary -rotate-2 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.12)] hover:-translate-y-0.5 hover:rotate-0"
+        class="border-outline-variant/80 hover:bg-surface-container-lowest hover:text-primary ease-state-change -rotate-2 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-all duration-150 hover:-translate-y-0.5 hover:rotate-0"
       >
         {#if selectedTheme === 'dark'}
           <HugeiconsIcon
@@ -58,7 +58,7 @@
     side="bottom"
     align="center"
     sideOffset={16}
-    class="w-48 pt-3"
+    class="data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 w-48 pt-3 duration-150"
   >
     <TapeAccent
       class="bg-primary/25 border-primary/20 -top-2 left-1/2 h-3.5 w-11 -translate-x-1/2 -rotate-2 rounded-[1px]"
@@ -86,7 +86,7 @@
         aria-selected={isSelected}
         onclick={() => handleSelect(option.id)}
         class={cn(
-          'w-full justify-between gap-2.5 rounded-[2px] px-2.5 py-1.5',
+          'ease-state-change w-full justify-between gap-2.5 rounded-[2px] px-2.5 py-1.5 transition-all duration-150',
           isSelected
             ? 'bg-on-primary-container/25 border-on-surface/15 text-on-surface hover:bg-on-primary-container/25 dark:bg-primary/15 dark:border-primary/35 dark:hover:bg-primary/15 hover:text-on-surface -rotate-1 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.12)]'
             : 'text-on-surface-variant hover:bg-surface-container/70 hover:text-on-surface border-transparent hover:translate-x-0.5',

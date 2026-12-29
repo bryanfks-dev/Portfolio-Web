@@ -41,7 +41,7 @@
     <Button
       variant="secondary"
       onclick={handlePrintResume}
-      class="shrink-0 self-start rotate-1 hover:rotate-0 sm:self-auto"
+      class="ease-state-change shrink-0 rotate-1 self-start transition-all duration-150 hover:rotate-0 sm:self-auto"
     >
       <HugeiconsIcon icon={File02Icon} size={16} class="shrink-0" />
       <span>View printable resume</span>

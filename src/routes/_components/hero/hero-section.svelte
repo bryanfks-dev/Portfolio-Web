@@ -97,7 +97,7 @@
         <div class="gap-gutter-md flex flex-wrap items-center">
           <Button
             href="/about#contact"
-            class="relative -rotate-1 hover:rotate-0"
+            class="ease-state-change relative -rotate-1 transition-all duration-150 hover:rotate-0"
           >
             <TapeAccent
               class="bg-on-primary-container/80 border-on-surface/20 dark:bg-inverse-surface/75 dark:border-on-primary/35 -top-1.5 left-3.5 z-10 h-2.5 w-6 -rotate-6 rounded-[1px] backdrop-blur-[1px]"
@@ -113,7 +113,7 @@
           <Button
             href="/about#resume"
             variant="secondary"
-            class="rotate-1 hover:rotate-0"
+            class="ease-state-change rotate-1 transition-all duration-150 hover:rotate-0"
           >
             <span>About &amp; resume</span>
             <HugeiconsIcon
@@ -129,6 +129,7 @@
             <SocialLink
               {social}
               tilt={index % 2 === 0 ? 'left' : 'right'}
+              class="ease-state-change transition-all duration-150 [&_svg]:transition-transform [&_svg]:duration-150 [&_svg]:ease-state-change [&>span:last-child]:transition-transform [&>span:last-child]:duration-150 [&>span:last-child]:ease-state-change"
             />
           {/each}
         </div>

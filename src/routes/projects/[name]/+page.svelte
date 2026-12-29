@@ -1,5 +1,5 @@
 <script lang="ts">
-  import ProjectDetail from './_components/project-detail.svelte';
+  import { ProjectDetail } from './_components/project-detail';
 
   import type { PageProps } from './$types';
 
