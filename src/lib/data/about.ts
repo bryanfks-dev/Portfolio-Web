@@ -12,11 +12,19 @@ export const ABOUT_CONTENT = {
   lead: 'I build backend services that stay fast and predictable under load—from idempotent payment ledgers and event pipelines to storage engines that recover cleanly when networks partition.',
   philosophy:
     'I prefer straightforward, observable primitives—explicit state machines, well-indexed relational databases, and load-tested failure recovery—over unnecessary complexity.',
+  experienceTitleHighlight: 'Experience',
+  experienceTitleSuffix: '& Resume',
   experienceSubtitle:
     '2+ years building production systems, APIs, and infrastructure across healthcare, retail, and enterprise.',
+  printableResumeLabel: 'View printable resume',
+  seeMoreLabel: 'Show more',
+  showLessLabel: 'Show less',
   contactTitle: 'Get in touch',
   contactDescription:
     'Have a architectural or technical question, want to collaborate on a project, or just want to say hello? Send a note directly or copy my email below.',
+  directEmailLabel: 'Direct email',
+  copyEmailLabel: 'Copy email address',
+  copiedEmailLabel: 'Copied email address',
 } as const;
 
 export const ABOUT_FACTS: readonly AboutFactItem[] = [

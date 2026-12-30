@@ -12,6 +12,7 @@
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SocialLink } from '#lib/components/ui/social-link';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
+  import { WORK_CONTENT } from '#lib/data/work';
   import type { SocialLinkItem } from '#lib/types/site';
 
   import HeroAvatar from './hero-avatar.svelte';
@@ -68,7 +69,7 @@
         >
           <span class="inline-flex items-center gap-1.5">
             <HugeiconsIcon icon={CommandLineIcon} size={14} class="shrink-0" />
-            <span>Build · Ship · Repeat</span>
+            <span>{WORK_CONTENT.hero.eyebrow}</span>
           </span>
         </HighlightedText>
         <Badge variant="dashed" tilt="none">{specialty}</Badge>
@@ -112,7 +113,7 @@
               size={16}
               class="ease-state-change shrink-0 transition-transform duration-150 group-hover:-rotate-12"
             />
-            <span>Start a conversation</span>
+            <span>{WORK_CONTENT.hero.primaryCtaLabel}</span>
           </Button>
 
           <Button
@@ -120,7 +121,7 @@
             variant="secondary"
             class="ease-state-change rotate-1 transition-all duration-150 hover:rotate-0"
           >
-            <span>About &amp; resume</span>
+            <span>{WORK_CONTENT.hero.secondaryCtaLabel}</span>
             <HugeiconsIcon
               icon={ArrowRight02Icon}
               size={16}

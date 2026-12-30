@@ -5,6 +5,7 @@
 
   import { Button } from '#lib/components/ui/button';
   import * as Card from '#lib/components/ui/card';
+  import { ABOUT_CONTENT } from '#lib/data/about';
 
   interface Props {
     email: string;
@@ -44,7 +45,7 @@
   <Card.Content class="flex items-center justify-between gap-3">
     <div class="flex flex-col">
       <span class="font-label text-label-sm text-on-surface-variant">
-        Direct email
+        {ABOUT_CONTENT.directEmailLabel}
       </span>
       <span class="text-mono-md text-on-surface font-mono">
         {email}
@@ -55,7 +56,9 @@
       variant="ghost"
       size="icon-lg"
       onclick={copyEmail}
-      aria-label={copied ? 'Copied email address' : 'Copy email address'}
+      aria-label={copied
+        ? ABOUT_CONTENT.copiedEmailLabel
+        : ABOUT_CONTENT.copyEmailLabel}
       class="text-on-surface-variant hover:text-primary ease-state-change transition-colors duration-150 hover:bg-transparent"
     >
       {#if copied}

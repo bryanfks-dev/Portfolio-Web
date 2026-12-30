@@ -314,3 +314,20 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = ALL_PROJECTS.slice(
   0,
   3,
 );
+
+export const PROJECTS_PAGE_CONTENT = {
+  eyebrow: '>_ Ship Log',
+  badge: 'Open Source & Production',
+  titlePrefix: 'All',
+  titleHighlight: 'Projects',
+  subtitle:
+    'Backend services, developer tools, and open-source libraries built in Go, Rust, and SQL.',
+} as const;
+
+export const PROJECT_DETAIL_CONTENT = {
+  backLabel: 'Back to all projects',
+  eyebrow: '>_ Case Study',
+  badge: 'Architecture & Benchmarks',
+  repoCtaLabel: 'View repository',
+  discussCtaLabel: 'Discuss this project',
+} as const;

@@ -5,6 +5,7 @@
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import { PROJECT_DETAIL_CONTENT } from '#lib/data/projects';
   import type { ProjectItem } from '#lib/types/projects';
 
   interface Props {
@@ -29,7 +30,7 @@
             size={16}
             class="ease-state-change shrink-0 transition-transform duration-150 group-hover:-translate-x-0.5"
           />
-          <span>Back to all projects</span>
+          <span>{PROJECT_DETAIL_CONTENT.backLabel}</span>
         </a>
       </div>
 
@@ -42,10 +43,10 @@
               variant="marker"
               class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
             >
-              &gt;_ Case Study
+              {PROJECT_DETAIL_CONTENT.eyebrow}
             </HighlightedText>
             <Badge variant="dashed" tilt="none">
-              Architecture &amp; Benchmarks
+              {PROJECT_DETAIL_CONTENT.badge}
             </Badge>
           </div>
           <h1
@@ -68,7 +69,7 @@
             class="ease-state-change -rotate-1 transition-all duration-150 hover:rotate-0"
           >
             <HugeiconsIcon icon={SourceCodeIcon} size={16} class="shrink-0" />
-            <span>View repository</span>
+            <span>{PROJECT_DETAIL_CONTENT.repoCtaLabel}</span>
           </Button>
 
           <Button
@@ -76,7 +77,7 @@
             variant="secondary"
             class="ease-state-change rotate-1 transition-all duration-150 hover:rotate-0"
           >
-            <span>Discuss this project</span>
+            <span>{PROJECT_DETAIL_CONTENT.discussCtaLabel}</span>
           </Button>
         </div>
       </div>

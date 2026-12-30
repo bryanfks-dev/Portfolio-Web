@@ -6,6 +6,7 @@
   import error404LightImage from '#lib/assets/errors/error-404-light.jpg?enhanced';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import { ERROR_CONTENT } from '#lib/data/error';
 
   import ErrorIllustration from './error-illustration.svelte';
 </script>
@@ -21,24 +22,24 @@
             variant="marker"
             class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
           >
-            HTTP 404 · Lost in Transit
+            {ERROR_CONTENT.notFound.tag}
           </HighlightedText>
         </div>
 
         <h1
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-6 max-w-2xl text-balance"
         >
-          <span class="text-primary">404</span> — That page
+          <span class="text-primary">{ERROR_CONTENT.notFound.titlePrefix}</span>
+          {ERROR_CONTENT.notFound.titleMiddle}
           <HighlightedText variant="squiggle" size="lg">
-            isn't here
+            {ERROR_CONTENT.notFound.titleHighlight}
           </HighlightedText>.
         </h1>
 
         <p
           class="font-body text-body-lg text-on-surface-variant mb-8 max-w-prose text-pretty"
         >
-          Looks like this route wandered off the map. The URL you opened may
-          have moved or doesn't exist in the server.
+          {ERROR_CONTENT.notFound.description}
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
@@ -47,7 +48,7 @@
             class="ease-state-change -rotate-1 transition-all duration-150 hover:rotate-0"
           >
             <HugeiconsIcon icon={ArrowLeft02Icon} size={16} class="shrink-0" />
-            <span>Back to work</span>
+            <span>{ERROR_CONTENT.notFound.primaryCtaLabel}</span>
           </Button>
 
           <Button
@@ -55,7 +56,7 @@
             variant="secondary"
             class="ease-state-change rotate-1 transition-all duration-150 hover:rotate-0"
           >
-            <span>View all projects</span>
+            <span>{ERROR_CONTENT.notFound.secondaryCtaLabel}</span>
           </Button>
         </div>
       </div>
@@ -64,8 +65,8 @@
         <ErrorIllustration
           lightSrc={error404LightImage}
           darkSrc={error404DarkImage}
-          alt="Playful illustration of a retro terminal mascot holding a map with a question mark"
-          statusTag="route: /dev/null"
+          alt={ERROR_CONTENT.notFound.illustrationAlt}
+          statusTag={ERROR_CONTENT.notFound.statusTag}
         />
       </div>
     </div>

@@ -7,6 +7,7 @@
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import { ERROR_CONTENT } from '#lib/data/error';
 
   import ErrorIllustration from './error-illustration.svelte';
 
@@ -18,7 +19,9 @@
   let { status = 500, message }: Props = $props();
 
   const statusLabel = $derived(
-    status >= 500 ? 'Server Error' : (message ?? 'Error'),
+    status >= 500
+      ? ERROR_CONTENT.serverError.defaultStatusLabel
+      : (message ?? 'Error'),
   );
 
   const retryRequest = (): void => {
@@ -39,17 +42,17 @@
         <h1
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface mb-6 max-w-2xl text-balance"
         >
-          <span class="text-error">{status}</span> — Something broke
+          <span class="text-error">{status}</span>
+          {ERROR_CONTENT.serverError.titleMiddle}
           <HighlightedText variant="squiggle" size="lg">
-            on our end
+            {ERROR_CONTENT.serverError.titleHighlight}
           </HighlightedText>.
         </h1>
 
         <p
           class="font-body text-body-lg text-on-surface-variant mb-8 max-w-prose text-pretty"
         >
-          Our server tripped over a loose wire and dropped this request. Give it
-          a quick retry or head back to safety.
+          {ERROR_CONTENT.serverError.description}
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
@@ -58,7 +61,7 @@
             class="ease-state-change -rotate-1 transition-all duration-150 hover:rotate-0"
           >
             <HugeiconsIcon icon={RefreshIcon} size={16} class="shrink-0" />
-            <span>Retry request</span>
+            <span>{ERROR_CONTENT.serverError.primaryCtaLabel}</span>
           </Button>
 
           <Button
@@ -66,7 +69,7 @@
             variant="secondary"
             class="ease-state-change rotate-1 transition-all duration-150 hover:rotate-0"
           >
-            <span>Back to work</span>
+            <span>{ERROR_CONTENT.serverError.secondaryCtaLabel}</span>
           </Button>
         </div>
       </div>
@@ -75,8 +78,8 @@
         <ErrorIllustration
           lightSrc={error500LightImage}
           darkSrc={error500DarkImage}
-          alt="Playful illustration of a dizzy retro server mascot with a bandage and comic sparks"
-          statusTag="status: needs coffee"
+          alt={ERROR_CONTENT.serverError.illustrationAlt}
+          statusTag={ERROR_CONTENT.serverError.statusTag}
           variant="error"
         />
       </div>

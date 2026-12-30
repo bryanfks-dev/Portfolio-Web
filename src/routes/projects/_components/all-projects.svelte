@@ -5,7 +5,11 @@
   import { Badge } from '#lib/components/ui/badge';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import * as Tabs from '#lib/components/ui/tabs';
-  import { ALL_PROJECTS, PROJECT_FILTERS } from '#lib/data/projects';
+  import {
+    ALL_PROJECTS,
+    PROJECT_FILTERS,
+    PROJECTS_PAGE_CONTENT,
+  } from '#lib/data/projects';
   import type { ProjectCategoryId, ProjectItem } from '#lib/types/projects';
 
   import ProjectFilterTab from './project-filter-tab.svelte';
@@ -51,21 +55,22 @@
         variant="marker"
         class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
       >
-        &gt;_ Ship Log
+        {PROJECTS_PAGE_CONTENT.eyebrow}
       </HighlightedText>
-      <Badge variant="dashed" tilt="none">Open Source &amp; Production</Badge>
+      <Badge variant="dashed" tilt="none">{PROJECTS_PAGE_CONTENT.badge}</Badge>
     </div>
     <h1
       class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface"
     >
-      All
-      <HighlightedText variant="squiggle" size="lg">Projects</HighlightedText>
+      {PROJECTS_PAGE_CONTENT.titlePrefix}
+      <HighlightedText variant="squiggle" size="lg">
+        {PROJECTS_PAGE_CONTENT.titleHighlight}
+      </HighlightedText>
     </h1>
     <p
       class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty"
     >
-      Backend services, developer tools, and open-source libraries built in Go,
-      Rust, and SQL.
+      {PROJECTS_PAGE_CONTENT.subtitle}
     </p>
   </div>
 
