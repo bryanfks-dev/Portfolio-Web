@@ -19,11 +19,9 @@
   headlineHighlight={SITE_PROFILE.headlineHighlight}
   headlineRest={SITE_PROFILE.headlineRest}
   name={SITE_PROFILE.name}
-  tagline={SITE_PROFILE.tagline}
   bio={SITE_PROFILE.bio}
   portrait={SITE_PROFILE.portrait}
   portraitAlt={SITE_PROFILE.portraitAlt}
-  email={SITE_PROFILE.email}
   socials={SOCIAL_LINKS}
 />
 

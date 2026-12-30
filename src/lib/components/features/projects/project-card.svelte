@@ -100,7 +100,9 @@
         </Card.Header>
 
         <Card.Content>
-          <p class="font-body text-body-md text-on-surface-variant text-pretty">
+          <p
+            class="font-body text-body-md text-on-surface-variant line-clamp-5 text-pretty"
+          >
             {project.summary}
           </p>
         </Card.Content>

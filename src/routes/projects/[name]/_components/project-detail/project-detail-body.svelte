@@ -34,6 +34,29 @@
         >
           {project.architecture}
         </p>
+        {#if project.keyDecisions?.length === 1}
+          <p
+            class="font-body text-body-lg text-on-surface-variant leading-relaxed"
+          >
+            <strong class="text-on-surface font-semibold"
+              >{project.keyDecisions[0].title}:</strong
+            >
+            {' '}{project.keyDecisions[0].detail}
+          </p>
+        {:else if project.keyDecisions?.length}
+          <ul
+            class="font-body text-body-lg text-on-surface-variant flex list-disc flex-col gap-2.5 pl-5 leading-relaxed"
+          >
+            {#each project.keyDecisions as decision (decision.title)}
+              <li>
+                <strong class="text-on-surface font-semibold"
+                  >{decision.title}:</strong
+                >
+                {' '}{decision.detail}
+              </li>
+            {/each}
+          </ul>
+        {/if}
       </div>
 
       <BenchmarksCard metrics={project.metrics} />

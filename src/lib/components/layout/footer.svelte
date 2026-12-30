@@ -16,9 +16,18 @@
     copyright: string;
     mobileCopyright?: string;
     socials: readonly SocialLinkItem[];
+    contactHref?: string;
   }
 
-  let { name, role, location, email, copyright, socials }: Props = $props();
+  let {
+    name,
+    role,
+    location,
+    email,
+    copyright,
+    socials,
+    contactHref = '/about#contact',
+  }: Props = $props();
 
   const scrollToTop = (): void => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -58,7 +67,7 @@
             {/each}
 
             <Button
-              href="mailto:{email}"
+              href={contactHref}
               variant="default"
               size="md"
               class="ease-state-change -rotate-1 gap-1.5 shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.22)] transition-all duration-150 hover:rotate-0"

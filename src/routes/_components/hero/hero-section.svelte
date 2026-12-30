@@ -21,11 +21,9 @@
     headlineHighlight: string;
     headlineRest: string;
     name: string;
-    tagline: string;
     bio: string;
     portrait: Picture;
     portraitAlt: string;
-    email: string;
     socials: readonly SocialLinkItem[];
   }
 

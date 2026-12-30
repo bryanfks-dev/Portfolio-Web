@@ -6,7 +6,7 @@
 
 <SeoHead
   title="Projects"
-  description="Backend services, developer tools, and open-source libraries built in Go, Rust, and SQL."
+  description="Software engineering projects, mobile and web applications, and backend services built with Go, Flutter, TypeScript, Python, and modern infrastructure."
 />
 
 <AllProjects />

@@ -5,7 +5,7 @@
 </script>
 
 <SeoHead
-  description="Software engineer based in Seattle building reliable APIs, high-throughput backend services, and data systems in Go and Rust."
+  description="Software engineer based in Jakarta, Indonesia building high-throughput systems, APIs, automations, and developer tools in Go, Python, and TypeScript."
 />
 
 <HomeFeaturedWork />

@@ -26,7 +26,7 @@
     <span
       class="bg-primary/10 text-mono-sm text-primary inline-flex w-fit items-center gap-1.5 rounded-xs px-2 py-0.5 font-mono"
     >
-      &gt;_ KEY INVARIANTS &amp; BENCHMARKS
+      &gt;_ KEY HIGHLIGHTS &amp; SCOPE
     </span>
   </Card.Header>
 

@@ -1,19 +1,24 @@
 import type { Picture } from 'vite-imagetools';
 
-export type ProjectCategoryId = 'all' | 'apis' | 'tools' | 'infra';
+export type ProjectCategoryId = 'all' | 'app' | 'infra' | 'tool';
 
 export interface ProjectCategoryFilter {
   readonly id: ProjectCategoryId;
   readonly label: string;
 }
 
-export interface ProjectToolItem {
-  readonly label: string;
-  readonly iconSlug: string;
-}
-
 export interface ProjectImpactItem {
   readonly highlight: string;
+  readonly detail: string;
+}
+
+export interface ProjectRepoItem {
+  readonly label: string;
+  readonly url: string;
+}
+
+export interface ProjectDecisionItem {
+  readonly title: string;
   readonly detail: string;
 }
 
@@ -26,21 +31,15 @@ export interface ProjectItem {
   readonly category: string;
   readonly filterCategory: Exclude<ProjectCategoryId, 'all'>;
   readonly summary: string;
-  readonly notesBody: string;
-  readonly notesMetrics: string;
   readonly image: Picture;
   readonly imageAlt: string;
   readonly href: string;
   readonly role: string;
   readonly license: string;
-  readonly repoUrl: string;
+  readonly repos: readonly ProjectRepoItem[];
   readonly overview: string;
   readonly architecture: string;
+  readonly keyDecisions?: readonly ProjectDecisionItem[];
   readonly impacts: readonly ProjectImpactItem[];
   readonly metrics: string;
-  readonly tools: readonly ProjectToolItem[];
-  readonly prevSlug: string;
-  readonly prevTitle: string;
-  readonly nextSlug: string;
-  readonly nextTitle: string;
 }

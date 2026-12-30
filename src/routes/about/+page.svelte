@@ -9,7 +9,7 @@
 
 <SeoHead
   title="About & Contact"
-  description="Background, engineering philosophy, experience, resume, and contact details for backend software engineer."
+  description="Background, engineering philosophy, 2+ years of experience, resume, and contact details for Bryan Fernando, a software engineer based in Jakarta, Indonesia."
 />
 
 <AboutAndContact contactForm={data.form} />

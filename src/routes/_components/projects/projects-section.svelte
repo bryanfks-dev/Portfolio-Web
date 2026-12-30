@@ -3,7 +3,6 @@
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
   import ProjectCard from '#lib/components/features/projects/project-card.svelte';
-  import ProjectNotesCard from '#lib/components/features/projects/project-notes-card.svelte';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
@@ -15,13 +14,7 @@
 
   let { projects }: Props = $props();
 
-  let selectedProject = $state<ProjectItem | null>(null);
-
   const pinVariants = ['left', 'center', 'right'] as const;
-
-  const closeProjectNotes = (): void => {
-    selectedProject = null;
-  };
 </script>
 
 <section
@@ -74,8 +67,4 @@
       </div>
     {/each}
   </div>
-
-  {#if selectedProject}
-    <ProjectNotesCard project={selectedProject} onClose={closeProjectNotes} />
-  {/if}
 </section>

@@ -6,9 +6,10 @@ export type {
 export type {
   ProjectCategoryFilter,
   ProjectCategoryId,
+  ProjectDecisionItem,
   ProjectImpactItem,
   ProjectItem,
-  ProjectToolItem,
+  ProjectRepoItem,
 } from './projects';
 export type { NavLinkItem, SocialLinkId, SocialLinkItem } from './site';
 export type { SkillCategory, SkillItem, SkillProficiency } from './skills';

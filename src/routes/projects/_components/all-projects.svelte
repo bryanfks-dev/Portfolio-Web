@@ -1,16 +1,14 @@
 <script lang="ts">
   import ProjectCard from '#lib/components/features/projects/project-card.svelte';
-  import ProjectNotesCard from '#lib/components/features/projects/project-notes-card.svelte';
   import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import * as Tabs from '#lib/components/ui/tabs';
   import { ALL_PROJECTS, PROJECT_FILTERS } from '#lib/data/projects';
-  import type { ProjectCategoryId, ProjectItem } from '#lib/types/projects';
+  import type { ProjectCategoryId } from '#lib/types/projects';
 
   import ProjectFilterTab from './project-filter-tab.svelte';
 
   let activeFilter = $state<ProjectCategoryId>('all');
-  let selectedProject = $state<ProjectItem | null>(null);
 
   const pinVariants = ['left', 'center', 'right'] as const;
 
@@ -34,9 +32,12 @@
     ).length;
   };
 
-  const closeProjectNotes = (): void => {
-    selectedProject = null;
-  };
+  const visibleFilters = $derived(
+    PROJECT_FILTERS.map((filter) => ({
+      ...filter,
+      count: getCategoryCount(filter.id),
+    })).filter((filter) => filter.count > 0),
+  );
 </script>
 
 <ReadingProgress />
@@ -70,11 +71,11 @@
       aria-label="Filter projects by category"
       class="ease-state-change mb-8 transition-all duration-150 lg:mb-10"
     >
-      {#each PROJECT_FILTERS as filter (filter.id)}
+      {#each visibleFilters as filter (filter.id)}
         <ProjectFilterTab
           value={filter.id}
           label={filter.label}
-          count={getCategoryCount(filter.id)}
+          count={filter.count}
           active={activeFilter === filter.id}
         />
       {/each}
@@ -96,12 +97,4 @@
       </div>
     </Tabs.Content>
   </Tabs.Root>
-
-  {#if selectedProject}
-    <ProjectNotesCard
-      project={selectedProject}
-      headingTag="h2"
-      onClose={closeProjectNotes}
-    />
-  {/if}
 </section>

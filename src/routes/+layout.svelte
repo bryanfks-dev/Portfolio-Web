@@ -21,7 +21,7 @@
 </script>
 
 <svelte:head>
-  <meta name="application-name" content="My Portfolio" />
+  <meta name="application-name" content={SITE_PROFILE.name} />
   <meta name="author" content="Bryan Fernando Kurniawan Suhartono" />
   <meta name="robots" content="index,follow" />
   <meta
@@ -48,7 +48,7 @@
     brand={SITE_PROFILE.brand}
     links={NAV_LINKS}
     {activePath}
-    contactHref="mailto:{SITE_PROFILE.email}"
+    contactHref="/about#contact"
   />
 
   <main

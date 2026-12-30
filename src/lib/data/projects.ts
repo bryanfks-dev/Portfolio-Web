@@ -1,312 +1,77 @@
-import edgelimitImage from '#lib/assets/project-edgelimit.jpg?enhanced';
-import ledgerflowImage from '#lib/assets/project-ledgerflow.jpg?enhanced';
-import logtailerImage from '#lib/assets/project-logtailer.jpg?enhanced';
-import vaultkeyImage from '#lib/assets/project-vaultkey.jpg?enhanced';
+import courtlyImage from '#lib/assets/project-courtly.jpg?enhanced';
 import type { ProjectCategoryFilter, ProjectItem } from '#lib/types/projects';
 
 export const PROJECT_FILTERS: readonly ProjectCategoryFilter[] = [
   { id: 'all', label: 'All' },
-  { id: 'apis', label: 'APIs & Services' },
-  { id: 'tools', label: 'Developer Tools' },
+  { id: 'app', label: 'Apps' },
   { id: 'infra', label: 'Infrastructure' },
+  { id: 'tool', label: 'Developer Tools' },
 ] as const;
 
 export const ALL_PROJECTS: readonly ProjectItem[] = [
   {
-    id: 'ledgerflow',
-    slug: 'ledgerflow-api',
-    title: 'LedgerFlow API',
-    stack: 'Go · PostgreSQL · Kafka',
+    id: 'courtly',
+    slug: 'courtly',
+    title: 'Courtly',
+    stack: 'Flutter · Go',
     year: '2024',
-    category: 'Open source',
-    filterCategory: 'apis',
+    category: 'Mobile App',
+    filterCategory: 'app',
     summary:
-      'Double-entry transaction service with idempotent request keys, outbox event publishing, and automated balance checks.',
-    notesBody:
-      'Double-entry transaction service written in Go with PostgreSQL serializable transactions, idempotency keys, and an outbox worker publishing balance events to Kafka.',
-    notesMetrics:
-      'Stack: Go, PostgreSQL, Kafka  |  Test coverage: 94%  |  License: MIT',
-    image: ledgerflowImage,
-    imageAlt: 'LedgerFlow API preview',
-    href: '/projects/ledgerflow-api',
-    role: 'Creator & Maintainer',
-    license: 'MIT (Open source)',
-    repoUrl: 'https://github.com',
+      'A mobile application and Go backend for players and court vendors to manage sports court bookings, availability, and schedules in one centralized platform.',
+    image: courtlyImage,
+    imageAlt: 'Courtly mobile app studio mockup',
+    href: '/projects/courtly',
+    role: 'Creator & Developer',
+    license: 'Personal Project',
+    repos: [
+      {
+        label: 'Backend',
+        url: 'https://github.com/bryanfks-dev/Courtly-Service',
+      },
+      {
+        label: 'Player App',
+        url: 'https://github.com/bryanfks-dev/Courtly',
+      },
+      {
+        label: 'Vendor App',
+        url: 'https://github.com/bryanfks-dev/Courtly-Vendor',
+      },
+    ],
     overview:
-      'Payment and credit services often start with a single balance column that mutates in place. Under concurrent requests or network retries, that approach makes race conditions and reconciliation mismatches hard to trace. LedgerFlow API models every movement as an immutable debit and credit pair so account balances are always derived from verifiable entries.',
+      'Both players and sports venue vendors struggle to keep track of court reservations, availability, and schedules without a centralized platform—leading to scheduling conflicts, manual coordination, and missed slots.',
     architecture:
-      'Each write request carries a client-supplied idempotency key enforced by a unique constraint inside a serializable PostgreSQL transaction. In the same commit, LedgerFlow writes an outbox row that a background Go worker relays to Kafka, guaranteeing downstream consumers never see uncommitted balances.',
+      'Courtly splits the experience into dedicated mobile apps for players and venue vendors, connected to a single centralized backend.',
+    keyDecisions: [
+      {
+        title: 'Flutter for the mobile apps',
+        detail:
+          'Chosen because it was what the team already knew, and it let both the Player App (browsing venues, filtering by sport, and rebooking past slots) and the Vendor App (managing courts, availability, and reservations) run on Android and iOS from one shared codebase with a consistent design.',
+      },
+      {
+        title: 'Go for the backend',
+        detail:
+          'Chosen because it is simple, reliable, and fast—keeping court availability, bookings, and schedules responsive without unnecessary complexity.',
+      },
+    ],
     impacts: [
       {
-        highlight: '0.00% reconciliation drift',
-        detail: 'across 40M+ monthly entries.',
+        highlight: 'For players & vendors',
+        detail:
+          'supporting both court discovery/booking and vendor management.',
       },
       {
-        highlight: '3.2× faster dispute triage',
-        detail: 'from 45m down to under 14m.',
+        highlight: 'Sport filtering & rebooking',
+        detail:
+          'making it quick for players to find courts and rebook past slots.',
       },
       {
-        highlight: 'Zero duplicate charges',
-        detail: 'via serializable idempotency keys.',
+        highlight: 'Go-powered backend',
+        detail: 'serving fast, structured availability and booking APIs.',
       },
     ],
     metrics:
-      'Throughput: 12,500 tx/s  |  Test coverage: 94%  |  Reconciliation drift: 0.00%',
-    tools: [
-      { label: 'Go (HTTP & Worker Pool)', iconSlug: 'go' },
-      { label: 'PostgreSQL (Serializable Tx)', iconSlug: 'postgresql' },
-      { label: 'Apache Kafka (Outbox Relay)', iconSlug: 'apachekafka' },
-    ],
-    prevSlug: 'queuewatch',
-    prevTitle: 'QueueWatch — Go · Kafka',
-    nextSlug: 'edgelimit',
-    nextTitle: 'EdgeLimit — Rust · Redis',
-  },
-  {
-    id: 'edgelimit',
-    slug: 'edgelimit',
-    title: 'EdgeLimit',
-    stack: 'Rust · Redis',
-    year: '2024',
-    category: 'Library & CLI',
-    filterCategory: 'apis',
-    summary:
-      'Sliding-window rate limiter middleware with local token caching and periodic Redis sync so APIs stay protected during spikes.',
-    notesBody:
-      'Sliding-window rate limiter in Rust using lock-free atomic counters for fast local checks and periodic Redis synchronization across service instances.',
-    notesMetrics:
-      'Stack: Rust, Redis  |  Overhead: < 1ms local check  |  Includes: Library + CLI',
-    image: edgelimitImage,
-    imageAlt: 'EdgeLimit preview',
-    href: '/projects/edgelimit',
-    role: 'Author',
-    license: 'MIT (Library & CLI)',
-    repoUrl: 'https://github.com',
-    overview:
-      'Centralized rate limiters add a network round-trip to every API request and can become a single point of failure when traffic spikes. EdgeLimit keeps hot-path checks in local atomic memory and reconciles quota leases asynchronously.',
-    architecture:
-      'Built in Rust using lock-free atomic counters for sub-millisecond local decisions. A lightweight background task syncs window counts with Redis every 250ms, falling back gracefully to local limits if Redis is unreachable.',
-    impacts: [
-      {
-        highlight: '< 0.2ms local check latency',
-        detail: 'on the hot path without Redis hops.',
-      },
-      {
-        highlight: '99.98% failover uptime',
-        detail: 'using local atomic fallback counters.',
-      },
-      {
-        highlight: '68% lower Redis CPU',
-        detail: 'via 250ms batched quota lease sync.',
-      },
-    ],
-    metrics:
-      'Local check: < 0.2ms  |  Sync interval: 250ms  |  Binary size: 4.2MB',
-    tools: [
-      { label: 'Rust (Tokio & Atomics)', iconSlug: 'rust' },
-      { label: 'Redis (Async Lease Sync)', iconSlug: 'redis' },
-    ],
-    prevSlug: 'ledgerflow-api',
-    prevTitle: 'LedgerFlow API — Go · PostgreSQL',
-    nextSlug: 'logtailer',
-    nextTitle: 'LogTailer — Go · ClickHouse',
-  },
-  {
-    id: 'logtailer',
-    slug: 'logtailer',
-    title: 'LogTailer',
-    stack: 'Go · ClickHouse',
-    year: '2023',
-    category: 'Developer tool',
-    filterCategory: 'tools',
-    summary:
-      'Structured log collector and query CLI that batches JSON logs into ClickHouse for fast filtering during incident debugging.',
-    notesBody:
-      'Lightweight Go CLI and collector that tails structured JSON logs, batches them into ClickHouse, and lets you filter request traces directly from the terminal.',
-    notesMetrics:
-      'Stack: Go, ClickHouse  |  Batch flush: 500ms  |  Format: NDJSON',
-    image: logtailerImage,
-    imageAlt: 'LogTailer preview',
-    href: '/projects/logtailer',
-    role: 'Author',
-    license: 'Apache-2.0',
-    repoUrl: 'https://github.com',
-    overview:
-      'Grepping rotated JSON log files across multiple hosts slows down incident triage. LogTailer tails NDJSON streams, compresses batches in memory, and writes directly to ClickHouse for fast SQL filtering.',
-    architecture:
-      'Uses a ring-buffered Go collector with 500ms batch flushes and ZSTD compression. The companion CLI translates simple key-value flags into ClickHouse queries with sub-second response times.',
-    impacts: [
-      {
-        highlight: '< 300ms trace queries',
-        detail: 'across 100M+ compressed log lines.',
-      },
-      {
-        highlight: '78% storage reduction',
-        detail: 'with ZSTD columnar ClickHouse tables.',
-      },
-      {
-        highlight: '5× faster incident triage',
-        detail: 'for multi-host CLI trace filtering.',
-      },
-    ],
-    metrics:
-      'Batch flush: 500ms  |  Compression: ZSTD  |  Query latency: < 300ms',
-    tools: [
-      { label: 'Go (Ring Buffer & CLI)', iconSlug: 'go' },
-      { label: 'ClickHouse (Columnar Storage)', iconSlug: 'clickhouse' },
-    ],
-    prevSlug: 'edgelimit',
-    prevTitle: 'EdgeLimit — Rust · Redis',
-    nextSlug: 'vaultkey-proxy',
-    nextTitle: 'VaultKey Proxy — Rust · AWS KMS',
-  },
-  {
-    id: 'vaultkey',
-    slug: 'vaultkey-proxy',
-    title: 'VaultKey Proxy',
-    stack: 'Rust · AWS KMS · mTLS',
-    year: '2023',
-    category: 'Security sidecar',
-    filterCategory: 'infra',
-    summary:
-      'Envelope encryption sidecar that automates key rotation and caches data keys in locked memory pages.',
-    notesBody:
-      'mTLS sidecar in Rust that caches decrypted data-encryption keys in mlock()-protected memory with automatic 24-hour key rotation.',
-    notesMetrics:
-      'Stack: Rust, AWS KMS, mTLS  |  Decrypt latency: 0.4ms  |  Zero disk persistence',
-    image: vaultkeyImage,
-    imageAlt: 'VaultKey KMS Proxy preview',
-    href: '/projects/vaultkey-proxy',
-    role: 'Lead Engineer',
-    license: 'Internal / Apache-2.0',
-    repoUrl: 'https://github.com',
-    overview:
-      'Calling cloud KMS APIs on every payload encryption adds latency and cost at scale. VaultKey runs alongside services as an mTLS sidecar handling envelope encryption locally.',
-    architecture:
-      'Caches decrypted data-encryption keys in mlock()-protected memory with automatic 24-hour rotation and zero plaintext disk persistence.',
-    impacts: [
-      {
-        highlight: '84% lower KMS spend',
-        detail: 'via local mlock()-protected DEK caching.',
-      },
-      {
-        highlight: '0.4ms local decrypt latency',
-        detail: 'over mTLS sidecar sockets.',
-      },
-      {
-        highlight: 'Zero plaintext on disk',
-        detail: 'with automated 24-hour key rotation.',
-      },
-    ],
-    metrics:
-      'Decrypt latency: 0.4ms  |  KMS API cost reduction: 84%  |  Zero disk persistence',
-    tools: [
-      { label: 'Rust (mlock & mTLS)', iconSlug: 'rust' },
-      { label: 'Docker (Sidecar Image)', iconSlug: 'docker' },
-    ],
-    prevSlug: 'logtailer',
-    prevTitle: 'LogTailer — Go · ClickHouse',
-    nextSlug: 'schemadiff-cli',
-    nextTitle: 'SchemaDiff CLI — Go · PostgreSQL',
-  },
-  {
-    id: 'schemadiff',
-    slug: 'schemadiff-cli',
-    title: 'SchemaDiff CLI',
-    stack: 'Go · PostgreSQL',
-    year: '2022',
-    category: 'Open source',
-    filterCategory: 'tools',
-    summary:
-      'Migration linter that flags table-locking DDL statements in CI before PostgreSQL schema changes hit production.',
-    notesBody:
-      'Static SQL migration analyzer for PostgreSQL that catches full-table rewrites, missing concurrent index flags, and lock timeouts in CI.',
-    notesMetrics:
-      'Stack: Go, PostgreSQL  |  Rules: 18 lock checks  |  Output: JSON / GitHub Actions',
-    image: ledgerflowImage,
-    imageAlt: 'SchemaDiff CLI preview',
-    href: '/projects/schemadiff-cli',
-    role: 'Author',
-    license: 'MIT (Open source)',
-    repoUrl: 'https://github.com',
-    overview:
-      'Unchecked ALTER TABLE migrations can acquire AccessExclusiveLock and stall production queries. SchemaDiff parses SQL migration files in CI and catches unsafe operations early.',
-    architecture:
-      'Parses PostgreSQL AST nodes in Go and evaluates 18 lock-safety rules, outputting human-readable warnings or JSON annotations for GitHub Actions.',
-    impacts: [
-      {
-        highlight: 'Zero migration outages',
-        detail: 'across 120+ production deploys.',
-      },
-      {
-        highlight: '< 120ms CI check runtime',
-        detail: 'with inline PR diff annotations.',
-      },
-      {
-        highlight: '18 lock-safety rules',
-        detail: 'enforced automatically on DDL changes.',
-      },
-    ],
-    metrics:
-      'Rules: 18 lock checks  |  CI runtime: < 120ms  |  Output: JSON / SARIF',
-    tools: [
-      { label: 'Go (SQL AST Parser)', iconSlug: 'go' },
-      { label: 'PostgreSQL (DDL Linter)', iconSlug: 'postgresql' },
-    ],
-    prevSlug: 'vaultkey-proxy',
-    prevTitle: 'VaultKey Proxy — Rust · AWS KMS',
-    nextSlug: 'queuewatch',
-    nextTitle: 'QueueWatch — Go · Kafka · OpenTelemetry',
-  },
-  {
-    id: 'queuewatch',
-    slug: 'queuewatch',
-    title: 'QueueWatch',
-    stack: 'Go · Kafka · OpenTelemetry',
-    year: '2022',
-    category: 'Observability',
-    filterCategory: 'infra',
-    summary:
-      'Consumer-lag exporter and dead-letter replay utility for Kafka topic partitions with Prometheus metrics.',
-    notesBody:
-      'Kafka consumer lag monitor and dead-letter replay CLI exporting partition offsets to Prometheus and OpenTelemetry.',
-    notesMetrics:
-      'Stack: Go, Kafka, OpenTelemetry  |  Poll interval: 5s  |  License: Apache-2.0',
-    image: edgelimitImage,
-    imageAlt: 'QueueWatch preview',
-    href: '/projects/queuewatch',
-    role: 'Author',
-    license: 'Apache-2.0',
-    repoUrl: 'https://github.com',
-    overview:
-      'Monitoring consumer group lag across dozens of Kafka partitions and safely replaying dead-letter messages requires consistent tooling across teams.',
-    architecture:
-      'Polls Kafka broker offsets every 5 seconds, exports per-partition lag to Prometheus/OpenTelemetry, and provides an interactive CLI for filtered dead-letter replays.',
-    impacts: [
-      {
-        highlight: '5s lag detection',
-        detail: 'across 200+ Kafka partitions.',
-      },
-      {
-        highlight: '10× faster DLQ replays',
-        detail: 'with key-filtered CLI recovery.',
-      },
-      {
-        highlight: '6 services standardized',
-        detail: 'with zero custom instrumentation.',
-      },
-    ],
-    metrics:
-      'Poll interval: 5s  |  Metrics: Prometheus & OTel  |  Replay: Filtered by offset/key',
-    tools: [
-      { label: 'Go (Offset Poller & CLI)', iconSlug: 'go' },
-      { label: 'Apache Kafka (Partitions)', iconSlug: 'apachekafka' },
-      { label: 'OpenTelemetry (Metrics)', iconSlug: 'opentelemetry' },
-    ],
-    prevSlug: 'schemadiff-cli',
-    prevTitle: 'SchemaDiff CLI — Go · PostgreSQL',
-    nextSlug: 'ledgerflow-api',
-    nextTitle: 'LedgerFlow API — Go · PostgreSQL · Kafka',
+      'Conflict-Free Slot Booking  |  Player & Vendor Apps  |  Centralized Scheduling',
   },
 ] as const;
 
@@ -318,7 +83,6 @@ export const FEATURED_PROJECTS: readonly ProjectItem[] = ALL_PROJECTS.slice(
 export const PROJECT_DETAIL_CONTENT = {
   backLabel: 'Back to all projects',
   eyebrow: '>_ Case Study',
-  badge: 'Architecture & Benchmarks',
-  repoCtaLabel: 'View repository',
+  repoCtaLabel: 'View project',
   discussCtaLabel: 'Discuss this project',
 } as const;

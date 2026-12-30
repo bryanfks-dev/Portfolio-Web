@@ -23,7 +23,7 @@
     brand,
     links,
     activePath = '/',
-    contactHref = 'mailto:arjun@nair.systems',
+    contactHref = '/about#contact',
   }: Props = $props();
 
   const theme = getThemeContext();
