@@ -101,5 +101,7 @@ export const DETAILED_EXPERIENCE: readonly ExperienceItem[] = [
   },
 ] as const;
 
+export const INITIAL_VISIBLE_EXPERIENCE_COUNT = 3;
+
 export const RECENT_EXPERIENCE: readonly ExperienceItem[] =
-  DETAILED_EXPERIENCE.slice(0, 3);
+  DETAILED_EXPERIENCE.slice(0, INITIAL_VISIBLE_EXPERIENCE_COUNT);

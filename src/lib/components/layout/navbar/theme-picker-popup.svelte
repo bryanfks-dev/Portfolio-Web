@@ -37,7 +37,7 @@
         variant="outline"
         size="icon"
         aria-label="Select theme"
-        class="border-outline-variant/80 hover:bg-surface-container-lowest hover:text-primary ease-state-change -rotate-2 shadow-[2px_2px_0px_0px_rgba(var(--shadow-tint),0.12)] transition-all duration-150 hover:-translate-y-0.5 hover:rotate-0"
+        class="hover:bg-surface-container-lowest ease-state-change -rotate-2 transition-all duration-150 hover:rotate-0"
       >
         {#if selectedTheme === 'dark'}
           <HugeiconsIcon

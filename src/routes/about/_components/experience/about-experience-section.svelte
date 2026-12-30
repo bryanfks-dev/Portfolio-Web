@@ -1,10 +1,15 @@
 <script lang="ts">
-  import { File02Icon } from '@hugeicons/core-free-icons';
+  import {
+    ArrowDown01Icon,
+    ArrowUp01Icon,
+    File02Icon,
+  } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
+  import { INITIAL_VISIBLE_EXPERIENCE_COUNT } from '#lib/data/about';
   import type { ExperienceItem } from '#lib/types/about';
 
   import ExperienceCard from './experience-card.svelte';
@@ -15,6 +20,20 @@
   }
 
   let { subtitle, items }: Props = $props();
+
+  let isExpanded = $state(false);
+
+  const hasMore = $derived(items.length > INITIAL_VISIBLE_EXPERIENCE_COUNT);
+  const remainingCount = $derived(
+    Math.max(0, items.length - INITIAL_VISIBLE_EXPERIENCE_COUNT),
+  );
+  const visibleItems = $derived(
+    isExpanded ? items : items.slice(0, INITIAL_VISIBLE_EXPERIENCE_COUNT),
+  );
+
+  const toggleExpanded = (): void => {
+    isExpanded = !isExpanded;
+  };
 
   const handlePrintResume = (): void => {
     window.print();
@@ -55,10 +74,29 @@
   </div>
 
   <div class="flex flex-col gap-5">
-    {#each items as item, index (item.id)}
+    {#each visibleItems as item, index (item.id)}
       <div class="animate-card-enter" style:--stagger-index={index}>
         <ExperienceCard {item} {index} />
       </div>
     {/each}
   </div>
+
+  {#if hasMore}
+    <div class="mt-8 flex justify-center">
+      <Button
+        variant="secondary"
+        onclick={toggleExpanded}
+        aria-expanded={isExpanded}
+        class="ease-state-change -rotate-1 transition-all duration-150 hover:rotate-0"
+      >
+        {#if isExpanded}
+          <span>Show less</span>
+          <HugeiconsIcon icon={ArrowUp01Icon} size={16} class="shrink-0" />
+        {:else}
+          <span>See more ({remainingCount})</span>
+          <HugeiconsIcon icon={ArrowDown01Icon} size={16} class="shrink-0" />
+        {/if}
+      </Button>
+    </div>
+  {/if}
 </section>

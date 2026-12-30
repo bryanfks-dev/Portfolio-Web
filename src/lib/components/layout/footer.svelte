@@ -61,7 +61,7 @@
               href="mailto:{email}"
               variant="default"
               size="md"
-              class="border-on-surface/25 ease-state-change -rotate-1 gap-1.5 shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.22)] transition-all duration-150 hover:-translate-y-0.5 hover:rotate-0 active:translate-x-px active:translate-y-0.5 active:shadow-none"
+              class="ease-state-change -rotate-1 gap-1.5 shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.22)] transition-all duration-150 hover:rotate-0"
             >
               <HugeiconsIcon
                 icon={Mail01Icon}
