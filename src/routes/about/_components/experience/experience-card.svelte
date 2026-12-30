@@ -59,9 +59,13 @@
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Visit {item.company} website"
-              class="text-on-surface hover:text-primary ease-state-change focus-visible:outline-primary inline-flex items-center gap-1 rounded-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
+              class="group/link text-on-surface hover:text-primary ease-state-change focus-visible:outline-primary inline-flex items-center gap-1 rounded-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
-              <span>{item.company}</span>
+              <span
+                class="decoration-primary/70 decoration-dashed underline-offset-4 group-hover/link:underline"
+              >
+                {item.company}
+              </span>
               <HugeiconsIcon
                 icon={ArrowUpRight01Icon}
                 size={15}

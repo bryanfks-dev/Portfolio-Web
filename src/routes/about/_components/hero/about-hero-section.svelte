@@ -75,7 +75,7 @@
         <div class="flex flex-wrap items-center gap-3.5">
           <HighlightedText
             variant="marker"
-            class="text-mono-sm text-primary font-mono tracking-wider uppercase tabular-nums"
+            class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
           >
             &gt;_ About Me
           </HighlightedText>

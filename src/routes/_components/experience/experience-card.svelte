@@ -55,7 +55,9 @@
         {item.company}
       </p>
     </div>
-    <p class="font-body text-body-md text-on-surface-variant pt-0.5">
+    <p
+      class="font-body text-body-md text-on-surface-variant mt-0.5 line-clamp-5"
+    >
       {item.summary}
     </p>
   </Card.Content>

@@ -13,10 +13,10 @@ export const ABOUT_CONTENT = {
   philosophy:
     'I prefer straightforward, observable primitives—explicit state machines, well-indexed relational databases, and load-tested failure recovery—over unnecessary complexity.',
   experienceSubtitle:
-    'Eight years building production backend services across fintech and cloud observability.',
+    '2+ years building production systems, APIs, and infrastructure across healthcare, retail, and enterprise.',
   contactTitle: 'Get in touch',
   contactDescription:
-    'Looking for a Staff or Senior Backend Engineer, or need architecture advisory on a high-throughput system? Send a note directly or copy my email below.',
+    'Have a architectural or technical question, want to collaborate on a project, or just want to say hello? Send a note directly or copy my email below.',
 } as const;
 
 export const ABOUT_FACTS: readonly AboutFactItem[] = [
@@ -64,7 +64,7 @@ export const DETAILED_EXPERIENCE: readonly ExperienceItem[] = [
     logo: infologLogo,
     location: 'Indonesia',
     summary:
-      'Comming soon...',
+      'Coming soon...',
   },
   {
     id: 'shunda',
@@ -86,7 +86,7 @@ export const DETAILED_EXPERIENCE: readonly ExperienceItem[] = [
     logo: pharosLogo,
     location: 'Indonesia',
     summary:
-      'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
+      'Deployed an API gateway with a custom permission system, migrated secrets to Secret Management, automated job, and cut Docker image size by 60% and build time by 40%. Rewrote product import pipelines (60% faster changes), automated outlet product & stock syncs, and mentored 20+ developers.',
   },
   {
     id: 'pharos-1',
@@ -97,7 +97,7 @@ export const DETAILED_EXPERIENCE: readonly ExperienceItem[] = [
     logo: pharosLogo,
     location: 'Indonesia',
     summary:
-      'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
+      'Developed a website for MRI and clinic management, a teleconsultation chat widget, and a DICOM system for clinic USG usage tracking alongside DevOps and IT Support. Also set up error tracking, an SFTP server for secure stakeholder file exchange.',
   },
 ] as const;
 

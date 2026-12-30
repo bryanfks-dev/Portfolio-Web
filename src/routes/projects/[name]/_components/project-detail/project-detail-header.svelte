@@ -40,7 +40,7 @@
           <div class="flex flex-wrap items-center gap-3">
             <HighlightedText
               variant="marker"
-              class="text-mono-sm text-primary font-mono tracking-wider uppercase tabular-nums"
+              class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
             >
               &gt;_ Case Study
             </HighlightedText>

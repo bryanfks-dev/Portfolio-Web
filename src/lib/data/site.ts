@@ -14,7 +14,7 @@ export const SITE_PROFILE = {
   portrait: portraitImage,
   portraitAlt:
     'Portrait of Bryan Fernando, Software Engineer',
-  email: 'arjun@nair.systems',
+  email: 'bryfernandoks@gmail.com',
   copyright: '© 2026 Bryan Fernando. All rights reserved.',
   mobileCopyright: '© 2026 Bryan Fernando',
 } as const;
@@ -51,8 +51,8 @@ export const SOCIAL_LINKS: readonly SocialLinkItem[] = [
   },
   {
     id: 'email',
-    label: 'arjun@nair.systems',
-    href: 'mailto:arjun@nair.systems',
+    label: 'bryfernandoks@gmail.com',
+    href: 'mailto:bryfernandoks@gmail.com',
     mono: true,
   },
 ] as const;

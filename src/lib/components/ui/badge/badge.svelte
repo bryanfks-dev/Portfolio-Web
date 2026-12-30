@@ -4,7 +4,7 @@
   import { cn, tv, type VariantProps, type WithElementRef } from '#lib/utils';
 
   export const badgeVariants = tv({
-    base: 'inline-flex items-center gap-1.5 rounded-xs border-2 px-2.5 py-1 font-mono text-mono-sm uppercase tracking-wider tabular-nums',
+    base: 'inline-flex items-center gap-1.5 rounded-xs border-2 px-2.5 py-1 font-mono text-mono-sm tracking-wider tabular-nums',
     variants: {
       variant: {
         primary:

@@ -19,7 +19,7 @@
         <div class="mb-5">
           <HighlightedText
             variant="marker"
-            class="text-mono-sm text-primary font-mono tracking-wider uppercase tabular-nums"
+            class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
           >
             HTTP 404 · Lost in Transit
           </HighlightedText>
