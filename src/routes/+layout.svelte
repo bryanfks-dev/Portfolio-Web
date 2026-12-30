@@ -56,7 +56,9 @@
   >
     <BackgroundStationery />
     <div class="relative z-10 flex flex-1 flex-col">
-      {@render children()}
+      {#key activePath}
+        {@render children()}
+      {/key}
     </div>
   </main>
 

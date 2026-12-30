@@ -17,7 +17,8 @@
 
 <ReadingProgress />
 
-<ProjectDetailHeader {project} />
+<div class="animate-page-enter flex flex-1 flex-col">
+  <ProjectDetailHeader {project} />
 <ProjectDetailPreview image={project.image} imageAlt={project.imageAlt} />
 <ProjectDetailMetadata {project} />
 <ProjectDetailBody {project} />
@@ -27,3 +28,4 @@
   nextSlug={project.nextSlug}
   nextTitle={project.nextTitle}
 />
+</div>

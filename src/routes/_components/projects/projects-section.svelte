@@ -64,11 +64,13 @@
 
   <div class="grid grid-cols-1 items-stretch gap-8 pt-2 md:grid-cols-3">
     {#each projects as project, index (project.id)}
-      <ProjectCard
-        {project}
-        pinVariant={pinVariants[index % pinVariants.length]}
-        tiltIndex={index}
-      />
+      <div class="animate-card-enter h-full" style:--stagger-index={index}>
+        <ProjectCard
+          {project}
+          pinVariant={pinVariants[index % pinVariants.length]}
+          tiltIndex={index}
+        />
+      </div>
     {/each}
   </div>
 

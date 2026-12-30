@@ -106,11 +106,12 @@
         <!-- Core Technical Stack -->
         <div class="grid grid-cols-1 gap-4 pt-3 md:grid-cols-2 lg:grid-cols-3">
           {#each coreStack as group, index (group.id)}
-            <CoreStackCard
-              {group}
-              {index}
-              class="md:last:col-span-2 lg:last:col-span-1"
-            />
+            <div
+              class="animate-card-enter h-full md:last:col-span-2 lg:last:col-span-1"
+              style:--stagger-index={index}
+            >
+              <CoreStackCard {group} {index} />
+            </div>
           {/each}
         </div>
       </div>

@@ -46,7 +46,7 @@
 <ReadingProgress />
 
 <section
-  class="px-gutter-lg lg:px-page-margin lg:pt-section max-w-page mx-auto w-full pt-10 pb-12 md:pt-12 lg:pb-16"
+  class="animate-page-enter px-gutter-lg lg:px-page-margin lg:pt-section max-w-page mx-auto w-full pt-10 pb-12 md:pt-12 lg:pb-16"
 >
   <div class="mb-8 flex max-w-2xl flex-col gap-4 md:mb-10">
     <div class="flex flex-wrap items-center gap-3.5">
@@ -91,11 +91,13 @@
     class="grid grid-cols-1 items-stretch gap-6 pt-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
   >
     {#each filteredProjects as project, index (project.id)}
-      <ProjectCard
-        {project}
-        pinVariant={pinVariants[index % pinVariants.length]}
-        tiltIndex={index}
-      />
+      <div class="animate-card-enter h-full" style:--stagger-index={index}>
+        <ProjectCard
+          {project}
+          pinVariant={pinVariants[index % pinVariants.length]}
+          tiltIndex={index}
+        />
+      </div>
     {/each}
   </div>
 

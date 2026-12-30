@@ -14,8 +14,10 @@
   <meta name="robots" content="noindex,nofollow" />
 </svelte:head>
 
-{#if status === 404}
-  <NotFoundSection />
-{:else}
-  <ServerErrorSection {status} {message} />
-{/if}
+<div class="animate-page-enter flex flex-1 flex-col">
+  {#if status === 404}
+    <NotFoundSection />
+  {:else}
+    <ServerErrorSection {status} {message} />
+  {/if}
+</div>

@@ -22,7 +22,8 @@
 
 <ReadingProgress />
 
-<AboutHeroSection
+<div class="animate-page-enter flex flex-1 flex-col">
+  <AboutHeroSection
   portrait={SITE_PROFILE.portrait}
   portraitAlt={SITE_PROFILE.portraitAlt}
   title={ABOUT_CONTENT.title}
@@ -43,3 +44,4 @@
   email={SITE_PROFILE.email}
   {contactForm}
 />
+</div>

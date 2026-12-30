@@ -407,7 +407,42 @@
   transform: scale(1.14);
 }
 
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-page-enter {
+  animation: page-enter 420ms var(--ease-surface-enter) both;
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-enter {
+  animation: card-enter 400ms var(--ease-surface-enter) both;
+  animation-delay: calc(var(--stagger-index, 0) * 60ms);
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-card-enter {
+    animation: none;
+  }
   .hover-spotlight::before,
   .hover-spotlight::after {
     display: none;

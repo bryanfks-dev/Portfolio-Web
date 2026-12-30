@@ -56,7 +56,9 @@
 
   <div class="flex flex-col gap-5">
     {#each items as item, index (item.id)}
-      <ExperienceCard {item} {index} />
+      <div class="animate-card-enter" style:--stagger-index={index}>
+        <ExperienceCard {item} {index} />
+      </div>
     {/each}
   </div>
 </section>

@@ -48,7 +48,9 @@
 
     <div class="grid grid-cols-1 items-stretch gap-6 pt-2 md:grid-cols-3">
       {#each items as item, index (item.id)}
-        <ExperienceCard {item} {index} />
+        <div class="animate-card-enter h-full" style:--stagger-index={index}>
+          <ExperienceCard {item} {index} />
+        </div>
       {/each}
     </div>
   </div>

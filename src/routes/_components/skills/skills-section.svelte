@@ -69,7 +69,12 @@
 
     <div class="grid grid-cols-1 gap-6 pt-2 md:grid-cols-2 lg:grid-cols-3">
       {#each categories as category, categoryIndex (category.id)}
-        <SkillCard {category} index={categoryIndex} />
+        <div
+          class="animate-card-enter h-full"
+          style:--stagger-index={categoryIndex}
+        >
+          <SkillCard {category} index={categoryIndex} />
+        </div>
       {/each}
     </div>
   </div>

@@ -29,14 +29,16 @@
 >
   <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
     {#each metadataItems as item, index (item.label)}
-      <MetadataCard
-        label={item.label}
-        value={item.value}
-        accentValue={item.accentValue}
-        tabular={item.tabular}
-        tilt={index % 2 === 0 ? 'left' : 'right'}
-        pinVariant={pinVariants[index % pinVariants.length]}
-      />
+      <div class="animate-card-enter h-full" style:--stagger-index={index}>
+        <MetadataCard
+          label={item.label}
+          value={item.value}
+          accentValue={item.accentValue}
+          tabular={item.tabular}
+          tilt={index % 2 === 0 ? 'left' : 'right'}
+          pinVariant={pinVariants[index % pinVariants.length]}
+        />
+      </div>
     {/each}
   </div>
 </section>
