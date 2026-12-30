@@ -7,75 +7,75 @@
 >
   <!-- Hard cartoon offset shadow -->
   <path
-    d="M21.5 3.5L28.5 10.5L12 27L3 29L5 20L21.5 3.5Z"
+    d="M23.5 3.9L28.1 8.5L10.9 25.9L3 29L6.1 21.1L23.5 3.9Z"
     fill="#171614"
-    fill-opacity="0.35"
-    transform="translate(1.6 1.6)"
+    fill-opacity="0.33"
+    transform="translate(1.5 1.5)"
   />
 
-  <!-- Chunky pink eraser -->
+  <!-- Pink eraser -->
   <path
-    d="M21.8 3.6C23 2.4 24.9 2.4 26.1 3.6L28.4 5.9C29.6 7.1 29.6 9 28.4 10.2L26 12.6L19.4 6L21.8 3.6Z"
+    d="M23.5 3.9C24.6 2.8 26.4 2.8 27.5 3.9L28.1 4.5C29.2 5.6 29.2 7.4 28.1 8.5L25.9 10.9L21.1 6.1L23.5 3.9Z"
     fill="#ff8f85"
     stroke="#171614"
-    stroke-width="2"
+    stroke-width="1.7"
     stroke-linejoin="round"
   />
-  <!-- Cartoon shine pill -->
+  <!-- Shine pill -->
   <path
-    d="M22.8 5.2L24.8 4.6"
+    d="M24.4 5L26.2 4.4"
     stroke="#fcfcfa"
-    stroke-width="1.6"
+    stroke-width="1.4"
     stroke-linecap="round"
   />
 
   <!-- Metal ferrule -->
   <path
-    d="M19.4 6L26 12.6L23 15.6L16.4 9L19.4 6Z"
+    d="M21.1 6.1L25.9 10.9L22.9 13.9L18.1 9.1L21.1 6.1Z"
     fill="#d4d1c9"
     stroke="#171614"
-    stroke-width="2"
+    stroke-width="1.7"
     stroke-linejoin="round"
   />
 
-  <!-- Chunky yellow barrel -->
+  <!-- Yellow barrel -->
   <path
-    d="M16.4 9L23 15.6L12 26.6L5.4 20L16.4 9Z"
+    d="M18.1 9.1L22.9 13.9L10.9 25.9L6.1 21.1L18.1 9.1Z"
     fill="#f2ca50"
     stroke="#171614"
-    stroke-width="2"
+    stroke-width="1.7"
     stroke-linejoin="round"
   />
-  <!-- Cartoon shine stripe -->
+  <!-- Shine stripe -->
   <path
-    d="M16.8 11.6L9.4 19"
+    d="M18 11.5L9.5 20"
     stroke="#fcfcfa"
-    stroke-width="1.8"
+    stroke-width="1.5"
     stroke-linecap="round"
   />
   <!-- Bottom shade -->
   <path
-    d="M20.5 14.5L10.5 24.5"
+    d="M20.9 13.6L11.5 23"
     stroke="#cfa832"
-    stroke-width="2"
+    stroke-width="1.5"
     stroke-linecap="round"
   />
 
   <!-- Cedar wood cone -->
   <path
-    d="M5.4 20L12 26.6L3 29L5.4 20Z"
+    d="M6.1 21.1L10.9 25.9L3 29L6.1 21.1Z"
     fill="#efe2bd"
     stroke="#171614"
-    stroke-width="2"
+    stroke-width="1.7"
     stroke-linejoin="round"
   />
 
-  <!-- Chunky graphite tip -->
+  <!-- Graphite tip -->
   <path
-    d="M3 29L6.4 28.1L3.9 25.6L3 29Z"
+    d="M3 29L6.1 27.8L4.2 25.9L3 29Z"
     fill="#171614"
     stroke="#171614"
-    stroke-width="1.2"
+    stroke-width="1.1"
     stroke-linejoin="round"
   />
 </svg>

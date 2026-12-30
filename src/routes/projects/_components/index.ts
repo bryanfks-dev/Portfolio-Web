@@ -1,5 +1,4 @@
 import AllProjects from './all-projects.svelte';
-import ProjectsGridSection from './projects-grid-section.svelte';
-import ProjectsHeaderSection from './projects-header-section.svelte';
+import ProjectFilterTab from './project-filter-tab.svelte';
 
-export { AllProjects, ProjectsHeaderSection, ProjectsGridSection };
+export { AllProjects, ProjectFilterTab };
