@@ -93,7 +93,7 @@
           <span>Show less</span>
           <HugeiconsIcon icon={ArrowUp01Icon} size={16} class="shrink-0" />
         {:else}
-          <span>See more ({remainingCount})</span>
+          <span>Show more ({remainingCount})</span>
           <HugeiconsIcon icon={ArrowDown01Icon} size={16} class="shrink-0" />
         {/if}
       </Button>

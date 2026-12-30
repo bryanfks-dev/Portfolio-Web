@@ -64,18 +64,18 @@ export const DETAILED_EXPERIENCE: readonly ExperienceItem[] = [
     logo: infologLogo,
     location: 'Indonesia',
     summary:
-      'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
+      'Comming soon...',
   },
   {
     id: 'shunda',
     period: '2026',
     role: 'Software Engineer Freelance',
     company: 'Shunda Flavor Nusantara',
-    companyUrl: 'https://shundafood.id',
+    companyUrl: 'https://shundafood.id/en',
     logo: shundaLogo,
     location: 'Indonesia',
     summary:
-      'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
+      'Co-developed the codebase for a CMS-powered company profile website alongside a fellow developer and a UI/UX designer. Owned the end-to-end production deployment and infrastructure setup, including the reverse proxy configuration, website, database, and CMS hosting, and automated daily backups.',
   },
   {
     id: 'pharos-2',
