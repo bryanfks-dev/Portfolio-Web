@@ -73,7 +73,7 @@
   </div>
 
   <div
-    class="bg-surface-container-lowest/90 border-outline-variant/70 mb-8 flex w-full flex-wrap items-center gap-1.5 rounded-xs border border-dashed p-1.5 sm:inline-flex sm:w-auto sm:gap-2 sm:p-2 lg:mb-10"
+    class="bg-surface-container-lowest/90 border-outline-variant/70 dark:border-outline/25 mb-8 flex w-full flex-wrap items-center gap-1.5 rounded-xs border border-dashed p-1.5 sm:inline-flex sm:w-auto sm:gap-2 sm:p-2 lg:mb-10"
     role="tablist"
     aria-label="Filter projects by category"
   >

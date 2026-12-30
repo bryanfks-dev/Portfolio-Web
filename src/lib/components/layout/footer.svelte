@@ -30,7 +30,7 @@
     class="relative w-full filter-[drop-shadow(0_-2px_0_rgba(var(--shadow-tint),0.08))] dark:filter-[drop-shadow(0_-2px_0_rgba(var(--shadow-tint),0.12))]"
   >
     <div
-      class="bg-surface-container-lowest/95 dark:bg-surface-container-low/95 border-outline-variant/65 dark:border-outline-variant/60 relative w-full border-t-2 border-dashed"
+      class="bg-surface-container-lowest/95 dark:bg-surface-container-low/95 border-outline-variant/65 dark:border-outline/25 relative w-full border-t-2 border-dashed"
       style:clip-path="polygon(0 0, 100% 0, 100% calc(100% - 40px), calc(100% - 40px) 100%, 0 100%)"
     >
       <div
@@ -79,7 +79,7 @@
         </div>
 
         <div
-          class="border-outline-variant/65 flex flex-col items-start justify-between gap-3 border-t border-dashed pt-5 sm:flex-row sm:items-center"
+          class="border-outline-variant/65 dark:border-outline/25 flex flex-col items-start justify-between gap-3 border-t border-dashed pt-5 sm:flex-row sm:items-center"
         >
           <span class="text-mono-sm text-outline font-mono">
             {copyright}

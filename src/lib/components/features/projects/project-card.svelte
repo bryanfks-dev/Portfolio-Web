@@ -108,7 +108,7 @@
 
       {#if featuredWideOnTablet}
         <Card.Footer
-          class="border-outline-variant/70 hidden justify-between gap-4 border-t border-dashed pt-3 md:flex lg:hidden"
+          class="border-outline-variant/70 dark:border-outline/25 hidden justify-between gap-4 border-t border-dashed pt-3 md:flex lg:hidden"
         >
           <span
             class="bg-surface-container dark:bg-surface-container-high dark:border-outline-variant/70 text-mono-sm text-on-surface-variant rounded-full border border-transparent px-2.5 py-0.5 font-mono"
@@ -134,7 +134,7 @@
 
   <Card.Footer
     class={cn(
-      'border-outline-variant/70 justify-between gap-4 border-t border-dashed pt-3',
+      'border-outline-variant/70 dark:border-outline/25 justify-between gap-4 border-t border-dashed pt-3',
       featuredWideOnTablet && 'md:hidden lg:flex',
     )}
   >

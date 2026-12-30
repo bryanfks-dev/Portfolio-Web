@@ -10,22 +10,14 @@
   let { skill, isPreferred }: Props = $props();
 </script>
 
-<img
-  src={`https://cdn.simpleicons.org/${skill.iconSlug}/${isPreferred ? '574500' : '63605A'}`}
-  alt=""
-  width="16"
-  height="16"
+<skill.icon
   class={cn(
-    'size-4 shrink-0 dark:hidden',
+    'size-4 shrink-0',
+    isPreferred
+      ? 'text-primary'
+      : 'text-outline dark:text-on-surface-variant',
     !isPreferred && 'skill-icon-capable',
   )}
-/>
-<img
-  src={`https://cdn.simpleicons.org/${skill.iconSlug}/${isPreferred ? 'F2CA50' : 'B8B4AC'}`}
-  alt=""
-  width="16"
-  height="16"
-  class="hidden size-4 shrink-0 dark:block"
 />
 <span
   class={cn(

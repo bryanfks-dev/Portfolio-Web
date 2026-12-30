@@ -1,10 +1,12 @@
+import type { Component } from 'svelte';
+
 export type SkillProficiency = 'preferred' | 'capable';
 
 export interface SkillItem {
   readonly id: string;
   readonly name: string;
   readonly mobileName?: string;
-  readonly iconSlug: string;
+  readonly icon: Component<{ class?: string }>;
   readonly proficiency: SkillProficiency;
 }
 

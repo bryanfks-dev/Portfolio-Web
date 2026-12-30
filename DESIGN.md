@@ -5,11 +5,11 @@ description: 'Dual light and dark architectural design system built for a senior
 
 ## Overview
 
-Obsidian Gold Systems is a dual-theme (light and dark) architectural design system crafted for a backend software engineer's portfolio. Dark mode pairs deep midnight navy-obsidian surfaces (`#090D14`, never pure black) with luminous gold primary actions (`#F2CA50`) and warm champagne accents (`#DAC58D`). Light mode pairs warm stone surfaces (`#F8F7F4`) and crisp ivory cards (`#FCFCFA`) with deep bronze-gold primary actions (`#574500`) and warm charcoal ink (`#171614`).
+Obsidian Gold Systems is a dual-theme (light and dark) architectural design system crafted for a backend software engineer's portfolio. Dark mode pairs deep midnight navy-obsidian surfaces (`#070A10`, never pure black) with luminous gold primary actions (`#F2CA50`) and warm champagne accents (`#DAC58D`). Light mode pairs warm stone surfaces (`#F8F7F4`) and crisp ivory cards (`#FCFCFA`) with deep bronze-gold primary actions (`#574500`) and warm charcoal ink (`#171614`).
 
 ## Colors
 
-This system supports both light and dark modes (`darkMode: 'class'`). Dark mode anchors on `#090D14` with `#EAE1D4` ink and `#F2CA50` gold accents; light mode anchors on `#F8F7F4` with `#171614` ink and `#574500` deep gold-bronze accents.
+This system supports both light and dark modes (`[data-theme='dark']`). Dark mode anchors on `#070A10` with `#EAE1D4` ink and `#F2CA50` gold accents; light mode anchors on `#F8F7F4` with `#171614` ink and `#574500` deep gold-bronze accents.
 
 ```yaml
 colors:
@@ -175,7 +175,7 @@ typography:
 
 ## Layout & Spacing
 
-The portfolio uses a **Fixed-Max-Width Grid** (`1200px` container) with generous outer margins and an airy editorial cadence. An 8px base grid (with a 4px micro-step) governs all internal padding and section rhythm. Sections breathe with `64px`–`80px` vertical separation so each featured system architecture stands out without visual clutter. On mobile viewports, multi-column asymmetric grids collapse cleanly to a single column with `20px` horizontal padding.
+The portfolio uses a **Fixed-Max-Width Grid** (`80rem` / `1280px` container) with generous outer margins and an airy editorial cadence. An 8px base grid (with a 4px micro-step) governs all internal padding and section rhythm. Sections breathe with `64px`–`80px` vertical separation so each featured system architecture stands out without visual clutter. On mobile viewports, multi-column asymmetric grids collapse cleanly to a single column with `20px` horizontal padding.
 
 ```yaml
 spacing:
@@ -200,7 +200,7 @@ The shape language balances technical precision with tactile warmth. Interactive
 rounded:
   xs: 4px
   sm: 8px
-  DEFAULT: 10px
+  card: 10px
   md: 12px
   lg: 16px
   full: 9999px
@@ -219,6 +219,14 @@ motion:
   surface-enter:
     duration: 240ms
     delay: 0ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  page-enter:
+    duration: 420ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.2, 0, 0, 1)
+  card-enter:
+    duration: 400ms
+    stagger: 60ms
     timingFunction: cubic-bezier(0.2, 0, 0, 1)
 ```
 

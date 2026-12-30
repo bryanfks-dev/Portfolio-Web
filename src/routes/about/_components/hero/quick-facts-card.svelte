@@ -28,7 +28,7 @@
         class={cn(
           'flex items-center justify-between gap-2',
           fact.highlight &&
-            'pt-1 border-t border-dashed border-outline-variant/60',
+            'pt-1 border-t border-dashed border-outline-variant/60 dark:border-outline/25',
         )}
       >
         <span class="font-label text-label-sm text-outline">

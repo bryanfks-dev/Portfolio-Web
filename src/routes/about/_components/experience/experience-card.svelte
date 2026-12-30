@@ -84,7 +84,7 @@
     </div>
 
     <div
-      class="md:border-outline-variant/65 flex flex-col gap-2 md:col-span-8 md:border-l md:border-dashed md:pl-6"
+      class="md:border-outline-variant/65 md:dark:border-outline/25 flex flex-col gap-2 md:col-span-8 md:border-l md:border-dashed md:pl-6"
     >
       <p class="font-body text-body-md text-on-surface-variant text-pretty">
         {item.summary}

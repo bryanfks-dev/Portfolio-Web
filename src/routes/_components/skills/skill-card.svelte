@@ -42,7 +42,7 @@
     />
   {/snippet}
   <Card.Header
-    class="border-outline-variant/70 gap-0 border-b border-dashed pb-2.5"
+    class="border-outline-variant/70 dark:border-outline/25 gap-0 border-b border-dashed pb-2.5"
   >
     <Card.Title class="font-headline text-title-md text-primary">
       <h3>{category.title}</h3>

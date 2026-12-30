@@ -32,7 +32,7 @@
           of the Trade
         </h2>
         <p class="font-body text-body-md text-on-surface-variant mt-1">
-          Languages, storage engines, and infrastructure tools I work with
+          Languages, engines, and infrastructure tools I work with
           daily.
         </p>
       </div>

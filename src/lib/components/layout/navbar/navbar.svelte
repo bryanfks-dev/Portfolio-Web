@@ -35,7 +35,7 @@
 </script>
 
 <header
-  class="bg-surface-container/80 hero-motif border-outline-variant/65 dark:border-outline-variant/60 sticky top-0 z-30 border-b-2 border-dashed backdrop-blur-sm"
+  class="bg-surface-container/80 hero-motif border-outline-variant/65 dark:border-outline/25 sticky top-0 z-30 border-b-2 border-dashed backdrop-blur-sm"
 >
   <div
     class="px-gutter-lg lg:px-page-margin max-w-page mx-auto flex h-16 items-center justify-between gap-3 sm:gap-6 md:grid md:h-20 md:grid-cols-[1fr_auto_1fr]"

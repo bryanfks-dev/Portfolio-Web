@@ -37,7 +37,7 @@
   {/snippet}
 
   <Card.Header
-    class="border-outline-variant/65 gap-0.5 border-b border-dashed pb-2"
+    class="border-outline-variant/65 dark:border-outline/25 gap-0.5 border-b border-dashed pb-2"
   >
     <Card.Title
       class="font-headline text-title-md text-on-surface leading-tight"

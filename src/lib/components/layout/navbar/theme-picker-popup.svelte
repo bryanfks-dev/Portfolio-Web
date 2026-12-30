@@ -69,7 +69,7 @@
     />
 
     <div
-      class="border-outline-variant/65 flex items-center gap-2 border-b border-dashed px-1.5 pt-0.5 pb-2"
+      class="border-outline-variant/65 dark:border-outline/25 flex items-center gap-2 border-b border-dashed px-1.5 pt-0.5 pb-2"
     >
       <HighlightedText
         color="solid"
