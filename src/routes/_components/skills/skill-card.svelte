@@ -28,7 +28,7 @@
 
 <Card.Root
   class={cn(
-    'group h-full filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.16))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.24))] ease-surface-enter transition-all duration-240 hover:-translate-y-1 hover:rotate-0',
+    'group h-full ease-surface-enter transition-all duration-240 hover:-translate-y-1 hover:rotate-0',
     cardTilt,
   )}
   surfaceClass="gap-3.5 p-5 pt-6"

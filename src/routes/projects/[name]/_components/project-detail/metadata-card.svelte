@@ -24,7 +24,7 @@
 
 <Card.Root
   class={cn(
-    'group filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] ease-state-change transition-all duration-150 hover:-translate-y-1 hover:rotate-0',
+    'group ease-state-change transition-all duration-150 hover:-translate-y-1 hover:rotate-0',
     tilt === 'left' ? 'md:-rotate-1' : 'md:rotate-1',
   )}
   surfaceClass="gap-1.5 p-4 pt-5"

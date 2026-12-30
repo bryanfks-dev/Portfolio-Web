@@ -20,7 +20,7 @@
 
 <Card.Root
   class={cn(
-    'group h-full filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))] transition-all duration-150 ease-state-change hover:rotate-0 hover:-translate-y-1',
+    'group h-full transition-all duration-150 ease-state-change hover:rotate-0 hover:-translate-y-1',
     tiltClass,
     className,
   )}

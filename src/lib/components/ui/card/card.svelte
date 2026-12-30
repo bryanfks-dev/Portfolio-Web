@@ -25,6 +25,9 @@
     ...restProps
   }: Props = $props();
 
+  const baseShadowClasses =
+    'filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))] hover:filter-[drop-shadow(7px_7px_0px_rgba(var(--shadow-tint),0.30))] dark:hover:filter-[drop-shadow(7px_7px_0px_rgba(var(--shadow-tint),0.42))]';
+
   const clipPath = $derived(
     peel === 'sm'
       ? 'polygon(0 0, 100% 0, 100% calc(100% - 20px), calc(100% - 20px) 100%, 0 100%)'
@@ -39,6 +42,7 @@
     data-slot="card"
     class={cn(
       'rounded-card bg-surface-container-lowest dark:bg-surface-container-low text-on-surface flex flex-col',
+      baseShadowClasses,
       interactive && 'cursor-pointer',
       className,
     )}
@@ -54,6 +58,7 @@
     data-slot="card"
     class={cn(
       'relative flex flex-col',
+      baseShadowClasses,
       interactive && 'cursor-pointer',
       className,
     )}

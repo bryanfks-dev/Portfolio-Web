@@ -10,7 +10,7 @@
 </script>
 
 <Card.Root
-  class="ease-state-change filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.12))] transition-transform duration-150 hover:rotate-0 md:rotate-[-0.5deg] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))]"
+  class="ease-state-change transition-all duration-150 hover:rotate-0 md:rotate-[-0.5deg]"
   surfaceClass="border-primary/45 gap-2.5 border-dashed p-6 pt-7"
 >
   {#snippet accent()}

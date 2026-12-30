@@ -25,7 +25,7 @@
     {sideOffset}
     {align}
     class={cn(
-      'bg-surface-container-lowest text-on-surface border-on-surface/15 relative z-50 flex w-72 origin-(--bits-popover-content-transform-origin) flex-col gap-1.5 rounded-xs border-2 p-2 text-sm shadow-[3px_3px_0px_0px_rgba(var(--shadow-tint),0.16)] outline-hidden',
+      'bg-surface-container-lowest dark:bg-surface-container-low text-on-surface border-on-surface/15 relative z-50 flex w-72 origin-(--bits-popover-content-transform-origin) flex-col gap-1.5 rounded-xs border-2 p-2 text-sm shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.14)] outline-hidden hover:shadow-[7px_7px_0px_0px_rgba(var(--shadow-tint),0.30)] dark:shadow-[4px_4px_0px_0px_rgba(var(--shadow-tint),0.22)] dark:hover:shadow-[7px_7px_0px_0px_rgba(var(--shadow-tint),0.42)]',
       className,
     )}
     {...restProps}

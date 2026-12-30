@@ -17,7 +17,7 @@
 
 <Card.Root
   id="architecture-drawer"
-  class="mt-6 filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))]"
+  class="mt-6"
   surfaceClass="gap-4 p-6"
 >
   <Card.Header class="gap-1">

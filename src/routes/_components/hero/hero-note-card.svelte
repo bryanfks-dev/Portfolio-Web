@@ -25,7 +25,7 @@
 <Card.Root
   peel="sm"
   class={cn(
-    'w-full max-w-52 min-w-0 rotate-1 filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.20))]',
+    'w-full max-w-52 min-w-0 rotate-1',
     className,
   )}
   surfaceClass="gap-2 p-3.5 pt-4 pb-6"

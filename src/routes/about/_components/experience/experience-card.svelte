@@ -19,7 +19,7 @@
 <Card.Root
   as="article"
   class={cn(
-    'group filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.14))] dark:filter-[drop-shadow(4px_4px_0px_rgba(var(--shadow-tint),0.22))] transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1',
+    'group transition-all duration-240 ease-surface-enter hover:rotate-0 hover:-translate-y-1',
     index % 2 === 0 ? 'md:rotate-[-0.6deg]' : 'md:rotate-[0.6deg]',
   )}
   surfaceClass="p-6"

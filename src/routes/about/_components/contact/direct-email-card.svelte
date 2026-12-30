@@ -38,7 +38,7 @@
 </script>
 
 <Card.Root
-  class="ease-state-change filter-[drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.10))] transition-transform duration-150 hover:rotate-0 md:-rotate-1 dark:filter-[drop-shadow(3px_3px_0px_rgba(var(--shadow-tint),0.18))]"
+  class="ease-state-change transition-all duration-150 hover:rotate-0 md:-rotate-1"
   surfaceClass="border-primary/45 border-dashed p-4"
 >
   <Card.Content class="flex items-center justify-between gap-3">

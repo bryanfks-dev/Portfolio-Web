@@ -60,7 +60,7 @@
           <enhanced:img
             src={portrait}
             alt={portraitAlt}
-            class="border-outline-variant/80 ease-surface-enter relative aspect-4/5 w-full -rotate-1 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border-2 object-cover object-top shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.24)] transition-all duration-240 group-hover:rotate-0"
+            class="border-outline-variant/80 ease-surface-enter relative aspect-4/5 w-full -rotate-1 rounded-tl-3xl rounded-tr-lg rounded-br-3xl rounded-bl-lg border-2 object-cover object-top shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.24)] transition-all duration-240 group-hover:rotate-0 group-hover:shadow-[9px_9px_0px_0px_rgba(var(--shadow-tint),0.38)] dark:group-hover:shadow-[9px_9px_0px_0px_rgba(var(--shadow-tint),0.50)]"
           />
           <TapeAccent
             class="bg-on-primary-container/55 dark:bg-primary/30 ease-surface-enter -top-2.5 left-1/2 h-4 w-16 -translate-x-1/2 -rotate-2 backdrop-blur-[1px] transition-transform duration-240 group-hover:-translate-y-0.5 group-hover:rotate-0"

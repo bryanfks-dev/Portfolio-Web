@@ -4,6 +4,7 @@
   import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import { Badge } from '#lib/components/ui/badge';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import * as Tabs from '#lib/components/ui/tabs';
   import { ALL_PROJECTS, PROJECT_FILTERS } from '#lib/data/projects';
   import type { ProjectCategoryId, ProjectItem } from '#lib/types/projects';
 
@@ -32,10 +33,6 @@
     return ALL_PROJECTS.filter(
       (project) => project.filterCategory === categoryId,
     ).length;
-  };
-
-  const selectFilter = (categoryId: ProjectCategoryId): void => {
-    activeFilter = categoryId;
   };
 
   const closeProjectNotes = (): void => {
@@ -72,34 +69,37 @@
     </p>
   </div>
 
-  <div
-    class="bg-surface-container-lowest/90 border-outline-variant/70 dark:border-outline/25 mb-8 flex w-full flex-wrap items-center gap-1.5 rounded-xs border border-dashed p-1.5 sm:inline-flex sm:w-auto sm:gap-2 sm:p-2 lg:mb-10"
-    role="tablist"
-    aria-label="Filter projects by category"
-  >
-    {#each PROJECT_FILTERS as filter (filter.id)}
-      <ProjectFilterTab
-        label={filter.label}
-        count={getCategoryCount(filter.id)}
-        active={activeFilter === filter.id}
-        onclick={() => selectFilter(filter.id)}
-      />
-    {/each}
-  </div>
-
-  <div
-    class="grid grid-cols-1 items-stretch gap-6 pt-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
-  >
-    {#each filteredProjects as project, index (project.id)}
-      <div class="animate-card-enter h-full" style:--stagger-index={index}>
-        <ProjectCard
-          {project}
-          pinVariant={pinVariants[index % pinVariants.length]}
-          tiltIndex={index}
+  <Tabs.Root bind:value={activeFilter}>
+    <Tabs.List
+      aria-label="Filter projects by category"
+      class="ease-state-change mb-8 transition-all duration-150 lg:mb-10"
+    >
+      {#each PROJECT_FILTERS as filter (filter.id)}
+        <ProjectFilterTab
+          value={filter.id}
+          label={filter.label}
+          count={getCategoryCount(filter.id)}
+          active={activeFilter === filter.id}
         />
+      {/each}
+    </Tabs.List>
+
+    <Tabs.Content value={activeFilter}>
+      <div
+        class="grid grid-cols-1 items-stretch gap-6 pt-2 md:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+      >
+        {#each filteredProjects as project, index (project.id)}
+          <div class="animate-card-enter h-full" style:--stagger-index={index}>
+            <ProjectCard
+              {project}
+              pinVariant={pinVariants[index % pinVariants.length]}
+              tiltIndex={index}
+            />
+          </div>
+        {/each}
       </div>
-    {/each}
-  </div>
+    </Tabs.Content>
+  </Tabs.Root>
 
   {#if selectedProject}
     <ProjectNotesCard

@@ -16,7 +16,7 @@
 <Card.Root
   as="aside"
   class={cn(
-    'filter-[drop-shadow(5px_5px_0px_rgba(var(--shadow-tint),0.14))] dark:filter-[drop-shadow(5px_5px_0px_rgba(var(--shadow-tint),0.22))] ease-surface-enter transition-transform duration-240 hover:rotate-0 lg:rotate-1',
+    'ease-surface-enter transition-all duration-240 hover:rotate-0 lg:rotate-1',
     className,
   )}
   surfaceClass="gap-4 p-6 pt-7"

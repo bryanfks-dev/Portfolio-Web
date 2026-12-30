@@ -41,7 +41,7 @@
 </script>
 
 <Card.Root
-  class="ease-surface-enter filter-[drop-shadow(5px_5px_0px_rgba(var(--shadow-tint),0.15))] transition-transform duration-240 hover:rotate-0 md:rotate-[0.5deg] dark:filter-[drop-shadow(5px_5px_0px_rgba(var(--shadow-tint),0.24))]"
+  class="ease-surface-enter transition-all duration-240 hover:rotate-0 md:rotate-[0.5deg]"
   surfaceClass="p-6 pt-7"
 >
   {#snippet accent()}
