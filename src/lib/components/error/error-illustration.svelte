@@ -5,7 +5,8 @@
   import { cn } from '#lib/utils';
 
   interface Props {
-    src: Picture;
+    lightSrc: Picture;
+    darkSrc: Picture;
     alt: string;
     statusTag: string;
     variant?: 'primary' | 'error';
@@ -13,7 +14,8 @@
   }
 
   let {
-    src,
+    lightSrc,
+    darkSrc,
     alt,
     statusTag,
     variant = 'primary',
@@ -21,6 +23,12 @@
   }: Props = $props();
 
   const isError = $derived(variant === 'error');
+  const imageClass = $derived(
+    cn(
+      'border-on-surface/15 ease-surface-enter relative aspect-square w-full rounded-lg border-2 object-cover shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.22)] transition-transform duration-240 group-hover:rotate-0',
+      isError ? 'rotate-2' : '-rotate-2',
+    ),
+  );
 </script>
 
 <div class={cn('group relative mx-auto max-w-xs sm:max-w-sm', className)}>
@@ -34,12 +42,14 @@
     aria-hidden="true"
   ></div>
   <enhanced:img
-    {src}
+    src={lightSrc}
     {alt}
-    class={cn(
-      'border-on-surface/15 ease-surface-enter relative aspect-square w-full rounded-lg border-2 object-cover shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.22)] transition-transform duration-240 group-hover:rotate-0',
-      isError ? 'rotate-2' : '-rotate-2',
-    )}
+    class={cn(imageClass, 'dark:hidden')}
+  />
+  <enhanced:img
+    src={darkSrc}
+    {alt}
+    class={cn(imageClass, 'hidden dark:block')}
   />
   <TapeAccent
     class={cn(

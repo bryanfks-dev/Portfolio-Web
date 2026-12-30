@@ -46,12 +46,11 @@
       <h3>{item.role}</h3>
     </Card.Title>
     <div class="flex items-center gap-2">
-      <span
-        class="bg-primary/15 border-primary/35 text-primary inline-flex size-6 shrink-0 items-center justify-center rounded-xs border"
-        aria-hidden="true"
-      >
-        <item.logo class="size-3.5" />
-      </span>
+      <enhanced:img
+        src={item.logo}
+        alt="{item.company} logo"
+        class="size-6 object-contain"
+      />
       <p class="font-body text-label-lg text-primary">
         {item.company}
       </p>

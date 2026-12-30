@@ -14,6 +14,7 @@ import GoLogo from '#lib/components/icons/go-logo.svelte';
 import HelmLogo from '#lib/components/icons/helm-logo.svelte';
 import JenkinsLogo from '#lib/components/icons/jenkins-logo.svelte';
 import KafkaLogo from '#lib/components/icons/kafka-logo.svelte';
+import KomodoLogo from '#lib/components/icons/komodo-logo.svelte';
 import KubernetesLogo from '#lib/components/icons/kubernetes-logo.svelte';
 import LaravelLogo from '#lib/components/icons/laravel-logo.svelte';
 import LinuxLogo from '#lib/components/icons/linux-logo.svelte';
@@ -23,6 +24,7 @@ import NextjsLogo from '#lib/components/icons/nextjs-logo.svelte';
 import NginxLogo from '#lib/components/icons/nginx-logo.svelte';
 import OpenapiLogo from '#lib/components/icons/openapi-logo.svelte';
 import PostgresqlLogo from '#lib/components/icons/postgresql-logo.svelte';
+import ProxmoxLogo from '#lib/components/icons/proxmox-logo.svelte';
 import PythonLogo from '#lib/components/icons/python-logo.svelte';
 import RedisLogo from '#lib/components/icons/redis-logo.svelte';
 import SentryLogo from '#lib/components/icons/sentry-logo.svelte';
@@ -30,6 +32,7 @@ import SocketioLogo from '#lib/components/icons/socketio-logo.svelte';
 import SpringbootLogo from '#lib/components/icons/springboot-logo.svelte';
 import SqliteLogo from '#lib/components/icons/sqlite-logo.svelte';
 import SveltekitLogo from '#lib/components/icons/sveltekit-logo.svelte';
+import TailscaleLogo from '#lib/components/icons/tailscale-logo.svelte';
 import TailwindcssLogo from '#lib/components/icons/tailwindcss-logo.svelte';
 import TypescriptLogo from '#lib/components/icons/typescript-logo.svelte';
 import VaultLogo from '#lib/components/icons/vault-logo.svelte';
@@ -149,19 +152,13 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
   },
   {
     id: 'apis',
-    title: 'APIs, Proxies & Messaging',
+    title: 'APIs & Messaging',
     skills: [
       {
         id: 'openapi',
         name: 'OpenAPI / REST',
         mobileName: 'OpenAPI',
         icon: OpenapiLogo,
-        proficiency: 'preferred',
-      },
-      {
-        id: 'nginx',
-        name: 'Nginx',
-        icon: NginxLogo,
         proficiency: 'preferred',
       },
       {
@@ -181,7 +178,7 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
   },
   {
     id: 'cloud',
-    title: 'Cloud & Observability',
+    title: 'Cloud, Infra & Observability',
     skills: [
       {
         id: 'kubernetes',
@@ -211,6 +208,30 @@ export const SKILL_CATEGORIES: readonly SkillCategory[] = [
         id: 'vault',
         name: 'Vault',
         icon: VaultLogo,
+        proficiency: 'capable',
+      },
+      {
+        id: 'proxmox',
+        name: 'Proxmox',
+        icon: ProxmoxLogo,
+        proficiency: 'capable',
+      },
+      {
+        id: 'nginx',
+        name: 'Nginx',
+        icon: NginxLogo,
+        proficiency: 'preferred',
+      },
+      {
+        id: 'tailscale',
+        name: 'Tailscale',
+        icon: TailscaleLogo,
+        proficiency: 'capable',
+      },
+      {
+        id: 'komodo',
+        name: 'Komodo',
+        icon: KomodoLogo,
         proficiency: 'capable',
       },
     ],

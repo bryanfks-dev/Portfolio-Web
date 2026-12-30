@@ -1,11 +1,11 @@
-import type { Component } from 'svelte';
+import type { Picture } from 'vite-imagetools';
 
 export interface ExperienceItem {
   readonly id: string;
   readonly period: string;
   readonly role: string;
   readonly company: string;
-  readonly logo: Component<{ class?: string }>;
+  readonly logo: Picture;
   readonly location: string;
   readonly companyUrl?: string;
   readonly summary: string;

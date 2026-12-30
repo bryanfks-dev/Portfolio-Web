@@ -2,7 +2,8 @@
   import { ArrowLeft02Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import error404Image from '#lib/assets/error-404-light.jpg?enhanced';
+  import error404DarkImage from '#lib/assets/errors/error-404-dark.jpg?enhanced';
+  import error404LightImage from '#lib/assets/errors/error-404-light.jpg?enhanced';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
 
@@ -61,7 +62,8 @@
 
       <div class="lg:col-span-5">
         <ErrorIllustration
-          src={error404Image}
+          lightSrc={error404LightImage}
+          darkSrc={error404DarkImage}
           alt="Playful illustration of a retro terminal mascot holding a map with a question mark"
           statusTag="route: /dev/null"
         />

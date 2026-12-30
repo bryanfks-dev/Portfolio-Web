@@ -1,6 +1,6 @@
-import CloudscaleLogo from '#lib/components/icons/cloudscale-logo.svelte';
-import FincoreLogo from '#lib/components/icons/fincore-logo.svelte';
-import PayrailLogo from '#lib/components/icons/payrail-logo.svelte';
+import pharosLogo from '#lib/assets/companies/pharos-logo.svg?enhanced';
+import shundaLogo from '#lib/assets/companies/shunda-logo.png?enhanced';
+import infologLogo from '#lib/assets/companies/infolog-logo.png?enhanced';
 import type {
   AboutFactItem,
   AboutStackItem,
@@ -27,6 +27,11 @@ export const ABOUT_FACTS: readonly AboutFactItem[] = [
     value: '2+ years',
     tabular: true,
   },
+  {
+    id: 'happy-clients',
+    label: 'Happy clients',
+    value: '2 clients',
+  },
   // {
   //   id: 'availability',
   //   label: 'Availability',
@@ -36,49 +41,61 @@ export const ABOUT_FACTS: readonly AboutFactItem[] = [
 ] as const;
 
 export const ABOUT_CORE_STACK: readonly AboutStackItem[] = [
-  { id: 'languages', title: 'Languages', items: 'Go · Rust · SQL · Python' },
+  { id: 'languages', title: 'Languages', items: 'Go · TS · Python · SQL' },
   {
     id: 'data',
     title: 'Data & Messaging',
-    items: 'PostgreSQL · Kafka · ClickHouse · Redis',
+    items: 'PostgreSQL · Redis',
   },
   {
     id: 'infra',
     title: 'Infrastructure',
-    items: 'Kubernetes · gRPC · Terraform · OpenTelemetry',
+    items: 'Kubernetes',
   },
 ] as const;
 
 export const DETAILED_EXPERIENCE: readonly ExperienceItem[] = [
   {
-    id: 'payrail',
-    period: '2023 – Present',
-    role: 'Senior Backend Engineer',
-    company: 'Payrail Financial',
-    logo: PayrailLogo,
-    location: 'Seattle',
-    companyUrl: 'https://payrail.io',
+    id: 'infolog',
+    period: '2027 – Present',
+    role: 'Support Software Engineer',
+    company: 'Infolog',
+    companyUrl: 'https://www.infolog.com.vn',
+    logo: infologLogo,
+    location: 'Indonesia',
     summary:
-      'Architected the sharded double-entry ledger handling 42,000 events/sec in Go and PostgreSQL. Reduced settlement p99 latency from 140ms to 22ms and eliminated cross-region reconciliation drift.',
+      'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
   },
   {
-    id: 'cloudscale',
-    period: '2020 – 2023',
-    role: 'Systems Engineer',
-    company: 'Cloudscale Telemetry',
-    logo: CloudscaleLogo,
-    location: 'Remote',
-    companyUrl: 'https://cloudscale.dev',
+    id: 'shunda',
+    period: '2026',
+    role: 'Software Engineer Freelance',
+    company: 'Shunda Flavor Nusantara',
+    companyUrl: 'https://shundafood.id',
+    logo: shundaLogo,
+    location: 'Indonesia',
     summary:
-      'Built the OpenTelemetry trace ingestion pipeline in Go and ClickHouse (1.2B spans/day), cutting storage costs by 61%. Authored the Rust edge rate limiter deployed across 18 POPs.',
+      'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
   },
   {
-    id: 'fincore',
-    period: '2018 – 2020',
-    role: 'Backend Engineer',
-    company: 'FinCore Systems',
-    logo: FincoreLogo,
-    location: 'San Francisco',
+    id: 'pharos-2',
+    period: '2026 – 2027',
+    role: 'Software Engineer',
+    company: 'Pharos Indonesia',
+    companyUrl: 'https://www.pharos.co.id',
+    logo: pharosLogo,
+    location: 'Indonesia',
+    summary:
+      'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
+  },
+  {
+    id: 'pharos-1',
+    period: '2025 – 2026',
+    role: 'Software Engineer Intern',
+    company: 'Pharos Indonesia',
+    companyUrl: 'https://www.pharos.co.id',
+    logo: pharosLogo,
+    location: 'Indonesia',
     summary:
       'Developed idempotent webhook delivery workers with exponential backoff and dead-letter replay tooling in Go and Redis, supporting 300+ enterprise banking integrations.',
   },

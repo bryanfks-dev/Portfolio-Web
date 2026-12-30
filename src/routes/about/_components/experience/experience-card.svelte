@@ -32,16 +32,12 @@
 
   <Card.Content class="grid grid-cols-1 items-center gap-5 md:grid-cols-12">
     <div class="flex items-start gap-7 md:col-span-4">
-      <div
-        class={cn(
-          'bg-surface-container border border-on-surface/10 mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-sm transition-transform duration-150 ease-state-change group-hover:rotate-0',
-          index % 2 === 0 ? '-rotate-3' : 'rotate-3',
-        )}
-        aria-hidden="true"
+      <enhanced:img
+        src={item.logo}
+        alt="{item.company} logo"
+        class="size-10 object-contain"
         title={item.company}
-      >
-        <item.logo />
-      </div>
+      />
 
       <div class="flex min-w-0 flex-col gap-1.5">
         <HighlightedText

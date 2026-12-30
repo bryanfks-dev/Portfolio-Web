@@ -2,7 +2,8 @@
   import { RefreshIcon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import error500Image from '#lib/assets/error-500-light.jpg?enhanced';
+  import error500DarkImage from '#lib/assets/errors/error-500-dark.jpg?enhanced';
+  import error500LightImage from '#lib/assets/errors/error-500-light.jpg?enhanced';
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
@@ -72,7 +73,8 @@
 
       <div class="lg:col-span-5">
         <ErrorIllustration
-          src={error500Image}
+          lightSrc={error500LightImage}
+          darkSrc={error500DarkImage}
           alt="Playful illustration of a dizzy retro server mascot with a bandage and comic sparks"
           statusTag="status: needs coffee"
           variant="error"

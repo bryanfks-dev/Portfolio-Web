@@ -41,14 +41,9 @@
         >
           <div class="flex items-center gap-3.5">
             <TerminalBadge size="md" />
-            <div class="flex flex-col gap-1">
-              <span class="font-headline text-title-md text-on-surface">
-                {name} · {role}
-              </span>
-              <span class="text-mono-sm text-on-surface-variant font-mono">
-                {location} · Built with Go, Rust &amp; care
-              </span>
-            </div>
+            <span class="font-headline text-title-md text-on-surface">
+              {name} · {role}
+            </span>
           </div>
 
           <div class="flex flex-wrap items-center gap-5">
