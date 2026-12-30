@@ -1,46 +1,30 @@
 <script lang="ts">
   import type { Picture } from 'vite-imagetools';
 
-  import { Badge } from '#lib/components/ui/badge';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
-  import type { AboutFactItem, AboutStackItem } from '#lib/types/about';
+  import type { AboutFactItem, AboutHighlightItem } from '#lib/types/about';
 
-  import CoreStackCard from './core-stack-card.svelte';
+  import HighlightCard from './highlight-card.svelte';
   import QuickFactsCard from './quick-facts-card.svelte';
 
   interface Props {
     portrait: Picture;
     portraitAlt: string;
-    title: string;
     lead: string;
     philosophy: string;
     facts: readonly AboutFactItem[];
-    coreStack: readonly AboutStackItem[];
+    highlights: readonly AboutHighlightItem[];
   }
 
   let {
     portrait,
     portraitAlt,
-    title,
     lead,
     philosophy,
     facts,
-    coreStack,
+    highlights,
   }: Props = $props();
-
-  const titleParts = $derived.by(() => {
-    const marker = 'work & background';
-    const index = title.indexOf(marker);
-    if (index === -1) {
-      return { before: title, underlined: '', after: '' };
-    }
-    return {
-      before: title.slice(0, index),
-      underlined: marker,
-      after: title.slice(index + marker.length),
-    };
-  });
 </script>
 
 <section class="border-outline-variant/40 border-b">
@@ -70,26 +54,19 @@
         <QuickFactsCard {facts} />
       </div>
 
-      <!-- Right Column: Bio + Core Stack -->
+      <!-- Right Column: Bio + Highlights -->
       <div class="gap-gutter-lg flex flex-col sm:col-span-7 lg:col-span-8">
-        <div class="flex flex-wrap items-center gap-3.5">
-          <HighlightedText
-            variant="marker"
-            class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
-          >
-            &gt;_ About Me
-          </HighlightedText>
-          <Badge variant="dashed" tilt="none">
-            Seattle · Systems &amp; Backend
-          </Badge>
-        </div>
+        <HighlightedText
+          variant="marker"
+          class="text-mono-sm text-primary self-start font-mono tracking-wider tabular-nums"
+        >
+          &gt;_ About Me
+        </HighlightedText>
 
         <h1
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance"
         >
-          {titleParts.before}{#if titleParts.underlined}
-            <HighlightedText size="lg">{titleParts.underlined}</HighlightedText>
-          {/if}{titleParts.after}
+          About my <HighlightedText size="lg">work &amp; background</HighlightedText>.
         </h1>
 
         <div class="flex max-w-prose flex-col gap-4">
@@ -103,14 +80,14 @@
           </p>
         </div>
 
-        <!-- Core Technical Stack -->
+        <!-- Personal Highlights -->
         <div class="grid grid-cols-1 gap-4 pt-3 md:grid-cols-2 lg:grid-cols-3">
-          {#each coreStack as group, index (group.id)}
+          {#each highlights as highlight, index (highlight.id)}
             <div
               class="animate-card-enter h-full md:last:col-span-2 lg:last:col-span-1"
               style:--stagger-index={index}
             >
-              <CoreStackCard {group} {index} />
+              <HighlightCard item={highlight} {index} />
             </div>
           {/each}
         </div>

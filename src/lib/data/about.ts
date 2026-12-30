@@ -1,30 +1,16 @@
+import infologLogo from '#lib/assets/companies/infolog-logo.png?enhanced';
 import pharosLogo from '#lib/assets/companies/pharos-logo.svg?enhanced';
 import shundaLogo from '#lib/assets/companies/shunda-logo.png?enhanced';
-import infologLogo from '#lib/assets/companies/infolog-logo.png?enhanced';
 import type {
   AboutFactItem,
-  AboutStackItem,
+  AboutHighlightItem,
   ExperienceItem,
 } from '#lib/types/about';
 
-export const ABOUT_CONTENT = {
-  title: 'About my work & background.',
-  lead: 'I build backend services that stay fast and predictable under load—from idempotent payment ledgers and event pipelines to storage engines that recover cleanly when networks partition.',
+export const ABOUT_BIO = {
+  lead: 'I build backend services, internal platforms, and production infrastructure—from API gateways, data pipelines, and automated syncs to full-stack web apps and self-hosted deployments.',
   philosophy:
-    'I prefer straightforward, observable primitives—explicit state machines, well-indexed relational databases, and load-tested failure recovery—over unnecessary complexity.',
-  experienceTitleHighlight: 'Experience',
-  experienceTitleSuffix: '& Resume',
-  experienceSubtitle:
-    '2+ years building production systems, APIs, and infrastructure across healthcare, retail, and enterprise.',
-  printableResumeLabel: 'View printable resume',
-  seeMoreLabel: 'Show more',
-  showLessLabel: 'Show less',
-  contactTitle: 'Get in touch',
-  contactDescription:
-    'Have a architectural or technical question, want to collaborate on a project, or just want to say hello? Send a note directly or copy my email below.',
-  directEmailLabel: 'Direct email',
-  copyEmailLabel: 'Copy email address',
-  copiedEmailLabel: 'Copied email address',
+    'I prefer practical, observable systems—clean APIs, reproducible deployments, and straightforward architecture that teams can actually maintain—over unnecessary complexity.',
 } as const;
 
 export const ABOUT_FACTS: readonly AboutFactItem[] = [
@@ -48,17 +34,21 @@ export const ABOUT_FACTS: readonly AboutFactItem[] = [
   // },
 ] as const;
 
-export const ABOUT_CORE_STACK: readonly AboutStackItem[] = [
-  { id: 'languages', title: 'Languages', items: 'Go · TS · Python · SQL' },
+export const ABOUT_HIGHLIGHTS: readonly AboutHighlightItem[] = [
   {
-    id: 'data',
-    title: 'Data & Messaging',
-    items: 'PostgreSQL · Redis',
+    id: 'exploring',
+    title: 'Currently Exploring',
+    items: 'Distributed systems · Automation · Software Architecture',
   },
   {
-    id: 'infra',
-    title: 'Infrastructure',
-    items: 'Kubernetes',
+    id: 'setup',
+    title: 'Workspace & Setup',
+    items: 'Linux · Terminal · Home-Lab',
+  },
+  {
+    id: 'off-clock',
+    title: 'Off the Clock',
+    items: 'Playing guitar · Side projects · Praising the Lord',
   },
 ] as const;
 
@@ -71,8 +61,7 @@ export const DETAILED_EXPERIENCE: readonly ExperienceItem[] = [
     companyUrl: 'https://www.infolog.com.vn',
     logo: infologLogo,
     location: 'Indonesia',
-    summary:
-      'Coming soon...',
+    summary: 'Coming soon...',
   },
   {
     id: 'shunda',

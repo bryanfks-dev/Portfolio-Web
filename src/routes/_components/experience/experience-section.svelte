@@ -4,7 +4,6 @@
 
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import { WORK_CONTENT } from '#lib/data/work';
   import type { ExperienceItem } from '#lib/types/about';
 
   import ExperienceCard from './experience-card.svelte';
@@ -24,10 +23,8 @@
       <h2
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
-        {WORK_CONTENT.experience.titlePrefix}
-        <HighlightedText>
-          {WORK_CONTENT.experience.titleHighlight}
-        </HighlightedText>
+        Where I've
+        <HighlightedText>Been</HighlightedText>
         <SketchMark variant="question" class="-mt-1 ml-0.5 align-middle" />
       </h2>
 
@@ -40,7 +37,7 @@
           size={16}
           class="ease-state-change shrink-0 transition-transform duration-150 group-hover:-rotate-12"
         />
-        <span>{WORK_CONTENT.experience.ctaLabel}</span>
+        <span>View full resume &amp; bio</span>
         <HugeiconsIcon
           icon={ArrowRight02Icon}
           size={16}

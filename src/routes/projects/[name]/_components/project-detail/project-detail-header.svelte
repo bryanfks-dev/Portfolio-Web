@@ -2,7 +2,6 @@
   import { ArrowLeft02Icon, SourceCodeIcon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
-  import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { PROJECT_DETAIL_CONTENT } from '#lib/data/projects';
@@ -38,17 +37,12 @@
         class="gap-gutter-lg flex flex-col justify-between lg:flex-row lg:items-end"
       >
         <div class="flex max-w-2xl flex-col gap-3.5">
-          <div class="flex flex-wrap items-center gap-3">
-            <HighlightedText
-              variant="marker"
-              class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
-            >
-              {PROJECT_DETAIL_CONTENT.eyebrow}
-            </HighlightedText>
-            <Badge variant="dashed" tilt="none">
-              {PROJECT_DETAIL_CONTENT.badge}
-            </Badge>
-          </div>
+          <HighlightedText
+            variant="marker"
+            class="text-mono-sm text-primary self-start font-mono tracking-wider tabular-nums"
+          >
+            {PROJECT_DETAIL_CONTENT.eyebrow}
+          </HighlightedText>
           <h1
             class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface"
           >

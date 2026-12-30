@@ -1,6 +1,6 @@
 export type {
   AboutFactItem,
-  AboutStackItem,
+  AboutHighlightItem,
   ExperienceItem,
 } from './about';
 export type {

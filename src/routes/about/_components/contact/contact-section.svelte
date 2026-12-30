@@ -7,27 +7,11 @@
   import DirectEmailCard from './direct-email-card.svelte';
 
   interface Props {
-    title: string;
-    description: string;
     email: string;
     contactForm: ContactSuperForm;
   }
 
-  let { title, description, email, contactForm }: Props = $props();
-
-  const titleParts = $derived.by(() => {
-    const marker = 'touch';
-    const index = title.indexOf(marker);
-    if (index === -1) {
-      return { before: title, underlined: '', after: '' };
-    }
-
-    return {
-      before: title.slice(0, index),
-      underlined: marker,
-      after: title.slice(index + marker.length),
-    };
-  });
+  let { email, contactForm }: Props = $props();
 </script>
 
 <section
@@ -39,17 +23,15 @@
       <h2
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
-        {titleParts.before}{#if titleParts.underlined}
-          <HighlightedText variant="squiggle">
-            {titleParts.underlined}
-          </HighlightedText>
-        {/if}{titleParts.after}<SketchMark
+        Get in <HighlightedText variant="squiggle">touch</HighlightedText><SketchMark
           variant="exclamation"
           class="ml-1 -translate-y-0.5"
         />
       </h2>
       <p class="font-body text-body-md text-on-surface-variant text-pretty">
-        {description}
+        Have an architectural or technical question, want to collaborate on a
+        project, or just want to say hello? Send a note directly or copy my
+        email below.
       </p>
 
       <DirectEmailCard {email} />

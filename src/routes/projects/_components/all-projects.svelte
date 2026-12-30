@@ -2,14 +2,9 @@
   import ProjectCard from '#lib/components/features/projects/project-card.svelte';
   import ProjectNotesCard from '#lib/components/features/projects/project-notes-card.svelte';
   import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
-  import { Badge } from '#lib/components/ui/badge';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import * as Tabs from '#lib/components/ui/tabs';
-  import {
-    ALL_PROJECTS,
-    PROJECT_FILTERS,
-    PROJECTS_PAGE_CONTENT,
-  } from '#lib/data/projects';
+  import { ALL_PROJECTS, PROJECT_FILTERS } from '#lib/data/projects';
   import type { ProjectCategoryId, ProjectItem } from '#lib/types/projects';
 
   import ProjectFilterTab from './project-filter-tab.svelte';
@@ -50,27 +45,23 @@
   class="animate-page-enter px-gutter-lg lg:px-page-margin lg:pt-section max-w-page mx-auto w-full pt-10 pb-12 md:pt-12 lg:pb-16"
 >
   <div class="mb-8 flex max-w-2xl flex-col gap-4 md:mb-10">
-    <div class="flex flex-wrap items-center gap-3.5">
-      <HighlightedText
-        variant="marker"
-        class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
-      >
-        {PROJECTS_PAGE_CONTENT.eyebrow}
-      </HighlightedText>
-      <Badge variant="dashed" tilt="none">{PROJECTS_PAGE_CONTENT.badge}</Badge>
-    </div>
+    <HighlightedText
+      variant="marker"
+      class="text-mono-sm text-primary self-start font-mono tracking-wider tabular-nums"
+    >
+      &gt;_ Ship Log
+    </HighlightedText>
     <h1
       class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface"
     >
-      {PROJECTS_PAGE_CONTENT.titlePrefix}
-      <HighlightedText variant="squiggle" size="lg">
-        {PROJECTS_PAGE_CONTENT.titleHighlight}
-      </HighlightedText>
+      All
+      <HighlightedText variant="squiggle" size="lg">Projects</HighlightedText>
     </h1>
     <p
       class="font-body text-body-md md:text-body-lg text-on-surface-variant text-pretty"
     >
-      {PROJECTS_PAGE_CONTENT.subtitle}
+      Systems, developer tools, infrastructure setups, and client projects I've
+      built and taken to production.
     </p>
   </div>
 

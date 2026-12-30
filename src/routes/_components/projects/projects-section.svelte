@@ -7,7 +7,6 @@
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import { WORK_CONTENT } from '#lib/data/work';
   import type { ProjectItem } from '#lib/types/projects';
 
   interface Props {
@@ -36,10 +35,8 @@
       <h2
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
-        {WORK_CONTENT.projects.titlePrefix}
-        <HighlightedText variant="squiggle">
-          {WORK_CONTENT.projects.titleHighlight}
-        </HighlightedText><SketchMark
+        Things I've
+        <HighlightedText variant="squiggle">Shipped</HighlightedText><SketchMark
           variant="exclamation"
           class="ml-1 -translate-y-0.5"
         />
@@ -47,7 +44,8 @@
       <p
         class="font-body text-body-md text-on-surface-variant max-w-md text-balance lg:max-w-xl"
       >
-        {WORK_CONTENT.projects.subtitle}
+        A few systems, tools, and client projects I've built and taken to
+        production.
       </p>
     </div>
 
@@ -56,7 +54,7 @@
       variant="secondary"
       class="ease-state-change shrink-0 rotate-1 self-start transition-all duration-150 hover:rotate-0 md:self-auto"
     >
-      <span>{WORK_CONTENT.projects.ctaLabel}</span>
+      <span>View all projects</span>
       <HugeiconsIcon
         icon={ArrowRight02Icon}
         size={16}

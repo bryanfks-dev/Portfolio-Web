@@ -1,9 +1,9 @@
 <script lang="ts">
   import ReadingProgress from '#lib/components/layout/reading-progress.svelte';
   import {
-    ABOUT_CONTENT,
-    ABOUT_CORE_STACK,
+    ABOUT_BIO,
     ABOUT_FACTS,
+    ABOUT_HIGHLIGHTS,
     DETAILED_EXPERIENCE,
   } from '#lib/data/about';
   import { SITE_PROFILE } from '#lib/data/site';
@@ -26,22 +26,13 @@
   <AboutHeroSection
   portrait={SITE_PROFILE.portrait}
   portraitAlt={SITE_PROFILE.portraitAlt}
-  title={ABOUT_CONTENT.title}
-  lead={ABOUT_CONTENT.lead}
-  philosophy={ABOUT_CONTENT.philosophy}
+  lead={ABOUT_BIO.lead}
+  philosophy={ABOUT_BIO.philosophy}
   facts={ABOUT_FACTS}
-  coreStack={ABOUT_CORE_STACK}
+  highlights={ABOUT_HIGHLIGHTS}
 />
 
-<AboutExperienceSection
-  subtitle={ABOUT_CONTENT.experienceSubtitle}
-  items={DETAILED_EXPERIENCE}
-/>
+<AboutExperienceSection items={DETAILED_EXPERIENCE} />
 
-<ContactSection
-  title={ABOUT_CONTENT.contactTitle}
-  description={ABOUT_CONTENT.contactDescription}
-  email={SITE_PROFILE.email}
-  {contactForm}
-/>
+<ContactSection email={SITE_PROFILE.email} {contactForm} />
 </div>

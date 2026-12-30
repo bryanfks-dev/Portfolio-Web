@@ -4,7 +4,6 @@
 
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SketchMark } from '#lib/components/ui/sketch-mark';
-  import { WORK_CONTENT } from '#lib/data/work';
   import type { SkillCategory } from '#lib/types/skills';
 
   import SkillCard from './skill-card.svelte';
@@ -29,19 +28,17 @@
             variant="hash"
             tilt="left"
             class="mr-1.5 -translate-y-0.5"
-          /><HighlightedText variant="double">
-            {WORK_CONTENT.skills.titleHighlight}
-          </HighlightedText>
-          {WORK_CONTENT.skills.titleSuffix}
+          /><HighlightedText variant="double">Tools</HighlightedText>
+          of the Trade
         </h2>
         <p class="font-body text-body-md text-on-surface-variant mt-1">
-          {WORK_CONTENT.skills.subtitle}
+          Languages, engines, and infrastructure tools I work with daily.
         </p>
       </div>
 
       <div
         class="flex shrink-0 flex-wrap items-center gap-3"
-        aria-label={WORK_CONTENT.skills.legendAriaLabel}
+        aria-label="Skill proficiency legend"
       >
         <HighlightedText
           variant="marker"
@@ -53,7 +50,7 @@
               size={14}
               class="text-primary shrink-0"
             />
-            <span>{WORK_CONTENT.skills.preferredLabel}</span>
+            <span>Preferred</span>
           </span>
         </HighlightedText>
         <span
@@ -64,7 +61,7 @@
             size={14}
             class="text-outline dark:text-on-surface-variant shrink-0"
           />
-          <span>{WORK_CONTENT.skills.capableLabel}</span>
+          <span>Capable</span>
         </span>
       </div>
     </div>

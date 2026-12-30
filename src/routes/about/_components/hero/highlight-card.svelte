@@ -1,16 +1,16 @@
 <script lang="ts">
   import PushPin from '#lib/components/icons/push-pin.svelte';
   import * as Card from '#lib/components/ui/card';
-  import type { AboutStackItem } from '#lib/types/about';
+  import type { AboutHighlightItem } from '#lib/types/about';
   import { cn } from '#lib/utils';
 
   interface Props {
-    group: AboutStackItem;
+    item: AboutHighlightItem;
     index: number;
     class?: string;
   }
 
-  let { group, index, class: className }: Props = $props();
+  let { item, index, class: className }: Props = $props();
 
   const stackTilts = ['md:-rotate-1', 'md:rotate-1', 'md:-rotate-1'] as const;
   const pinVariants = ['left', 'center', 'right'] as const;
@@ -34,12 +34,12 @@
   {/snippet}
   <Card.Header class="gap-0">
     <Card.Title class="font-headline text-title-md text-primary">
-      <h2>{group.title}</h2>
+      <h2>{item.title}</h2>
     </Card.Title>
   </Card.Header>
   <Card.Content>
     <p class="text-mono-sm text-on-surface-variant font-mono">
-      {group.items}
+      {item.items}
     </p>
   </Card.Content>
 </Card.Root>

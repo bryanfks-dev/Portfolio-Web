@@ -16,7 +16,6 @@
 <div class="animate-page-enter flex flex-1 flex-col">
   <HeroSection
   location={SITE_PROFILE.location}
-  specialty={SITE_PROFILE.specialty}
   headlineHighlight={SITE_PROFILE.headlineHighlight}
   headlineRest={SITE_PROFILE.headlineRest}
   name={SITE_PROFILE.name}

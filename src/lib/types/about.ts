@@ -19,7 +19,7 @@ export interface AboutFactItem {
   readonly tabular?: boolean;
 }
 
-export interface AboutStackItem {
+export interface AboutHighlightItem {
   readonly id: string;
   readonly title: string;
   readonly items: string;
