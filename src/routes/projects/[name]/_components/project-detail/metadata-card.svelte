@@ -1,11 +1,12 @@
 <script lang="ts">
   import PushPin from '#lib/components/icons/push-pin.svelte';
   import * as Card from '#lib/components/ui/card';
+  import { SketchSeparator } from '#lib/components/ui/sketch-mark';
   import { cn } from '#lib/utils';
 
   interface Props {
     label: string;
-    value: string;
+    value: string | readonly string[];
     accentValue?: boolean;
     tabular?: boolean;
     tilt?: 'left' | 'right';
@@ -50,7 +51,16 @@
         tabular && 'tabular-nums',
       )}
     >
-      {value}
+      {#if Array.isArray(value)}
+        {#each value as item, index (item)}
+          {#if index > 0}
+            <SketchSeparator />
+          {/if}
+          {item}
+        {/each}
+      {:else}
+        {value}
+      {/if}
     </Card.Title>
   </Card.Content>
 </Card.Root>

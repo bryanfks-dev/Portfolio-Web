@@ -35,9 +35,9 @@
 
     return {
       prevSlug: prev.slug,
-      prevTitle: `${prev.title} — ${prev.stack}`,
+      prevTitle: `${prev.title} — ${prev.stack.join(' · ')}`,
       nextSlug: next.slug,
-      nextTitle: `${next.title} — ${next.stack}`,
+      nextTitle: `${next.title} — ${next.stack.join(' · ')}`,
     };
   });
 </script>

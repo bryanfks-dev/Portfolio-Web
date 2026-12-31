@@ -51,7 +51,7 @@
           <div class="flex items-center gap-3.5">
             <TerminalBadge size="md" />
             <span class="font-headline text-title-md text-on-surface">
-              {name} · {role}
+              {name} — {role}
             </span>
           </div>
 

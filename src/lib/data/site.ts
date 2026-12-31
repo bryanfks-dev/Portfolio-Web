@@ -1,7 +1,7 @@
 import portraitImage from '#lib/assets/avatar.jpg?enhanced';
-import type { NavLinkItem, SocialLinkItem } from '#lib/types/site';
+import type { NavLinkItem, SiteProfile, SocialLinkItem } from '#lib/types/site';
 
-export const SITE_PROFILE = {
+export const SITE_PROFILE: SiteProfile = {
   brand: '_bryanfks',
   name: 'Bryan Fernando',
   role: 'Software Engineer',
@@ -13,8 +13,9 @@ export const SITE_PROFILE = {
   portraitAlt:
     'Portrait of Bryan Fernando, Software Engineer',
   email: 'bryfernandoks@gmail.com',
-  copyright: '© 2026 Bryan Fernando. All rights reserved.',
-  mobileCopyright: '© 2026 Bryan Fernando',
+  resumeUrl: 'https://drive.google.com/file/d/1CRaoCGKQKwS8wOcnRb9vugEbzNv8ITzn/view?usp=sharing',
+  copyright: '© 2026 _bryanfks. All rights reserved.',
+  mobileCopyright: '© 2026 _bryanfks',
 } as const;
 
 export const NAV_LINKS: readonly NavLinkItem[] = [

@@ -20,12 +20,7 @@
 <section
   class="px-gutter-lg lg:px-page-margin max-w-page mx-auto w-full pt-8 pb-6 md:pt-12 md:pb-10"
 >
-  <div
-    class={cn(
-      'group ease-surface-enter relative transition-transform duration-240',
-      isExpanded ? 'rotate-0' : 'hover:rotate-0 md:rotate-[-0.4deg]',
-    )}
-  >
+  <div class="group relative">
     <TapeAccent
       class="-top-2.5 left-10 z-10 h-5 w-20 -rotate-6 backdrop-blur-[1px]"
     />
@@ -35,6 +30,8 @@
     <enhanced:img
       src={image}
       alt={imageAlt}
+      sizes="(min-width: 1280px) 1200px, 100vw"
+      fetchpriority="high"
       class={cn(
         'border-on-surface/15 w-full rounded-md border-2 shadow-[6px_6px_0px_0px_rgba(var(--shadow-tint),0.16)]',
         isExpanded

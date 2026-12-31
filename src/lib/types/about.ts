@@ -1,5 +1,10 @@
 import type { Picture } from 'vite-imagetools';
 
+export interface AboutBio {
+  readonly lead: string;
+  readonly philosophy: string;
+}
+
 export interface ExperienceItem {
   readonly id: string;
   readonly period: string;
@@ -22,5 +27,5 @@ export interface AboutFactItem {
 export interface AboutHighlightItem {
   readonly id: string;
   readonly title: string;
-  readonly items: string;
+  readonly items: readonly string[];
 }

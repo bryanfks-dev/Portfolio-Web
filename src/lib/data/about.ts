@@ -2,12 +2,13 @@ import infologLogo from '#lib/assets/companies/infolog-logo.png?enhanced';
 import pharosLogo from '#lib/assets/companies/pharos-logo.svg?enhanced';
 import shundaLogo from '#lib/assets/companies/shunda-logo.png?enhanced';
 import type {
+  AboutBio,
   AboutFactItem,
   AboutHighlightItem,
   ExperienceItem,
 } from '#lib/types/about';
 
-export const ABOUT_BIO = {
+export const ABOUT_BIO: AboutBio = {
   lead: 'I build backend services, internal platforms, and production infrastructure—from API gateways, data pipelines, and automated syncs to full-stack web apps and self-hosted deployments.',
   philosophy:
     'I prefer practical, observable systems—clean APIs, reproducible deployments, and straightforward architecture that teams can actually maintain—over unnecessary complexity.',
@@ -38,17 +39,17 @@ export const ABOUT_HIGHLIGHTS: readonly AboutHighlightItem[] = [
   {
     id: 'exploring',
     title: 'Currently Exploring',
-    items: 'Distributed systems · Automation · Software Architecture',
+    items: ['Distributed systems', 'Automation', 'Software Architecture'],
   },
   {
     id: 'setup',
     title: 'Workspace & Setup',
-    items: 'Linux · Terminal · Home-Lab',
+    items: ['Linux', 'Terminal', 'Home-Lab'],
   },
   {
     id: 'off-clock',
     title: 'Off the Clock',
-    items: 'Playing guitar · Side projects · Praising the Lord',
+    items: ['Playing guitar', 'Side projects', 'Praising the Lord'],
   },
 ] as const;
 

@@ -1,6 +1,7 @@
 <script lang="ts">
   import PushPin from '#lib/components/icons/push-pin.svelte';
   import * as Card from '#lib/components/ui/card';
+  import { SketchSeparator } from '#lib/components/ui/sketch-mark';
   import type { AboutHighlightItem } from '#lib/types/about';
   import { cn } from '#lib/utils';
 
@@ -39,7 +40,12 @@
   </Card.Header>
   <Card.Content>
     <p class="text-mono-sm text-on-surface-variant font-mono">
-      {item.items}
+      {#each item.items as entry, idx (entry)}
+        {#if idx > 0}
+          <SketchSeparator />
+        {/if}
+        {entry}
+      {/each}
     </p>
   </Card.Content>
 </Card.Root>

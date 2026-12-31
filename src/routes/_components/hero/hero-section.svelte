@@ -12,6 +12,7 @@
   import { SocialLink } from '#lib/components/ui/social-link';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
   import type { SocialLinkItem } from '#lib/types/site';
+  import type { HeroNote } from '#lib/types/work';
 
   import HeroAvatar from './hero-avatar.svelte';
   import HeroNoteCard from './hero-note-card.svelte';
@@ -25,6 +26,7 @@
     portrait: Picture;
     portraitAlt: string;
     socials: readonly SocialLinkItem[];
+    note: HeroNote;
   }
 
   let {
@@ -36,6 +38,7 @@
     portrait,
     portraitAlt,
     socials,
+    note,
   }: Props = $props();
 
   const headlineParts = $derived.by(() => {
@@ -63,7 +66,7 @@
         >
           <span class="inline-flex items-center gap-1.5">
             <HugeiconsIcon icon={CommandLineIcon} size={14} class="shrink-0" />
-            <span>Build · Ship · Repeat</span>
+            <span>Build, Ship, Repeat</span>
           </span>
         </HighlightedText>
       </div>
@@ -81,9 +84,18 @@
 
     <!-- Bottom Editorial Masthead Split -->
     <div class="gap-gutter-xl grid grid-cols-1 items-center lg:grid-cols-12">
-      <div class="flex items-center gap-5 lg:col-span-3 lg:block">
+      <div
+        class="gap-gutter-lg sm:gap-gutter-xl flex items-center lg:col-span-3 lg:block"
+      >
         <HeroAvatar src={portrait} alt={portraitAlt} />
-        <HeroNoteCard {name} {location} class="lg:hidden" />
+        <HeroNoteCard
+          {name}
+          {location}
+          experience={note.experience}
+          stack={note.stack}
+          availability={note.availability}
+          class="lg:hidden"
+        />
       </div>
 
       <div class="flex flex-col items-start gap-6 lg:col-span-9">

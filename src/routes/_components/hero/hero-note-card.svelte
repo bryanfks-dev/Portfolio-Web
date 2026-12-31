@@ -1,13 +1,14 @@
 <script lang="ts">
   import * as Card from '#lib/components/ui/card';
+  import { SketchSeparator } from '#lib/components/ui/sketch-mark';
   import { TapeAccent } from '#lib/components/ui/tape-accent';
   import { cn } from '#lib/utils';
 
   interface Props {
     name: string;
     location: string;
-    experience?: string;
-    stack?: string;
+    experience: string;
+    stack: readonly string[];
     availability?: string;
     class?: string;
   }
@@ -15,9 +16,9 @@
   let {
     name,
     location,
-    experience = '8+ yrs backend',
-    stack = 'Go · Rust · SQL',
-    availability = 'Open to roles',
+    experience,
+    stack,
+    availability,
     class: className,
   }: Props = $props();
 </script>
@@ -52,16 +53,23 @@
   <Card.Content class="flex flex-col gap-2">
     <div class="flex flex-col gap-1">
       <span class="text-mono-sm text-on-surface-variant font-mono">
-        {location} · PST
+        {location}
       </span>
       <span class="text-mono-sm text-on-surface-variant font-mono">
-        {stack}
+        {#each stack as item, index (item)}
+          {#if index > 0}
+            <SketchSeparator />
+          {/if}
+          {item}
+        {/each}
       </span>
     </div>
-    <span
-      class="bg-on-primary-container/30 border-on-surface/15 text-mono-sm text-primary dark:bg-primary/15 dark:border-primary/35 inline-flex w-fit items-center gap-1.5 rounded-xs border px-2 py-0.5 font-mono"
-    >
-      {availability}
-    </span>
+    {#if availability}
+      <span
+        class="bg-on-primary-container/30 border-on-surface/15 text-mono-sm text-primary dark:bg-primary/15 dark:border-primary/35 inline-flex w-fit items-center gap-1.5 rounded-xs border px-2 py-0.5 font-mono"
+      >
+        {availability}
+      </span>
+    {/if}
   </Card.Content>
 </Card.Root>

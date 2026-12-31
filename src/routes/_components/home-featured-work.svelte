@@ -4,6 +4,7 @@
   import { FEATURED_PROJECTS } from '#lib/data/projects';
   import { SITE_PROFILE, SOCIAL_LINKS } from '#lib/data/site';
   import { SKILL_CATEGORIES } from '#lib/data/skills';
+  import { HERO_NOTE } from '#lib/data/work';
 
   import { ExperienceSection } from './experience';
   import { HeroSection } from './hero';
@@ -23,6 +24,7 @@
   portrait={SITE_PROFILE.portrait}
   portraitAlt={SITE_PROFILE.portraitAlt}
   socials={SOCIAL_LINKS}
+  note={HERO_NOTE}
 />
 
 <ProjectsSection projects={FEATURED_PROJECTS} />

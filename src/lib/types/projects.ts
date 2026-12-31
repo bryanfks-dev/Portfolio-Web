@@ -26,7 +26,7 @@ export interface ProjectItem {
   readonly id: string;
   readonly slug: string;
   readonly title: string;
-  readonly stack: string;
+  readonly stack: readonly string[];
   readonly year: string;
   readonly category: string;
   readonly filterCategory: Exclude<ProjectCategoryId, 'all'>;

@@ -6,6 +6,8 @@ import Root, {
   type SketchMarkVariant,
   sketchMarkVariants,
 } from './sketch-mark.svelte';
+import SketchSeparatedText from './sketch-separated-text.svelte';
+import SketchSeparator from './sketch-separator.svelte';
 
 export {
   Root,
@@ -18,4 +20,6 @@ export {
   type SketchMarkTilt,
   type SketchMarkVariant,
   sketchMarkVariants,
+  SketchSeparatedText,
+  SketchSeparator,
 };

@@ -6,7 +6,7 @@ import ProjectDetailHeader from './project-detail-header.svelte';
 import ProjectDetailMetadata from './project-detail-metadata.svelte';
 import ProjectDetailPagination from './project-detail-pagination.svelte';
 import ProjectDetailPreview from './project-detail-preview.svelte';
-import ProjectReposPopover from './project-repos-popover.svelte';
+import ProjectReposPopover from './project-repositories-popover.svelte';
 import Root from './project-detail.svelte';
 
 export {

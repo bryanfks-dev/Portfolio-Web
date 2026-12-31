@@ -32,7 +32,10 @@
   highlights={ABOUT_HIGHLIGHTS}
 />
 
-<AboutExperienceSection items={DETAILED_EXPERIENCE} />
+<AboutExperienceSection
+  items={DETAILED_EXPERIENCE}
+  resumeUrl={SITE_PROFILE.resumeUrl}
+/>
 
 <ContactSection email={SITE_PROFILE.email} {contactForm} />
 </div>

@@ -1,4 +1,6 @@
-export const ERROR_CONTENT = {
+import type { ErrorContent } from '#lib/types/error';
+
+export const ERROR_CONTENT: ErrorContent = {
   notFound: {
     tag: 'HTTP 404 · Lost in Transit',
     titlePrefix: '404',

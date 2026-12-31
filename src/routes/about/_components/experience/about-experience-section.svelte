@@ -16,9 +16,10 @@
 
   interface Props {
     items: readonly ExperienceItem[];
+    resumeUrl: string;
   }
 
-  let { items }: Props = $props();
+  let { items, resumeUrl }: Props = $props();
 
   let isExpanded = $state(false);
 
@@ -32,10 +33,6 @@
 
   const toggleExpanded = (): void => {
     isExpanded = !isExpanded;
-  };
-
-  const handlePrintResume = (): void => {
-    window.print();
   };
 </script>
 
@@ -65,7 +62,9 @@
 
     <Button
       variant="secondary"
-      onclick={handlePrintResume}
+      href={resumeUrl}
+      target="_blank"
+      rel="noopener noreferrer"
       class="ease-state-change shrink-0 rotate-1 self-start transition-all duration-150 hover:rotate-0 sm:self-auto"
     >
       <HugeiconsIcon icon={File02Icon} size={16} class="shrink-0" />

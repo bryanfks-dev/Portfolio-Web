@@ -6,6 +6,7 @@
   import error404LightImage from '#lib/assets/errors/error-404-light.jpg?enhanced';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import { SketchSeparatedText } from '#lib/components/ui/sketch-mark';
   import { ERROR_CONTENT } from '#lib/data/error';
 
   import ErrorIllustration from './error-illustration.svelte';
@@ -22,7 +23,7 @@
             variant="marker"
             class="text-mono-sm text-primary font-mono tracking-wider tabular-nums"
           >
-            {ERROR_CONTENT.notFound.tag}
+            <SketchSeparatedText text={ERROR_CONTENT.notFound.tag} />
           </HighlightedText>
         </div>
 

@@ -7,6 +7,7 @@
   import { Badge } from '#lib/components/ui/badge';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
+  import { SketchSeparator } from '#lib/components/ui/sketch-mark';
   import { ERROR_CONTENT } from '#lib/data/error';
 
   import ErrorIllustration from './error-illustration.svelte';
@@ -36,7 +37,9 @@
     <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
       <div class="lg:col-span-7">
         <div class="mb-5">
-          <Badge variant="error">HTTP {status} · {statusLabel}</Badge>
+          <Badge variant="error">
+            HTTP {status}<SketchSeparator />{statusLabel}
+          </Badge>
         </div>
 
         <h1

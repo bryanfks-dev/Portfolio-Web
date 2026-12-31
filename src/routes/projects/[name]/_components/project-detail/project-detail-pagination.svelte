@@ -2,6 +2,8 @@
   import { ArrowLeft02Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
+  import { SketchSeparatedText } from '#lib/components/ui/sketch-mark';
+
   interface Props {
     prevSlug: string;
     prevTitle: string;
@@ -28,7 +30,7 @@
           Previous project
         </span>
         <span class="font-headline text-title-lg text-on-surface">
-          {prevTitle}
+          <SketchSeparatedText text={prevTitle} />
         </span>
       </div>
     </a>
@@ -40,7 +42,7 @@
       <div class="flex min-w-0 flex-col gap-1">
         <span class="text-mono-sm text-outline font-mono">Next project</span>
         <span class="font-headline text-title-lg text-on-surface">
-          {nextTitle}
+          <SketchSeparatedText text={nextTitle} />
         </span>
       </div>
       <HugeiconsIcon

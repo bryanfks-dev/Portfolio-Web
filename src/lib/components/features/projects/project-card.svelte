@@ -4,6 +4,7 @@
 
   import PushPin from '#lib/components/icons/push-pin.svelte';
   import * as Card from '#lib/components/ui/card';
+  import { SketchSeparator } from '#lib/components/ui/sketch-mark';
   import type { ProjectItem } from '#lib/types/projects';
   import { cn } from '#lib/utils';
 
@@ -90,7 +91,12 @@
             <h3>{project.title}</h3>
           </Card.Title>
           <Card.Description class="text-mono-sm text-outline font-mono">
-            {project.stack}
+            {#each project.stack as item, index (item)}
+              {#if index > 0}
+                <SketchSeparator />
+              {/if}
+              {item}
+            {/each}
           </Card.Description>
           <Card.Action
             class="text-mono-sm text-primary shrink-0 font-mono tabular-nums"

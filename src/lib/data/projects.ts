@@ -1,4 +1,4 @@
-import courtlyImage from '#lib/assets/project-courtly.jpg?enhanced';
+import courtlyImage from '#lib/assets/projects/project-courtly.jpg?enhanced';
 import type { ProjectCategoryFilter, ProjectItem } from '#lib/types/projects';
 
 export const PROJECT_FILTERS: readonly ProjectCategoryFilter[] = [
@@ -13,7 +13,7 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
     id: 'courtly',
     slug: 'courtly',
     title: 'Courtly',
-    stack: 'Flutter · Go',
+    stack: ['Flutter', 'Echo (Go)', 'MySQL'],
     year: '2024',
     category: 'Mobile App',
     filterCategory: 'app',
