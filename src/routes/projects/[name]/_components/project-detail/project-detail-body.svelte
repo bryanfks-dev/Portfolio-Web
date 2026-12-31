@@ -3,6 +3,7 @@
 
   import BenchmarksCard from './benchmarks-card.svelte';
   import ImpactOutcomesCard from './impact-outcomes-card.svelte';
+  import ImportantNotesCard from './important-notes-card.svelte';
 
   interface Props {
     project: ProjectItem;
@@ -62,6 +63,11 @@
       <BenchmarksCard metrics={project.metrics} />
     </div>
 
-    <ImpactOutcomesCard impacts={project.impacts} class="lg:col-span-4" />
+    <div class="flex flex-col gap-8 lg:col-span-4">
+      <ImpactOutcomesCard impacts={project.impacts} />
+      {#if project.notes?.length}
+        <ImportantNotesCard notes={project.notes} />
+      {/if}
+    </div>
   </div>
 </section>

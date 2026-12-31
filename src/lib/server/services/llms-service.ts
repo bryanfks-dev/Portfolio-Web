@@ -60,6 +60,15 @@ export default class LlmsService {
       ),
     );
 
+    if (project.notes && project.notes.length > 0) {
+      lines.push(
+        '',
+        '## Important Notes',
+        '',
+        ...project.notes.map((note) => `- ${note}`),
+      );
+    }
+
     if (project.repos.length > 0) {
       lines.push(
         '',

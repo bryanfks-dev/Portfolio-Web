@@ -18,7 +18,7 @@ export const createServerServices = (
 ): ServerServices => {
   const contact = overrides.contact ?? new ContactService(gateways.mail);
   const project = overrides.project ?? new ProjectService();
-  const llms = overrides.llms ?? new LlmsService(project)
+  const llms = overrides.llms ?? new LlmsService(project);
 
   return { contact, llms, project };
 };

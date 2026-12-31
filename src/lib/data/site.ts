@@ -10,10 +10,10 @@ export const SITE_PROFILE: SiteProfile = {
   headlineRest: 'building reliable APIs and data systems.',
   bio: 'I am Bryan Fernando Kurniawan Suhartono, a software engineer. I design and maintain high-throughput systems, automations, and developer tools primarily in Go, Python, and TypeScript.',
   portrait: portraitImage,
-  portraitAlt:
-    'Portrait of Bryan Fernando, Software Engineer',
+  portraitAlt: 'Portrait of Bryan Fernando, Software Engineer',
   email: 'bryfernandoks@gmail.com',
-  resumeUrl: 'https://drive.google.com/file/d/1CRaoCGKQKwS8wOcnRb9vugEbzNv8ITzn/view?usp=sharing',
+  resumeUrl:
+    'https://drive.google.com/file/d/1CRaoCGKQKwS8wOcnRb9vugEbzNv8ITzn/view?usp=sharing',
   copyright: '© 2026 _bryanfks. All rights reserved.',
   mobileCopyright: '© 2026 _bryanfks',
 } as const;

@@ -1,7 +1,4 @@
-export {
-  ServerContainer,
-  type ServerContainerOverrides,
-} from './container';
+export { ServerContainer, type ServerContainerOverrides } from './container';
 export { createServerGateways, type ServerGateways } from './gateways';
 export {
   createServerInfrastructure,

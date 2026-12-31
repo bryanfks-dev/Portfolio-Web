@@ -41,5 +41,6 @@ export interface ProjectItem {
   readonly architecture: string;
   readonly keyDecisions?: readonly ProjectDecisionItem[];
   readonly impacts: readonly ProjectImpactItem[];
+  readonly notes?: readonly string[];
   readonly metrics: string;
 }

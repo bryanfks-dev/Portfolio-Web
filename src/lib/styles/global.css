@@ -456,32 +456,42 @@
 /* Custom Stationery Cursors */
 html,
 body {
-  cursor: url('/cursors/compass-pointer.svg') 3 29, auto;
+  cursor:
+    url('/cursors/compass-pointer.svg') 3 29,
+    auto;
 }
 
 input,
 textarea,
 [contenteditable='true'] {
-  cursor: url('/cursors/pencil.svg') 3 29, text;
+  cursor:
+    url('/cursors/pencil.svg') 3 29,
+    text;
 }
 
 a[href],
 button:not(:disabled),
 [role='button']:not([aria-disabled='true']),
 .cursor-pointer:not(:disabled):not([aria-disabled='true']) {
-  cursor: url('/cursors/push-pin.svg') 2 26, pointer;
+  cursor:
+    url('/cursors/push-pin.svg') 2 26,
+    pointer;
 }
 
 :disabled,
 [aria-disabled='true'],
 .cursor-not-allowed {
-  cursor: url('/cursors/compass-pointer-blocked.svg') 4 26, not-allowed;
+  cursor:
+    url('/cursors/compass-pointer-blocked.svg') 4 26,
+    not-allowed;
 }
 
 input:disabled,
 textarea:disabled,
 [contenteditable='true'][aria-disabled='true'] {
-  cursor: url('/cursors/pencil-blocked.svg') 4 26, not-allowed;
+  cursor:
+    url('/cursors/pencil-blocked.svg') 4 26,
+    not-allowed;
 }
 
 /* Custom Tactile Scrollbar */
