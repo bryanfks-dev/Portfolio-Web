@@ -3,7 +3,6 @@ import { enhancedImages } from '@sveltejs/enhanced-img';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
 import tailwindcss from '@tailwindcss/vite';
-import { svelteSitemap } from 'svelte-sitemap/vite';
 import { defineConfig, loadEnv } from 'vite';
 
 export default defineConfig(({ mode }) => {
@@ -26,10 +25,6 @@ export default defineConfig(({ mode }) => {
         // See https://svelte.dev/docs/kit/adapters for more information about adapters.
         adapter: adapter(),
       }),
-      svelteSitemap({
-        domain: env.SERVER_PROTOCOL + env.SERVER_HOST,
-        changeFreq: 'monthly',
-      }),
     ],
     server: {
       host: env.SERVER_HOST,
@@ -49,11 +44,11 @@ export default defineConfig(({ mode }) => {
             compress: true,
             codegen: {
               removeWhitespace: true,
-            }
+            },
           },
-          comments: false
-        }
-      }
+          comments: false,
+        },
+      },
     },
   };
 });

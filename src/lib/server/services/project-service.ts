@@ -6,6 +6,10 @@ export class ProjectService {
     private readonly projects: readonly ProjectItem[] = ALL_PROJECTS,
   ) {}
 
+  list(): readonly ProjectItem[] {
+    return this.projects;
+  }
+
   find(identifier: string): ProjectItem | undefined {
     const normalized = decodeURIComponent(identifier).trim().toLowerCase();
     if (!normalized) {
