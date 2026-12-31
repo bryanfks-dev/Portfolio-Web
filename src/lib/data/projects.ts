@@ -1,10 +1,10 @@
 import courtlyImage from '#lib/assets/projects/project-courtly.jpg?enhanced';
+import sslProxyServerImage from '#lib/assets/projects/project-ssl-proxy-server.jpg?enhanced';
 import type { ProjectCategoryFilter, ProjectItem } from '#lib/types/projects';
 
 export const PROJECT_FILTERS: readonly ProjectCategoryFilter[] = [
   { id: 'all', label: 'All' },
   { id: 'app', label: 'Apps' },
-  { id: 'infra', label: 'Infrastructure' },
   { id: 'tool', label: 'Developer Tools' },
 ] as const;
 
@@ -72,6 +72,64 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
     ],
     metrics:
       'Conflict-Free Slot Booking  |  Player & Vendor Apps  |  Centralized Scheduling',
+  },
+  {
+    id: 'ssl-proxy-server',
+    slug: 'ssl-proxy-server',
+    title: 'SSL Proxy Server',
+    stack: ['TypeScript', 'Node.js', 'Express'],
+    year: '2025',
+    category: 'Developer Tool',
+    filterCategory: 'tool',
+    summary:
+      'A lightweight, customizable HTTPS reverse proxy for local development that forwards encrypted traffic on port 443 to any local HTTP target.',
+    image: sslProxyServerImage,
+    imageAlt:
+      'SSL Proxy Server terminal and HTTPS localhost studio illustration',
+    href: '/projects/ssl-proxy-server',
+    role: 'Creator & Developer',
+    license: 'ISC License',
+    repos: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/bryanfks-dev/SSL-Proxy-Server',
+      },
+    ],
+    overview:
+      'Modern browser APIs, Service Workers, HTTP/2, and third-party OAuth or payment callbacks often require HTTPS even in local development—forcing developers to manually configure Nginx or complex proxy setups just to test against localhost.',
+    architecture:
+      "A single-command Node.js and Express reverse proxy using http-proxy and Node's native https module, terminating local TLS with mkcert-generated certificates and forwarding requests to the target URL.",
+    keyDecisions: [
+      {
+        title: 'Express + http-proxy',
+        detail:
+          'Pairs Express middleware hooks with http-proxy so developers can easily inspect, log, or customize request handling while forwarding traffic with changeOrigin enabled.',
+      },
+      {
+        title: 'Local mkcert TLS termination',
+        detail:
+          'Loads localhost.pem and localhost-key.pem up front with strict file-existence assertions, serving trusted HTTPS on port 443 without manual Nginx configuration.',
+      },
+    ],
+    impacts: [
+      {
+        highlight: 'Zero-config local HTTPS',
+        detail:
+          'bridging http://localhost:3000 to https://localhost:443 in a single CLI command.',
+      },
+      {
+        highlight: 'Extensible middleware pipeline',
+        detail:
+          'built on Express for quick request inspection, headers, or custom routing.',
+      },
+      {
+        highlight: 'Type-safe & lightweight',
+        detail:
+          'written in TypeScript with minimal dependencies and fast startup.',
+      },
+    ],
+    metrics:
+      'Single-Command CLI  |  Local TLS Termination  |  Extensible Express Middleware',
   },
 ] as const;
 

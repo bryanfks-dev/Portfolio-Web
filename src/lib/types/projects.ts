@@ -1,6 +1,6 @@
 import type { Picture } from 'vite-imagetools';
 
-export type ProjectCategoryId = 'all' | 'app' | 'infra' | 'tool';
+export type ProjectCategoryId = 'all' | 'app' | 'tool';
 
 export interface ProjectCategoryFilter {
   readonly id: ProjectCategoryId;
