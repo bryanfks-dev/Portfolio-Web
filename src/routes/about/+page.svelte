@@ -9,7 +9,7 @@
 
 <SeoHead
   title="About & Contact"
-  description="Background, engineering philosophy, 2+ years of experience, resume, and contact details for Bryan Fernando, a software engineer based in Jakarta, Indonesia."
+  description="Background, engineering philosophy, 2+ years of experience, resume, and contact details for Bryan Fernando Kurniawan Suhartono, a software engineer based in Jakarta, Indonesia."
 />
 
 <AboutAndContact contactForm={data.form} />
