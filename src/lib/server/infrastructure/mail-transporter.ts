@@ -6,7 +6,7 @@ export interface MailTransporterConfig {
   readonly pass: string;
 }
 
-export class MailTransporter {
+export default class MailTransporter {
   private cachedTransporter: Transporter<SentMessageInfo> | null = null;
 
   constructor(private readonly config: MailTransporterConfig) {}

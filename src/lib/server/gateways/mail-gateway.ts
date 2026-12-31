@@ -1,4 +1,4 @@
-import type { MailTransporter } from '#lib/server/infrastructure/mail-transporter';
+import type MailTransporter from '#lib/server/infrastructure/mail-transporter';
 
 export interface SendEmailOptions {
   readonly to?: string | readonly string[];
@@ -15,7 +15,7 @@ export interface SendEmailResult {
   readonly rejected: readonly string[];
 }
 
-export class MailGateway {
+export default class MailGateway {
   constructor(private readonly mailTransporter: MailTransporter) {}
 
   private normalizeRecipients(

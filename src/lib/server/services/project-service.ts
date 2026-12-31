@@ -1,7 +1,7 @@
 import { ALL_PROJECTS } from '#lib/data/projects';
 import type { ProjectItem } from '#lib/types/projects';
 
-export class ProjectService {
+export default class ProjectService {
   constructor(
     private readonly projects: readonly ProjectItem[] = ALL_PROJECTS,
   ) {}

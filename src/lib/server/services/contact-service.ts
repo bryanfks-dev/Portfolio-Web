@@ -1,7 +1,5 @@
-import type {
-  MailGateway,
-  SendEmailResult,
-} from '#lib/server/gateways/mail-gateway';
+import type MailGateway from '#lib/server/gateways/mail-gateway';
+import type { SendEmailResult } from '#lib/server/gateways/mail-gateway';
 
 export interface ContactInquiryInput {
   readonly senderName: string;
@@ -9,7 +7,7 @@ export interface ContactInquiryInput {
   readonly details: string;
 }
 
-export class ContactService {
+export default class ContactService {
   constructor(private readonly mailGateway: MailGateway) {}
 
   async submitInquiry(input: ContactInquiryInput): Promise<SendEmailResult> {

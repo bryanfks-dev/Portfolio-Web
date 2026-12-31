@@ -1,2 +1,6 @@
-export { ContactService, type ContactInquiryInput } from './contact-service';
-export { ProjectService } from './project-service';
+export {
+  default as ContactService,
+  type ContactInquiryInput,
+} from './contact-service';
+export { default as LlmsService } from './llms-service';
+export { default as ProjectService } from './project-service';
