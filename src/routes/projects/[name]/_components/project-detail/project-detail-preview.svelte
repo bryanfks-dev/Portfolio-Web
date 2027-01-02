@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { ArrowExpand01Icon, ArrowShrink01Icon } from '@hugeicons/core-free-icons';
+  import {
+    ArrowExpand01Icon,
+    ArrowShrink01Icon,
+  } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
   import type { Picture } from 'vite-imagetools';
 
@@ -43,9 +46,11 @@
       variant="secondary"
       size="sm"
       aria-expanded={isExpanded}
-      aria-label={isExpanded
-        ? 'Collapse project preview image'
-        : 'Expand project preview image'}
+      aria-label={
+        isExpanded
+          ? 'Collapse project preview image'
+          : 'Expand project preview image'
+      }
       onclick={() => {
         isExpanded = !isExpanded;
       }}

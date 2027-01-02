@@ -46,9 +46,9 @@
 
 <div class="animate-page-enter flex flex-1 flex-col">
   <ProjectDetailHeader {project} />
-<ProjectDetailPreview image={project.image} imageAlt={project.imageAlt} />
-<ProjectDetailMetadata {project} />
-<ProjectDetailBody {project} />
+  <ProjectDetailPreview image={project.image} imageAlt={project.imageAlt} />
+  <ProjectDetailMetadata {project} />
+  <ProjectDetailBody {project} />
   {#if adjacentProjects}
     <ProjectDetailPagination
       prevSlug={adjacentProjects.prevSlug}

@@ -41,11 +41,7 @@
     )}
     aria-hidden="true"
   ></div>
-  <enhanced:img
-    src={lightSrc}
-    {alt}
-    class={cn(imageClass, 'dark:hidden')}
-  />
+  <enhanced:img src={lightSrc} {alt} class={cn(imageClass, 'dark:hidden')} />
   <enhanced:img
     src={darkSrc}
     {alt}

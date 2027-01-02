@@ -7,8 +7,8 @@
   import { HugeiconsIcon } from '@hugeicons/svelte';
   import type { IconSvgElement } from '@hugeicons/svelte';
 
-  import { cn } from '#lib/utils';
   import type { SocialLinkId, SocialLinkItem } from '#lib/types/site';
+  import { cn } from '#lib/utils';
 
   export interface SocialLinkProps {
     social: SocialLinkItem;

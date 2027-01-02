@@ -61,7 +61,8 @@
         <h1
           class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance"
         >
-          About my <HighlightedText size="lg">work &amp; background</HighlightedText>.
+          About my
+          <HighlightedText size="lg">work &amp; background</HighlightedText>.
         </h1>
 
         <div class="flex max-w-prose flex-col gap-4">

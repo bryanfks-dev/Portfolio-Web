@@ -30,7 +30,8 @@
   <Card.Header class="gap-0">
     <Card.Title class="font-headline text-title-lg text-on-surface">
       <h2>
-        Impact &amp; <HighlightedText variant="double">Outcomes</HighlightedText>
+        Impact &amp;
+        <HighlightedText variant="double">Outcomes</HighlightedText>
       </h2>
     </Card.Title>
   </Card.Header>

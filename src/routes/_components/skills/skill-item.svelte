@@ -13,9 +13,7 @@
 <skill.icon
   class={cn(
     'size-4 shrink-0',
-    isPreferred
-      ? 'text-primary'
-      : 'text-outline dark:text-on-surface-variant',
+    isPreferred ? 'text-primary' : 'text-outline dark:text-on-surface-variant',
     !isPreferred && 'skill-icon-capable',
   )}
 />

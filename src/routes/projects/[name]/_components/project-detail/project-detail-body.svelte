@@ -39,9 +39,9 @@
           <p
             class="font-body text-body-lg text-on-surface-variant leading-relaxed"
           >
-            <strong class="text-on-surface font-semibold"
-              >{project.keyDecisions[0].title}:</strong
-            >
+            <strong class="text-on-surface font-semibold">
+              {project.keyDecisions[0].title}:
+            </strong>
             {' '}{project.keyDecisions[0].detail}
           </p>
         {:else if project.keyDecisions?.length}
@@ -50,9 +50,9 @@
           >
             {#each project.keyDecisions as decision (decision.title)}
               <li>
-                <strong class="text-on-surface font-semibold"
-                  >{decision.title}:</strong
-                >
+                <strong class="text-on-surface font-semibold">
+                  {decision.title}:
+                </strong>
                 {' '}{decision.detail}
               </li>
             {/each}

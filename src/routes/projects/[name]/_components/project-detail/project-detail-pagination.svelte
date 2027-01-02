@@ -1,5 +1,8 @@
 <script lang="ts">
-  import { ArrowLeft02Icon, ArrowRight02Icon } from '@hugeicons/core-free-icons';
+  import {
+    ArrowLeft02Icon,
+    ArrowRight02Icon,
+  } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
   import { SketchSeparatedText } from '#lib/components/ui/sketch-mark';

@@ -24,19 +24,19 @@
 
 <div class="animate-page-enter flex flex-1 flex-col">
   <AboutHeroSection
-  portrait={SITE_PROFILE.portrait}
-  hoverPortraits={SITE_PROFILE.hoverPortraits}
-  portraitAlt={SITE_PROFILE.portraitAlt}
-  lead={ABOUT_BIO.lead}
-  philosophy={ABOUT_BIO.philosophy}
-  facts={ABOUT_FACTS}
-  highlights={ABOUT_HIGHLIGHTS}
-/>
+    portrait={SITE_PROFILE.portrait}
+    hoverPortraits={SITE_PROFILE.hoverPortraits}
+    portraitAlt={SITE_PROFILE.portraitAlt}
+    lead={ABOUT_BIO.lead}
+    philosophy={ABOUT_BIO.philosophy}
+    facts={ABOUT_FACTS}
+    highlights={ABOUT_HIGHLIGHTS}
+  />
 
-<AboutExperienceSection
-  items={DETAILED_EXPERIENCE}
-  resumeUrl={SITE_PROFILE.resumeUrl}
-/>
+  <AboutExperienceSection
+    items={DETAILED_EXPERIENCE}
+    resumeUrl={SITE_PROFILE.resumeUrl}
+  />
 
-<ContactSection email={SITE_PROFILE.email} {contactForm} />
+  <ContactSection email={SITE_PROFILE.email} {contactForm} />
 </div>

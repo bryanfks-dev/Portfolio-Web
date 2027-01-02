@@ -25,10 +25,7 @@
 
 <Card.Root
   peel="sm"
-  class={cn(
-    'w-full max-w-52 min-w-0 rotate-1',
-    className,
-  )}
+  class={cn('w-full max-w-52 min-w-0 rotate-1', className)}
   surfaceClass="gap-2 p-3.5 pt-4 pb-6"
 >
   {#snippet accent()}

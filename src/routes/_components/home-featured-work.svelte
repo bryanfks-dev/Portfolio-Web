@@ -16,21 +16,18 @@
 
 <div class="animate-page-enter flex flex-1 flex-col">
   <HeroSection
-  location={SITE_PROFILE.location}
-  headlineHighlight={SITE_PROFILE.headlineHighlight}
-  headlineRest={SITE_PROFILE.headlineRest}
-  name={SITE_PROFILE.name}
-  bio={SITE_PROFILE.bio}
-  portrait={SITE_PROFILE.portrait}
-  hoverPortraits={SITE_PROFILE.hoverPortraits}
-  portraitAlt={SITE_PROFILE.portraitAlt}
-  socials={SOCIAL_LINKS}
-  note={HERO_NOTE}
-/>
+    location={SITE_PROFILE.location}
+    headlineHighlight={SITE_PROFILE.headlineHighlight}
+    headlineRest={SITE_PROFILE.headlineRest}
+    name={SITE_PROFILE.name}
+    bio={SITE_PROFILE.bio}
+    socials={SOCIAL_LINKS}
+    note={HERO_NOTE}
+  />
 
-<ProjectsSection projects={FEATURED_PROJECTS} />
+  <ProjectsSection projects={FEATURED_PROJECTS} />
 
-<SkillsSection categories={SKILL_CATEGORIES} />
+  <SkillsSection categories={SKILL_CATEGORIES} />
 
-<ExperienceSection items={RECENT_EXPERIENCE} />
+  <ExperienceSection items={RECENT_EXPERIENCE} />
 </div>

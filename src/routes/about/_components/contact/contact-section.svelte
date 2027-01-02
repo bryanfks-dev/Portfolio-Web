@@ -23,7 +23,8 @@
       <h2
         class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface"
       >
-        Get in <HighlightedText variant="squiggle">touch</HighlightedText><SketchMark
+        Get in
+        <HighlightedText variant="squiggle">touch</HighlightedText><SketchMark
           variant="exclamation"
           class="ml-1 -translate-y-0.5"
         />
