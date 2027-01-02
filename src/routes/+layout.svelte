@@ -1,8 +1,8 @@
 <script lang="ts">
   import '../lib/styles/global.css';
-  import { dev } from '$app/env';
+  import { browser, dev } from '$app/env';
   import { page } from '$app/state';
-  import { injectAnalytics } from '@vercel/analytics/sveltekit';
+  import { inject, pageview } from '@vercel/analytics';
 
   import favicon from '#lib/assets/favicon.svg';
   import BackgroundStationery from '#lib/components/layout/background-stationery.svelte';
@@ -14,7 +14,21 @@
 
   import type { LayoutProps } from './$types';
 
-  injectAnalytics({ mode: dev ? 'development' : 'production' });
+  if (browser) {
+    inject({
+      mode: dev ? 'development' : 'production',
+      disableAutoTrack: true,
+      framework: 'sveltekit',
+    });
+  }
+
+  $effect(() => {
+    if (!browser || !page.route.id) {
+      return;
+    }
+
+    pageview({ route: page.route.id, path: page.url.pathname });
+  });
 
   let { children }: LayoutProps = $props();
 
