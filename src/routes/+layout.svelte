@@ -1,6 +1,8 @@
 <script lang="ts">
   import '../lib/styles/global.css';
+  import { dev } from '$app/env';
   import { page } from '$app/state';
+  import { injectAnalytics } from '@vercel/analytics/sveltekit';
 
   import favicon from '#lib/assets/favicon.svg';
   import BackgroundStationery from '#lib/components/layout/background-stationery.svelte';
@@ -11,6 +13,8 @@
   import { setThemeContext } from '#lib/hooks/theme-context.svelte';
 
   import type { LayoutProps } from './$types';
+
+  injectAnalytics({ mode: dev ? 'development' : 'production' });
 
   let { children }: LayoutProps = $props();
 
