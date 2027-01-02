@@ -6,6 +6,9 @@
   } from '@hugeicons/core-free-icons';
   import { HugeiconsIcon } from '@hugeicons/svelte';
 
+  import type { Picture } from 'vite-imagetools';
+
+  import { PortraitFrame } from '#lib/components/features/portrait';
   import { Button } from '#lib/components/ui/button';
   import { HighlightedText } from '#lib/components/ui/highlighted-text';
   import { SocialLink } from '#lib/components/ui/social-link';
@@ -21,6 +24,9 @@
     headlineRest: string;
     name: string;
     bio: string;
+    portrait: Picture;
+    hoverPortraits?: readonly Picture[];
+    portraitAlt: string;
     socials: readonly SocialLinkItem[];
     note: HeroNote;
   }
@@ -31,6 +37,9 @@
     headlineRest,
     name,
     bio,
+    portrait,
+    hoverPortraits = [],
+    portraitAlt,
     socials,
     note,
   }: Props = $props();
@@ -76,18 +85,27 @@
       </h1>
     </div>
 
-    <!-- Bottom Editorial Masthead -->
-    <div class="flex flex-col gap-8">
-      <HeroNoteCard
-        {name}
-        {location}
-        experience={note.experience}
-        stack={note.stack}
-        availability={note.availability}
-        class="lg:hidden"
-      />
+    <!-- Bottom Editorial Masthead Split -->
+    <div class="gap-gutter-xl grid grid-cols-1 items-center lg:grid-cols-12">
+      <div
+        class="gap-gutter-lg sm:gap-gutter-xl flex items-center lg:col-span-3 lg:block"
+      >
+        <PortraitFrame
+          src={portrait}
+          hoverSrcs={hoverPortraits}
+          alt={portraitAlt}
+        />
+        <HeroNoteCard
+          {name}
+          {location}
+          experience={note.experience}
+          stack={note.stack}
+          availability={note.availability}
+          class="lg:hidden"
+        />
+      </div>
 
-      <div class="flex flex-col items-start gap-6">
+      <div class="flex flex-col items-start gap-6 lg:col-span-9">
         <p
           class="font-body text-body-lg text-on-surface-variant max-w-2xl text-pretty"
         >

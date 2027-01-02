@@ -24,26 +24,19 @@
     tapeClass,
   }: Props = $props();
 
-  let isHovered = $state(false);
-  let hoverIndex = $state(-1);
+  let activeHoverIndex = $state(0);
 
-  const handleMouseEnter = () => {
-    if (hoverSrcs.length === 0) {
+  const handleMouseLeave = () => {
+    if (hoverSrcs.length <= 1) {
       return;
     }
 
-    isHovered = true;
-    hoverIndex = (hoverIndex + 1) % hoverSrcs.length;
-  };
-
-  const handleMouseLeave = () => {
-    isHovered = false;
+    activeHoverIndex = (activeHoverIndex + 1) % hoverSrcs.length;
   };
 </script>
 
 <div
   class={cn('group relative inline-block shrink-0', className)}
-  onmouseenter={handleMouseEnter}
   onmouseleave={handleMouseLeave}
   role="presentation"
 >
@@ -71,8 +64,8 @@
         alt=""
         aria-hidden="true"
         class={cn(
-          'ease-surface-enter pointer-events-none absolute inset-0 block h-full w-full object-cover object-top transition-opacity duration-240',
-          isHovered && index === hoverIndex ? 'opacity-100' : 'opacity-0',
+          'ease-surface-enter pointer-events-none absolute inset-0 z-10 block h-full w-full object-cover object-top opacity-0 transition-opacity duration-240',
+          index === activeHoverIndex && 'group-hover:opacity-100',
         )}
       />
     {/each}

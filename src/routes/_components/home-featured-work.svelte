@@ -21,6 +21,9 @@
     headlineRest={SITE_PROFILE.headlineRest}
     name={SITE_PROFILE.name}
     bio={SITE_PROFILE.bio}
+    portrait={SITE_PROFILE.portrait}
+    hoverPortraits={SITE_PROFILE.hoverPortraits}
+    portraitAlt={SITE_PROFILE.portraitAlt}
     socials={SOCIAL_LINKS}
     note={HERO_NOTE}
   />
