@@ -14,20 +14,10 @@
 
   import type { LayoutProps } from './$types';
 
-  if (browser) {
-    inject({
-      mode: dev ? 'development' : 'production',
-      disableAutoTrack: true,
-      framework: 'sveltekit',
-    });
-  }
-
-  $effect(() => {
-    if (!browser || !page.route.id) {
-      return;
-    }
-
-    pageview({ route: page.route.id, path: page.url.pathname });
+  inject({
+    mode: dev ? 'development' : 'production',
+    disableAutoTrack: true,
+    framework: 'sveltekit',
   });
 
   let { children }: LayoutProps = $props();
