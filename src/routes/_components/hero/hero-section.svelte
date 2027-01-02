@@ -24,6 +24,7 @@
     name: string;
     bio: string;
     portrait: Picture;
+    hoverPortraits?: readonly Picture[];
     portraitAlt: string;
     socials: readonly SocialLinkItem[];
     note: HeroNote;
@@ -36,6 +37,7 @@
     name,
     bio,
     portrait,
+    hoverPortraits = [],
     portraitAlt,
     socials,
     note,
@@ -87,7 +89,11 @@
       <div
         class="gap-gutter-lg sm:gap-gutter-xl flex items-center lg:col-span-3 lg:block"
       >
-        <HeroAvatar src={portrait} alt={portraitAlt} />
+        <HeroAvatar
+          src={portrait}
+          hoverSrcs={hoverPortraits}
+          alt={portraitAlt}
+        />
         <HeroNoteCard
           {name}
           {location}

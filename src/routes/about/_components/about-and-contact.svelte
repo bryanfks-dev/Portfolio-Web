@@ -25,6 +25,7 @@
 <div class="animate-page-enter flex flex-1 flex-col">
   <AboutHeroSection
   portrait={SITE_PROFILE.portrait}
+  hoverPortraits={SITE_PROFILE.hoverPortraits}
   portraitAlt={SITE_PROFILE.portraitAlt}
   lead={ABOUT_BIO.lead}
   philosophy={ABOUT_BIO.philosophy}

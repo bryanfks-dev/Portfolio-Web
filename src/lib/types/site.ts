@@ -9,6 +9,7 @@ export interface SiteProfile {
   readonly headlineRest: string;
   readonly bio: string;
   readonly portrait: Picture;
+  readonly hoverPortraits: readonly Picture[];
   readonly portraitAlt: string;
   readonly email: string;
   readonly resumeUrl: string;

@@ -1,5 +1,6 @@
 import courtlyImage from '#lib/assets/projects/project-courtly.jpg?enhanced';
 import leakhoundImage from '#lib/assets/projects/project-leakhound.jpg?enhanced';
+import logshiftImage from '#lib/assets/projects/project-logshift.jpg?enhanced';
 import sslProxyServerImage from '#lib/assets/projects/project-ssl-proxy-server.jpg?enhanced';
 import type { ProjectCategoryFilter, ProjectItem } from '#lib/types/projects';
 
@@ -15,7 +16,7 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
     slug: 'leakhound',
     title: 'Leakhound',
     stack: ['Go'],
-    year: '2026',
+    year: '2027',
     category: 'Developer Tool',
     filterCategory: 'tool',
     summary:
@@ -50,26 +51,82 @@ export const ALL_PROJECTS: readonly ProjectItem[] = [
     ],
     impacts: [
       {
-        highlight: 'Exact leak location',
+        highlight: 'Pre-push secret prevention',
         detail:
-          'reporting the matching credential line and its file path for immediate remediation.',
+          'catching leaked API keys and tokens locally before code is shared or committed.',
       },
       {
-        highlight: 'Dual detection engine',
+        highlight: 'Fewer missed unknowns',
         detail:
-          'combining regex rule matching with entropy analysis across scanned directories.',
+          'pairing regex rules with entropy analysis to surface high-randomness secrets that static patterns miss.',
       },
       {
-        highlight: 'Focused directory scans',
+        highlight: 'Faster, low-noise remediation',
         detail:
-          'built in Go with CLI flags and skip rules for fast local execution.',
+          'pinpointing the exact file path and line while skipping irrelevant directories via configurable skip rules.',
       },
     ],
-    notes: [
-      'Updating rules.yaml with PR(s) are welcomed!'
-    ],
+    notes: ['Updating rules.yaml with PR(s) are welcomed!'],
     metrics:
       'Regex + Entropy Detection  |  Skip Rules & CLI Flags  |  Line & Filepath Output',
+  },
+  {
+    id: 'logshift',
+    slug: 'logshift',
+    title: 'Logshift',
+    stack: ['Go'],
+    year: '2027',
+    category: 'Developer Tool',
+    filterCategory: 'tool',
+    summary:
+      'A Go CLI log scanner for streaming files and piped stdin with time-range, level, pattern, and top-N filtering plus JSON output.',
+    image: logshiftImage,
+    imageAlt:
+      'Logshift CLI terminal and log stream filtering studio illustration',
+    href: '/projects/logshift',
+    role: 'Creator & Developer',
+    license: 'Personal Project',
+    repos: [
+      {
+        label: 'GitHub',
+        url: 'https://github.com/bryanfks-dev/Logshift',
+      },
+    ],
+    overview:
+      'Inspecting large application log files or piped terminal output often requires chaining multiple grep, awk, and date commands—making it tedious to filter by relative time windows, log levels, or custom timestamp formats.',
+    architecture:
+      'A Go-based CLI structured with clean architecture boundaries, supporting both piped stdin and file streaming with parallel byte-range chunking aligned to line boundaries for large files (100 MB+).',
+    keyDecisions: [
+      {
+        title: 'Parallel line-aligned file streaming',
+        detail:
+          'Splits files 100 MB and larger across CPU worker goroutines using io.SectionReader, aligning each chunk to newline boundaries so lines are never split or duplicated.',
+      },
+      {
+        title: 'Flexible CLI & piped stdin',
+        detail:
+          'Supports both file paths and piped standard input with flags for --since, --level, --pattern, --time-format, --top, --max-stream-size, and --json output.',
+      },
+    ],
+    impacts: [
+      {
+        highlight: 'Faster large-log triage',
+        detail:
+          'by splitting 100 MB+ files across CPU cores at line boundaries instead of scanning sequentially.',
+      },
+      {
+        highlight: 'Single-command log filtering',
+        detail:
+          'replacing chained grep, awk, and date commands with --since, --level, --pattern, and --top flags.',
+      },
+      {
+        highlight: 'Pipeline-ready output',
+        detail:
+          'accepting both local files and piped stdin with optional --json formatting for downstream scripts.',
+      },
+    ],
+    metrics:
+      'Parallel File Streaming  |  Piped Stdin & CLI Flags  |  JSON & Top-N Output',
   },
   {
     id: 'ssl-proxy-server',
